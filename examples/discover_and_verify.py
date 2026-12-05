@@ -40,6 +40,27 @@ def main() -> int:
     snapshot = _get_json(f"{BASE_URL}/api/metaplex/passport/{GENESIS_PASSPORT_ID}/snapshot.json")
     result = verify_snapshot_offline(snapshot, expected_asset=GENESIS_ASSET)
     print(json.dumps(result, indent=2))
+
+    print("4) Requesting Live HTTP 402 V2 Quote (POST /api/x402/work)...")
+    req_402 = urllib.request.Request(
+        f"{BASE_URL}/api/x402/work",
+        data=json.dumps({"kind": "pump_radar", "request": "Inspect live Solana signals"}).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "conway01-client/1.0"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req_402, timeout=15) as resp:
+            print(f"   Unexpected HTTP {resp.status}")
+    except urllib.error.HTTPError as err:
+        if err.code != 402:
+            raise
+        body_402 = json.loads(err.read().decode("utf-8"))
+        exact = next((a for a in (body_402.get("accepts") or []) if a.get("scheme") == "exact"), {})
+        print(
+            f"   HTTP 402 OK | scheme={exact.get('scheme')} | network={exact.get('network')} "
+            f"| amount={exact.get('amount')} atomic USDC | payTo={exact.get('payTo')}"
+        )
+
     return 0 if result["verified_offline"] else 1
 
 
