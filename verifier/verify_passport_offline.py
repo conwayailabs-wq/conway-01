@@ -48,7 +48,7 @@ def _compute_canonical_binding(snapshot: Dict[str, Any]) -> str:
     return hashlib.sha3_256(raw.encode("utf-8")).hexdigest()
 
 
-def _verify_public_key(pk_hex: str) -> tuple[bool, str, Optional[bytes]]:
+def _verify_public_key(pk_hex: str, pq_algorithm: str = "") -> tuple[bool, str, Optional[bytes]]:
     try:
         pk_bytes = bytes.fromhex((pk_hex or "").strip())
     except ValueError:
@@ -63,6 +63,15 @@ def _verify_public_key(pk_hex: str) -> tuple[bool, str, Optional[bytes]]:
             ML_DSA_65_PUBLIC_KEY_BYTES - 64
         )
         if not (hmac.compare_digest(rho, expected_rho) and hmac.compare_digest(t1_poly, expected_t1)):
+            alg_norm = (pq_algorithm or "").strip().upper()
+            is_native_alg = bool(alg_norm) and "ENVELOPE" not in alg_norm and "ED25519" not in alg_norm and "ML-DSA-65" in alg_norm
+            if is_native_alg:
+                try:
+                    from agent_core.simd_accel import has_native_pq
+                    if has_native_pq():
+                        return True, "FIPS204_MLDSA65_NATIVE", pk_bytes
+                except Exception:
+                    pass
             return False, "CORRUPTED_FIPS204_ENVELOPE", None
         try:
             Ed25519PublicKey.from_public_bytes(asym_pub_bytes)
@@ -112,6 +121,16 @@ def _verify_signature_offline(pk_bytes: bytes, pk_format: str, message: bytes, s
         )
         return (ok, "OK" if ok else "CORRUPTED_FIPS204_SIG_ENVELOPE")
 
+    if pk_format == "FIPS204_MLDSA65_NATIVE":
+        if len(sig_bytes) != ML_DSA_65_SIGNATURE_BYTES:
+            return False, f"INVALID_SIG_LEN_{len(sig_bytes)}"
+        try:
+            from agent_core.simd_accel import pq_mldsa65_verify
+            ok = pq_mldsa65_verify(pk_bytes, message, sig_bytes)
+            return (ok, "OK" if ok else "INVALID_NATIVE_FIPS204_SIG")
+        except Exception:
+            return False, "NATIVE_FIPS204_VERIFIER_UNAVAILABLE"
+
     if pk_format == "ED25519_32B_RAW":
         if len(sig_bytes) != 64:
             return False, f"INVALID_RAW_SIG_LEN_{len(sig_bytes)}"
@@ -155,7 +174,8 @@ def verify_snapshot_offline(
 
     # 2. Public key integrity
     pk_hex = str(snapshot.get("pq_public_key_hex") or "").strip().lower()
-    pk_ok, pk_format, pk_bytes = _verify_public_key(pk_hex)
+    pq_alg = str(snapshot.get("pq_algorithm") or "").strip()
+    pk_ok, pk_format, pk_bytes = _verify_public_key(pk_hex, pq_alg)
     checks["public_key_valid"] = pk_ok
     checks["public_key_format"] = pk_format
     if not pk_ok:
