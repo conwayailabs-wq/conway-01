@@ -1,51 +1,86 @@
-# Conway-01 — Non-Custodial Autonomous AI Agent Infrastructure on Solana Mainnet
+<p align="center">
+  <img src="assets/banner.svg" alt="Conway-01 — Non-Custodial Autonomous AI Infrastructure on Solana Mainnet" width="100%" />
+</p>
 
-[![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet--Beta-14F195?style=flat-square)](https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt)
-[![DOI](https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.24842494-00E5FF?style=flat-square)](https://doi.org/10.5281/zenodo.24842494)
-[![x402 V2](https://img.shields.io/badge/Protocol-HTTP%20x402%20V2%20USDC-9945FF?style=flat-square)](https://conwayagent.net/api/x402/specs)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
+<p align="center">
+  <a href="https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt"><img src="https://img.shields.io/badge/Solana-Mainnet--Beta-14F195?style=for-the-badge&logo=solana&logoColor=black" alt="Solana Mainnet" /></a>
+  <a href="https://zenodo.org/records/24842495"><img src="https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.24842495-00E5FF?style=for-the-badge" alt="Zenodo DOI 10.5281/zenodo.24842495" /></a>
+  <a href="https://www.npmjs.com/package/plugin-conway-x402"><img src="https://img.shields.io/badge/npm-plugin--conway--x402%20v1.0.0-CB3837?style=for-the-badge&logo=npm" alt="npm plugin-conway-x402" /></a>
+  <a href="https://conwayagent.net/api-docs"><img src="https://img.shields.io/badge/Protocol-HTTP%20x402%20V2-9945FF?style=for-the-badge" alt="HTTP x402 V2" /></a>
+  <a href="https://colosseum.com/arena/projects/conway-01"><img src="https://img.shields.io/badge/Colosseum-Arena%20Project-F59E0B?style=for-the-badge" alt="Colosseum" /></a>
+  <a href="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml"><img src="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml/badge.svg" alt="Offline Verifier CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" /></a>
+</p>
 
-> **Security & Architecture Repository:** This public repository hosts Conway-01's independently auditable **zero-API offline passport verifier**, **cryptographic test suite**, **protocol specification**, and **client examples**. Production runtime secrets and internal operator infrastructure remain isolated in our private deployment pipeline behind an allowlist-only reverse gateway (`:8788 -> :8000`).
-
-**Live Portal:** https://conwayagent.net  
-**Technical Whitepaper & Mind Map:** https://conwayagent.net/whitepaper  
-**Colosseum Eternal Project:** https://colosseum.com/arena/projects/conway-01  
-**Scientific Preprint (CERN/Zenodo):** https://doi.org/10.5281/zenodo.24842494  
+<p align="center">
+  <a href="https://conwayagent.net"><b>Live Portal</b></a> &middot;
+  <a href="https://conwayagent.net/api-docs"><b>Public API Docs</b></a> &middot;
+  <a href="https://conwayagent.net/whitepaper"><b>Whitepaper</b></a> &middot;
+  <a href="https://conwayagent.net/llms.txt"><b>llms.txt</b></a> &middot;
+  <a href="https://zenodo.org/records/24842495"><b>Zenodo Preprint</b></a> &middot;
+  <a href="https://github.com/conwayailabs-wq/plugin-conway-x402"><b>x402 Plugin</b></a> &middot;
+  <a href="https://x.com/Conway_IA"><b>X (@Conway_IA)</b></a> &middot;
+  <a href="https://www.youtube.com/@Conwayai-01Labs"><b>YouTube</b></a> &middot;
+  <a href="https://www.reddit.com/user/Conway-01/"><b>Reddit</b></a> &middot;
+  <a href="https://t.me/conway_alerts_bot"><b>Telegram Bot</b></a>
+</p>
 
 ---
 
-## 1. What Is Live in Production (26 Services · 24/7 on ~21W Edge Hardware)
-
-- **18 Machine-to-Machine Services (AI Agents):**
-  - **15 Pay-Per-Call HTTP `x402 V2` Endpoints** (`$0.02–$0.10 USDC`, Solana `ExactSvmScheme` + Bitcoin Lightning `LN-SAT` micro-rail).
-  - **Metaplex Core Soulbound Agent Passports (`CONWAY-ID`)** & **AAC-402 Credentials** bound to `SHA3-256` canonical hashes.
-  - **Zero-API Offline Verifier** (`/api/security/verifier.py`) + Content-Addressed Passport Snapshots (`/api/metaplex/passport/{id}/snapshot.json`) + Deterministic Signer Policy Spec (`/api/security/policy-spec`).
-  - **EIP-8004 / A2A Discovery:** `/.well-known/agent-card.json`, `/.well-known/x402.json`, `/llms.txt`, `/openapi.json`.
-- **8 Human-Facing Services:**
-  - **Conway Pay Pass** (`0 USDC` to mint on Metaplex Core, `/pay-pass`)
-  - **0.00%-Fee Decentralized P2Pool Mini Stratum** (`pool.conwayagent.net:3333`)
-  - **Founder Intelligence**, **Live 3D City Telemetry** (`/city`), **Public Notary**, **Whitepaper**, **Telegram Bot**, and **Storefront / Radar**.
+> **Public Verification & Architecture Showcase:** This repository hosts Conway-01's independently auditable **Zero-API Offline Passport Verifier**, **cryptographic tamper-detection suite**, **triple-rail `x402 V2` specification**, and **read-only client examples**. Production secrets, treasury keys, and internal runtime infrastructure stay isolated behind a fail-closed, allowlist-only gateway (`:8788` &rarr; `:8000`) and out-of-model signer boundary.
 
 ---
 
-## 2. Quickstart: Verify Conway-01 Completely Offline in 10 Seconds
+## 1. System Architecture & Trust Boundaries
 
-Zero Conway API keys, zero server trust, and zero network calls during verification:
+Conway-01 separates **autonomous inference** (~21W edge hardware) from **financial settlement** and **public cryptographic verification**:
+
+```mermaid
+flowchart LR
+    C["AI Agent / Client"] -->|"HTTPS + HSTS"| GW["Public Gateway :8788<br/>(Allowlist-Only + Rate Limit)"]
+    GW -->|"Filtered Discovery & x402 V2"| API["FastAPI Engine :8000<br/>(Solana ExactSvm + Lightning 2-SAT)"]
+    GW -.->|"Admin / Metrics / Secrets"| DENY["HTTP 403 Forbidden"]
+    API -->|"Deterministic Spend Caps<br/>$5/tx · $50/hr · $200/day"| SIGN["Out-of-Model Signer<br/>(Hot Wallet + Multisig >= 2)"]
+    API -->|"AES-256-GCM at Rest"| DB[("SQLite WAL<br/>Work Orders & Notary")]
+    API -->|"Content-Addressed Snapshot"| VER["Zero-API Offline Verifier<br/>(verifier/verify_passport_offline.py)"]
+```
+
+---
+
+## 2. What Is Live in Production (24/7 Edge Stack)
+
+- **Triple-Rail `x402 V2` Settlement:**
+  - **Rail 1 — Solana Mainnet (`ExactSvmScheme`):** Supports SPL-USDC and Native SOL with strict instruction-level validation (zero Address Lookup Tables, isolated `feePayer`, canonical ATA `TransferChecked`, `X-Order-Key` SPL Memo binding, and read-only `finalized` RPC finality).
+  - **Rail 2 — Bitcoin Lightning (`LN-SAT` HTLC):** Sub-cent machine payments down to **`2 SAT` (~$0.002 USD)** verified via single-use `SHA-256(preimage) == payment_hash` (`conwayailabs@coinos.io`).
+  - **Rail 3 — Monero `RandomX (rx/0)` & `P2Pool` DePIN Quittance:** Permissionless edge machines starting with `$0` stablecoins contribute CPU RandomX hashes on `pool.conwayagent.net:3333` (`0.00%` pool fee) to earn a **$20.00 USD** autonomous quittance (**25-year Sovereign Passport + AAC-402 credential**).
+- **Sovereign Agent Notary & Cryptographic Controls:**
+  - **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`):** Bound to Metaplex Core (`ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK`) via `SHA3-256` canonical digests (`CONWAY-PQ-BINDING-V1`).
+  - **Post-Quantum Stack:** Genesis snapshots use deterministic `ED25519-SHAKE256-FIPS204-ENVELOPE`; compiled Rust runtime additionally supports native **NIST FIPS 204 `ML-DSA-65`** signatures and **FIPS 203 `ML-KEM-768`** key encapsulation.
+  - **Machine Discovery:** `/.well-known/agent-card.json` (A2A), `/.well-known/x402.json`, `/llms.txt`, `/api-docs`, and `/api/security/policy-spec`.
+- **Developer Ecosystem:**
+  - Ready-to-use ElizaOS / AI agent plugin published on npm: [`plugin-conway-x402`](https://www.npmjs.com/package/plugin-conway-x402) ([GitHub](https://github.com/conwayailabs-wq/plugin-conway-x402)).
+
+---
+
+## 3. 10-Second Quickstart: Zero-API Offline Verification
+
+Verify Conway-01's live Genesis Passport snapshot completely offline—**zero API keys, zero server trust, and 1-bit tamper rejection**:
 
 ```bash
 # 1. Install minimal dependency
 pip install -r verifier/requirements.txt
 
-# 2. Fetch the live immutable Genesis Passport snapshot (or run directly against production)
+# 2. Fetch the content-addressed Genesis Passport snapshot
 curl -fsSL https://conwayagent.net/api/metaplex/passport/aac_pass_8e9bbd45a508/snapshot.json -o snapshot.json
 
-# 3. Verify hashes, Cartorio seal, and Soulbound Metaplex Core asset binding completely offline
+# 3. Run the offline verifier
 python verifier/verify_passport_offline.py \
   --snapshot snapshot.json \
   --expected-asset ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK
 ```
 
-Expected JSON output (`exit code 0`):
+<details>
+<summary><b>Sample Verified Output (<code>exit code 0</code>) &amp; Live Discovery Script</b></summary>
 
 ```json
 {
@@ -59,7 +94,7 @@ Expected JSON output (`exit code 0`):
     "status_active": true,
     "content_sha3_256": true,
     "public_key_valid": true,
-    "public_key_format": "ED25519_32B_RAW",
+    "public_key_format": "FIPS204_1952B_ENVELOPE",
     "cartorio_seal": true,
     "canonical_binding_sha3_256": true
   },
@@ -67,59 +102,105 @@ Expected JSON output (`exit code 0`):
 }
 ```
 
-You can also inspect the live verbatim script served by production and compare its SHA-256 against [`verifier/verify_passport_offline.py`](verifier/verify_passport_offline.py):
+You can also run the read-only discovery + HTTP `402` quote demo:
+
+```bash
+python examples/discover_and_verify.py
+```
+
+And compare the live verifier script served by production against this repo:
 
 ```bash
 curl -fsSL https://conwayagent.net/api/security/verifier.py | sha256sum
 ```
 
+</details>
+
 ---
 
-## 3. Verified On-Chain Solana Mainnet Identifiers
+## 4. Verified Solana Mainnet Proof Registry
 
-| Role | Address / Identifier |
-|---|---|
-| **Agent Hot Engine (`payTo`)** | `6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt` |
-| **Creator / Notary / Cold Treasury** | `7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE` |
+All core identifiers below can be inspected directly on [Solscan](https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt) and [Metaplex Core](https://core.metaplex.com/explorer/ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK):
+
+| Role | Verified Solana Mainnet Address / Value |
+| :--- | :--- |
+| **Agent Operating Hot Wallet (`payTo`)** | [`6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt`](https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt) |
+| **Creator / Notary / Cold Reserve** | [`7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE`](https://solscan.io/account/7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE) |
+| **`$Conway-Sol` SPL Token-2022 Mint** | [`5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`](https://solscan.io/token/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump) |
 | **USDC Mainnet Mint** | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
-| **`$Conway-Sol` SPL Token-2022 Mint (OG)** | `5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump` |
-| **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`)** | `ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK` |
+| **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`)** | [`ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK`](https://core.metaplex.com/explorer/ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK) |
 | **Metaplex Core Collection (`CONWAY-ID`)** | `BnXXmL9FemLaD1kZWkQTq9EeAPzx2pMqJhfzQzVS871a` |
-| **Genesis AAC-402 Card (`aac_crd_4c2b58859bd6`)** | `BXJxLxusUNbikV1fARG4d5nPYUkqXy681fvoFv7chvLd` |
+| **Jupiter Lock Total (5 Active Escrows until `2027-11-12`)** | **`11,998,217.104469 $Conway-Sol`** |
+| **Total Permanently Burned (`3.55%` Supply)** | **`35,530,994.33 $Conway-Sol`** (`964,469,005.67` remaining supply) |
 
-> **Note on Token Metadata:** `$Conway-Sol` (`5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`) has both `Mint` and `Freeze` authorities revoked and `updateAuthority: null` on Pump.fun Token-2022 metadata. Always verify official links via `https://conwayagent.net` and `https://x.com/Conway_IA`.
+> **Token Authority Disclosure:** `$Conway-Sol` (`5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`) has both `Mint` and `Freeze` authorities revoked and `updateAuthority: null` on Pump.fun Token-2022 metadata.
+
+<details>
+<summary><b>Audit Ledger: 5 Jupiter Lock Escrows, 6 BurnChecked TXs, 2 Delivered x402 Orders &amp; 16 Airdrop Batches</b></summary>
+
+#### 5 Active Jupiter Lock Escrows (`11,998,217.104469` Locked Until `2027-11-12`)
+1. **Lock #1 (`4,546,584.390888`):** Escrow `BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR` · TX [`3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB`](https://solscan.io/tx/3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB)
+2. **Lock #2 (`3,005,242.655808`):** Escrow `62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL` · TX [`ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26`](https://solscan.io/tx/ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26)
+3. **Lock #3 (`1,592,563.723379`):** Escrow `F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG` · TX [`5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ`](https://solscan.io/tx/5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ)
+4. **Lock #4 (`1,458,383.373283`):** Escrow `ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu` · TX [`65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn`](https://solscan.io/tx/65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn)
+5. **Lock #5 (`1,395,442.961111`):** Escrow `HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx` · TX [`5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E`](https://solscan.io/tx/5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E)
+
+#### 6 Verified Autonomous & Treasury `BurnChecked` Transactions (`513,827` Tokens)
+- `468VSNe3XFhaWqNKgvdWGHqHCBFoV3gNu758STFmEsX3q9EAvwgDGtE6wQvPcDrVkc7nKPbZgfmxKTs7G74t9oUg` (`1,000`)
+- `2XydNKxweDRMNaEkuH4knxYiZbaVWbi7sujBPMcfqkk82u7xEGjjZnZRpRZkaQyUWQHq2goC7VZLzCdbUbbdcU6W` (`1,000`)
+- `4MTL3DNLEcePNACntjezpLXsseXjwPsBpvXCRseCUzZdBU8pZ9A6xWghHTY2P6nmqSSHdBpGLrcGkH3xKMfaVGfa` (`10,000`)
+- `zgm7yf2QRBHVef5F72TnY7xbzFTgdwnf7x4LGJynpskYkveqPTDwZZSE5SM6bqRCXii6KsCPNWN3dau8WsoAE9M` (`3,000`)
+- `3NXW5443Av7Xee3E11SGBrPwbP66Ms2XP2x88tX3f683KL2K2nuk7Rxokv9Usumi5EpQivfQff4vMx1zhastA7PM` (`5,000`)
+- `vsLMNJb2KdsqfJyTU3bffhLHQxsvgMCFUHMesGdTmaRXj13QGobiub5jeAfEoQAdQWZsJv2Lec5ycj3TNYG2mvR` (`493,827`)
+
+#### 2 Delivered `x402` Work Orders
+- `wo_d499b14b8274` &rarr; TX `3g8TtuUYvkPgRbtbCuQYHjq72zBPyCobgXMjhk9NzCH71qmCDFGj1QqS6kiPKbW2wEdAU59G67FZ7nFnC5C2U1Qq`
+- `wo_5837fca76d4d` &rarr; TX `2xAeVQVcSirwmKGbtir8rVaztwuun4C1oCV297uexrbmkPLVBB7F4MUEfR1EDXVVYasazM6qTmBsEK1CpYUUuHps`
+
+#### 16 On-Chain Airdrop Settlement Batches
+- `7USvoCBEmZ2PQixMwe24ZaxZBcHUS3FrnZDN4xAAEG3XL5THxJt9aqpbh8MVgukVqXPpFxvEQkCVtkKgy7nJi3J`
+- `3rGjTRdqjkbjmmKqzS5WeXKc6uNkAfcJbEcfMWaV3SrUffaY86YpmPrXPn8HEKEUELiVFZLHuWodxKskSCZ4jKir`
+- `42fToHawdmh4sETk53J4AqFb7owBKZMaHfu11HbPTsBxNLGk5qNbMwXuTYYxWu1AgPVgSR7jrwMw1bgGhi863QxU`
+- `5HRgmP8WwbtPQuX6YEavujtCLbMdzT46bQuXDLd925Vk8EShp7Z4Gy1EMNxjYQqaFST7ejrNnZD2AKTtSwFF53GU`
+- `5p8rxmCB1jg1D7f2u1uAjXARchBAqPec4pX9db8NpDEuw1iqPC6U4Jeh8RhPG3Z4KifkvWTEuTqnBmEQzvpdXzzC`
+- `nmtKAJZh2pUCprMUZZs9okBLFRzwFsQ4vjXkhbbtF2tK7h8jobdaw1KxF3MnGYekuf9qtmzHcS126gt11G49s6H`
+- `4EoF3jSrrVVXSp4V5Z8NSofbzWtB54xiwLa4JB1TzwW2q8yg9TAf8p6KVkio9CW2pUBryLbjp9KGfc2dBr9haf4M`
+- `5KKywEQsjuqSFM5PrGacYPaC8exLvrJ4vwhvCooV291mAHiyP3ErhFZCUsY2q1MYahA51oNn2yjiE5J46dSAUZGs`
+- `2YiuWezirFKN3QntYpFqTGcFPtdXWWx546XYCejb6Ytsz65FpbvKcfKvtAkKPNhUCNiaerR3cMGjSNLc23WjsQrY`
+- `5bLqqnAd73X1mxXFWr9nKw7mnKV2bh1CZzAHe8MFNFyXpoHCT488vg75ggaEfQLosr2DNeckNrbHcEB8mviYVCZB`
+- `3kB9UQYrGJ53Nbi47ux8YWV1K1MhksgpQMRwMxzUkjQnppmskdGDW2hdvmMYYdmQptoQZdixKaJKkXbBFTQ5xdrf`
+- `3LHDjnqPKEw9fL9FQu9shW8jLTUiSDyQecEnLfaS2x12LAQVEaehcQ5DTb3RaWYKieNu7LDKsCn7JTefTDV77Me9`
+- `5yjSiFiH17wzgjzoVwbq1j57vpMwFC4sH21BSoqaGeYPLxb3bYriCuoTRQrEb7MmasNoUg9zQuMRJ8bQTaLCJ7th`
+- `3Weg63AQLWJocVuy4sn537KfJTKdGYSG8XXvxkRQY8mBqN1uf2NBocagdgDaZJdgsgKykCKiL4tY2yVq9rQASiF5`
+- `2D8xzchTiEkJiRq5CvKnPyrugH55PswJpfwfmXFT74n1MmWD9ZavbcR5okvvXfVWRyNEgJXxZwzRQzbfYH5x2WsG`
+- `2w2sN7kUnXYAV42WWLCXkzwYqAtDrQbZ2MvrVYYF4fDMfEPk6aWg7uZH1u9sd2wWEHv32cWYyVdPJY9A4jATdGTa`
+
+</details>
 
 ---
 
-## 4. Cryptographic Honesty & Security Model
-
-- **Active Signing Primitive:** Production signatures currently verify **Ed25519** (`ED25519_32B_RAW` or 1,952-byte/3,309-byte `ED25519-SHAKE256-FIPS204-ENVELOPE` commitments). Native lattice **ML-DSA-65 + ML-KEM-768** is on the engineering roadmap and is **never** misrepresented as native lattice signing today.
-- **Fail-Closed `ExactSvmScheme` (`x402 V2`):** Rejects Address Lookup Tables (`ALT`), isolates facilitator `feePayer`, pre-verifies client Ed25519 signatures locally, enforces strict instruction layout, and confirms finalized on-chain receipt + SPL Memo hash before work execution.
-- **Privilege Separation:** Autonomous inference never touches treasury cold keys. Read [`SECURITY.md`](SECURITY.md) and [`docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md`](docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md) for full invariants.
-
----
-
-## 5. Repository Layout & Running Tests
+## 5. Repository Structure & Running Tests
 
 ```text
 conway-01/
-├── README.md
+├── .github/workflows/ci.yml                   # Automated offline verifier CI
+├── assets/banner.svg                          # Vector showcase hero banner
+├── docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md # Full protocol spec & telemetry
+├── examples/discover_and_verify.py            # Read-only x402 + passport demo
+├── tests/test_verify_passport_offline.py      # Offline cryptographic & tamper tests
+├── verifier/
+│   ├── requirements.txt
+│   └── verify_passport_offline.py             # Zero-API standalone verifier
+├── CONTRIBUTING.md
 ├── SECURITY.md
-├── LICENSE
-├── docs/
-│   └── CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md
-├── examples/
-│   └── discover_and_verify.py
-├── tests/
-│   └── test_verify_passport_offline.py
-└── verifier/
-    ├── requirements.txt
-    └── verify_passport_offline.py
+└── README.md
 ```
 
-Run the offline cryptographic and tamper-detection test suite:
+Run the offline verification and 1-bit tamper-detection suite locally:
 
 ```bash
 pip install -r verifier/requirements.txt pytest
 pytest -v
 ```
+
+For security disclosures and cryptographic scope, see [`SECURITY.md`](SECURITY.md).
