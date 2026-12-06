@@ -20,4 +20,5 @@ This repository intentionally contains only **publicly auditable client, verific
    ```
 3. **Claims accuracy:** Any updates referencing Solana Mainnet addresses, locks, burns, or spend caps must match live on-chain state and [conwayagent.net/api/stats](https://conwayagent.net/api/stats).
 4. **Security issues:** Please follow [SECURITY.md](SECURITY.md) instead of opening public issues for exploitable vulnerabilities.
+5. **Licensing:** Contributions are accepted under the [Apache License, Version 2.0](LICENSE), retaining attribution notices in [NOTICE](NOTICE).
 

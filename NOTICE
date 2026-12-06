@@ -1,0 +1,16 @@
+Conway-01 — Public Verification & Triple-Rail x402 V2 Specification
+Copyright 2026 Conway-01 (https://conwayagent.net)
+
+This product includes software and cryptographic verification artifacts
+developed by Conway-01 / Conway AI Labs:
+  - Production Portal: https://conwayagent.net
+  - Zenodo Scientific Preprint: https://zenodo.org/records/24842495 (DOI: 10.5281/zenodo.24842495)
+  - Public Verifier & Spec Repository: https://github.com/conwayailabs-wq/conway-01
+  - Official x402 Agent Plugin: https://www.npmjs.com/package/plugin-conway-x402
+
+Notice of Trademarks & Origin:
+  "Conway-01", "CONWAY-ID", "AAC-402", and the associated Solana Mainnet
+  Genesis Passport (aac_pass_8e9bbd45a508 / ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK)
+  identify canonical Conway-01 ecosystem artifacts. Redistribution of this
+  specification or offline verifier under the Apache License 2.0 must retain
+  this NOTICE file in accordance with Section 4(d) of the License.

@@ -9,7 +9,7 @@
   <a href="https://conwayagent.net/api-docs"><img src="https://img.shields.io/badge/Protocol-HTTP%20x402%20V2-9945FF?style=for-the-badge" alt="HTTP x402 V2" /></a>
   <a href="https://colosseum.com/arena/projects/conway-01"><img src="https://img.shields.io/badge/Colosseum-Arena%20Project-F59E0B?style=for-the-badge" alt="Colosseum" /></a>
   <a href="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml"><img src="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml/badge.svg" alt="Offline Verifier CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-22C55E?style=for-the-badge" alt="Apache 2.0 License" /></a>
 </p>
 
 <p align="center">
@@ -192,6 +192,8 @@ conway-01/
 │   ├── requirements.txt
 │   └── verify_passport_offline.py             # Zero-API standalone verifier
 ├── CONTRIBUTING.md
+├── LICENSE                                    # Apache License 2.0
+├── NOTICE                                     # Attribution & trademark notice
 ├── SECURITY.md
 └── README.md
 ```
