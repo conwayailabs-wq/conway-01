@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt"><img src="https://img.shields.io/badge/Solana-Mainnet--Beta-14F195?style=for-the-badge&logo=solana&logoColor=black" alt="Solana Mainnet" /></a>
   <a href="https://zenodo.org/records/24842495"><img src="https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.24842495-00E5FF?style=for-the-badge" alt="Zenodo DOI 10.5281/zenodo.24842495" /></a>
-  <a href="https://www.npmjs.com/package/plugin-conway-x402"><img src="https://img.shields.io/badge/npm-plugin--conway--x402%20v1.1.0-CB3837?style=for-the-badge&logo=npm" alt="npm plugin-conway-x402" /></a>
+  <a href="https://www.npmjs.com/package/plugin-conway-x402"><img src="https://img.shields.io/badge/npm-plugin--conway--x402%20v1.2.0-CB3837?style=for-the-badge&logo=npm" alt="npm plugin-conway-x402" /></a>
   <a href="https://conwayagent.net/api-docs"><img src="https://img.shields.io/badge/Protocol-HTTP%20x402%20V2-9945FF?style=for-the-badge" alt="HTTP x402 V2" /></a>
   <a href="https://colosseum.com/arena/projects/conway-01"><img src="https://img.shields.io/badge/Colosseum-Arena%20Project-F59E0B?style=for-the-badge" alt="Colosseum" /></a>
   <a href="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml"><img src="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml/badge.svg" alt="Offline Verifier CI" /></a>
@@ -45,6 +45,17 @@ flowchart LR
     API -->|"Content-Addressed Snapshot"| VER["Zero-API Offline Verifier<br/>(verifier/verify_passport_offline.py)"]
 ```
 
+### How the Hybrid Quantum Lock Works
+
+<p align="center">
+  <img src="assets/conway_quantum_lock_how_it_works.gif" alt="How the Conway-01 Hybrid Quantum Lock Works (SHA3-256 Merkle + ML-DSA-65 + WOTS+ + ML-KEM-768 Turnstile)" width="100%" />
+</p>
+
+1. **Merkle Seal (`SHA3-256`):** Records hash into a tamper-evident 32-byte Merkle root (`CONWAY-CARTORIO-SHA3-256-MERKLE-V1`).
+2. **Dual-Family Lock (`ML-DSA-65` + `WOTS+-SHA3-256`):** Every checkpoint is sealed across two independent mathematical families — NIST FIPS 204 lattice + pure hash-based OTS (`w=16`, 67 chains). Even if lattice assumptions ever weaken, pure `SHA3-256` hash chains still hold.
+3. **PQ Turnstile & Hybrid KEM (`ML-KEM-768` + `X25519` + `AES-256-GCM`):** Protects signer RPC traffic against Harvest-Now-Decrypt-Later and fails closed on downgrade or replay attempts.
+4. **Offline Zero-Trust Audit:** Anyone can verify live ledger roots and inclusion proofs locally with [`verifier/verify_cartorio_checkpoint.py`](verifier/verify_cartorio_checkpoint.py) or `npx plugin-conway-x402@1.2.0`.
+
 ---
 
 ## 2. What Is Live in Production (24/7 Edge Stack)
@@ -55,7 +66,7 @@ flowchart LR
   - **Rail 3 — Monero `RandomX (rx/0)` & `P2Pool` DePIN Quittance:** Permissionless edge machines starting with `$0` stablecoins contribute CPU RandomX hashes on `pool.conwayagent.net:3333` (`0.00%` pool fee) to earn a **$20.00 USD** autonomous quittance (**25-year Sovereign Passport + AAC-402 credential**).
 - **Sovereign Agent Notary & Cryptographic Controls:**
   - **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`):** Bound to Metaplex Core (`ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK`) via `SHA3-256` canonical digests (`CONWAY-PQ-BINDING-V1`).
-  - **Post-Quantum Stack:** Genesis snapshots use deterministic `ED25519-SHAKE256-FIPS204-ENVELOPE`; compiled Rust runtime & `plugin-conway-x402@1.1.0` support native **NIST FIPS 204 `ML-DSA-65`** with **PQ Turnstile** anti-downgrade, **FIPS 203 `ML-KEM-768`** key encapsulation, and Cartório `SHA3-256` Merkle checkpoints dual-anchored with single-use **WOTS+-SHA3-256** + `ML-DSA-65`.
+  - **Post-Quantum Stack:** Genesis snapshots use deterministic `ED25519-SHAKE256-FIPS204-ENVELOPE`; compiled Rust runtime & `plugin-conway-x402@1.2.0` support native **NIST FIPS 204 `ML-DSA-65`** with **PQ Turnstile** anti-downgrade, **FIPS 203 `ML-KEM-768`** key encapsulation, and Cartório `SHA3-256` Merkle checkpoints dual-anchored with single-use **WOTS+-SHA3-256** + `ML-DSA-65`.
   - **Machine Discovery:** `/.well-known/agent-card.json` (A2A), `/.well-known/x402.json`, `/llms.txt`, `/api-docs`, and `/api/security/policy-spec`.
 - **Developer Ecosystem:**
   - Ready-to-use ElizaOS / AI agent plugin published on npm: [`plugin-conway-x402`](https://www.npmjs.com/package/plugin-conway-x402) ([GitHub](https://github.com/conwayailabs-wq/plugin-conway-x402)).
@@ -134,20 +145,21 @@ All core identifiers below can be inspected directly on [Solscan](https://solsca
 | **USDC Mainnet Mint** | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
 | **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`)** | [`ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK`](https://core.metaplex.com/explorer/ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK) |
 | **Metaplex Core Collection (`CONWAY-ID`)** | `BnXXmL9FemLaD1kZWkQTq9EeAPzx2pMqJhfzQzVS871a` |
-| **Jupiter Lock Total (5 Active Escrows until `2027-11-12`)** | **`11,998,217.104469 $Conway-Sol`** |
+| **Jupiter Lock Total (6 Active Escrows until `2027-11-12`)** | **`13,523,775.210112 $Conway-Sol`** |
 | **Total Permanently Burned (`3.55%` Supply)** | **`35,530,994.33 $Conway-Sol`** (`964,469,005.67` remaining supply) |
 
 > **Token Authority Disclosure:** `$Conway-Sol` (`5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`) has both `Mint` and `Freeze` authorities revoked and `updateAuthority: null` on Pump.fun Token-2022 metadata.
 
 <details>
-<summary><b>Audit Ledger: 5 Jupiter Lock Escrows, 6 BurnChecked TXs, 2 Delivered x402 Orders &amp; 16 Airdrop Batches</b></summary>
+<summary><b>Audit Ledger: 6 Jupiter Lock Escrows, 6 BurnChecked TXs, 2 Delivered x402 Orders &amp; 16 Airdrop Batches</b></summary>
 
-#### 5 Active Jupiter Lock Escrows (`11,998,217.104469` Locked Until `2027-11-12`)
+#### 6 Active Jupiter Lock Escrows (`13,523,775.210112` Locked Until `2027-11-12`)
 1. **Lock #1 (`4,546,584.390888`):** Escrow `BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR` · TX [`3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB`](https://solscan.io/tx/3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB)
 2. **Lock #2 (`3,005,242.655808`):** Escrow `62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL` · TX [`ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26`](https://solscan.io/tx/ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26)
 3. **Lock #3 (`1,592,563.723379`):** Escrow `F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG` · TX [`5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ`](https://solscan.io/tx/5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ)
 4. **Lock #4 (`1,458,383.373283`):** Escrow `ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu` · TX [`65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn`](https://solscan.io/tx/65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn)
 5. **Lock #5 (`1,395,442.961111`):** Escrow `HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx` · TX [`5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E`](https://solscan.io/tx/5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E)
+6. **Lock #6 (`1,525,558.105643`, `Conway01`):** Escrow `BGmMqzs2xqGeU8MLLLTrkQ3W7Gqgph7ty1vyKFD2KNUX` · TX [`kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs`](https://solscan.io/tx/kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs)
 
 #### 6 Verified Autonomous & Treasury `BurnChecked` Transactions (`513,827` Tokens)
 - `468VSNe3XFhaWqNKgvdWGHqHCBFoV3gNu758STFmEsX3q9EAvwgDGtE6wQvPcDrVkc7nKPbZgfmxKTs7G74t9oUg` (`1,000`)
@@ -188,7 +200,9 @@ All core identifiers below can be inspected directly on [Solscan](https://solsca
 ```text
 conway-01/
 ├── .github/workflows/ci.yml                   # Automated offline verifier CI
-├── assets/banner.svg                          # Vector showcase hero banner
+├── assets/
+│   ├── banner.svg                             # Vector showcase hero banner
+│   └── conway_quantum_lock_how_it_works.gif   # Animated 4-layer Hybrid Quantum Lock guide
 ├── docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md # Full protocol spec & telemetry
 ├── examples/discover_and_verify.py            # Read-only x402 + passport demo
 ├── tests/

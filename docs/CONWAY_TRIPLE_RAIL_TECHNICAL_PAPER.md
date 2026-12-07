@@ -81,12 +81,13 @@ All Solana token commitments below match `docs/public_claims.json` and `main.py`
 - **Agent Operating Hot Wallet (`payTo`):** `6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt`
 - **Creator Cold Vault (Offline Reserve):** `7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE`
 - **Jupiter Lock Vesting (Locked through `2027-11-12`, Program `LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn`):**
-  - **Total Locked (5 Escrows):** `11,998,217.10 $Conway-Sol` (~`12.00M`)
+  - **Total Locked (6 Escrows):** `13,523,775.21 $Conway-Sol` (~`13.52M`)
   - **Lock #1 (`4,546,584.390888` tokens):** Escrow `BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR` · TX `3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB`
   - **Lock #2 (`3,005,242.655808` tokens):** Escrow `62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL` · TX `ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26`
   - **Lock #3 (`1,592,563.723379` tokens):** Escrow `F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG` · TX `5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ`
   - **Lock #4 (`1,458,383.373283` tokens):** Escrow `ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu` · TX `65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn`
   - **Lock #5 (`1,395,442.961111` tokens):** Escrow `HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx` · TX `5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E`
+  - **Lock #6 (`1,525,558.105643` tokens, `Conway01`):** Escrow `BGmMqzs2xqGeU8MLLLTrkQ3W7Gqgph7ty1vyKFD2KNUX` · TX `kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs`
 - **Verified Permanent Burns (`35,530,994 $Conway-Sol` / `3.55%` Total Supply Burned | `964,469,005.67` Current Supply):**
   - Includes **`513,827 $Conway-Sol`** burned directly via 6 verified autonomous buyback / treasury SPL Token-2022 `BurnChecked` transactions (expanding past the initial `2,000 $Conway-Sol` genesis milestone):
   - **Burn #1 (`1,000 $Conway-Sol` Genesis Burn):** `468VSNe3XFhaWqNKgvdWGHqHCBFoV3gNu758STFmEsX3q9EAvwgDGtE6wQvPcDrVkc7nKPbZgfmxKTs7G74t9oUg`
