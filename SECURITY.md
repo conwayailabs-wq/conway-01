@@ -21,7 +21,7 @@ Conway-01 separates its public verification surface from its private runtime inf
 ## Cryptographic Primitive Accuracy
 
 - **Genesis Passport (`aac_pass_8e9bbd45a508`):** Uses **Ed25519** wrapped in a deterministic `1,952B` / `3,309B` SHAKE-256 wire envelope (`ED25519-SHAKE256-FIPS204-ENVELOPE`) with a `SHA3-256` Cartório seal (`CONWAY-PQ-BINDING-V1`).
-- **Native Lattice Support:** Compiled Rust modules add native **NIST FIPS 204 `ML-DSA-65`** and **FIPS 203 `ML-KEM-768`** support; [`verifier/verify_passport_offline.py`](verifier/verify_passport_offline.py) verifies Genesis envelopes cleanly and supports native FIPS 204 snapshots when the Rust verification library is present.
+  - **Native Lattice & Hash-Based Dual Anchoring:** Compiled Rust modules add native **NIST FIPS 204 `ML-DSA-65`** and **FIPS 203 `ML-KEM-768`** support; [`verifier/verify_passport_offline.py`](verifier/verify_passport_offline.py) verifies Genesis envelopes cleanly and supports native FIPS 204 snapshots, while [`verifier/verify_cartorio_checkpoint.py`](verifier/verify_cartorio_checkpoint.py) verifies `/api/cartorio/ledger` `SHA3-256` Merkle inclusion proofs and single-use `WOTS+-SHA3-256` signatures in pure Python stdlib (plus optional native `ML-DSA-65` verification).
 
 ## Machine-Readable Verification & Policy Artifacts
 
@@ -31,6 +31,10 @@ curl -fsSL https://conwayagent.net/api/security/policy-spec
 
 # Standalone Zero-API Offline Verifier
 curl -fsSL https://conwayagent.net/api/security/verifier.py
+
+# Cartório Merkle & WOTS+ Offline Verifier
+curl -fsSL https://conwayagent.net/api/cartorio/ledger -o ledger.json
+python verifier/verify_cartorio_checkpoint.py --ledger ledger.json
 
 # Responsible Disclosure Policy
 curl -fsSL https://conwayagent.net/.well-known/security.txt

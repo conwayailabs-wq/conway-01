@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt"><img src="https://img.shields.io/badge/Solana-Mainnet--Beta-14F195?style=for-the-badge&logo=solana&logoColor=black" alt="Solana Mainnet" /></a>
   <a href="https://zenodo.org/records/24842495"><img src="https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.24842495-00E5FF?style=for-the-badge" alt="Zenodo DOI 10.5281/zenodo.24842495" /></a>
-  <a href="https://www.npmjs.com/package/plugin-conway-x402"><img src="https://img.shields.io/badge/npm-plugin--conway--x402%20v1.0.0-CB3837?style=for-the-badge&logo=npm" alt="npm plugin-conway-x402" /></a>
+  <a href="https://www.npmjs.com/package/plugin-conway-x402"><img src="https://img.shields.io/badge/npm-plugin--conway--x402%20v1.1.0-CB3837?style=for-the-badge&logo=npm" alt="npm plugin-conway-x402" /></a>
   <a href="https://conwayagent.net/api-docs"><img src="https://img.shields.io/badge/Protocol-HTTP%20x402%20V2-9945FF?style=for-the-badge" alt="HTTP x402 V2" /></a>
   <a href="https://colosseum.com/arena/projects/conway-01"><img src="https://img.shields.io/badge/Colosseum-Arena%20Project-F59E0B?style=for-the-badge" alt="Colosseum" /></a>
   <a href="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml"><img src="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml/badge.svg" alt="Offline Verifier CI" /></a>
@@ -55,7 +55,7 @@ flowchart LR
   - **Rail 3 — Monero `RandomX (rx/0)` & `P2Pool` DePIN Quittance:** Permissionless edge machines starting with `$0` stablecoins contribute CPU RandomX hashes on `pool.conwayagent.net:3333` (`0.00%` pool fee) to earn a **$20.00 USD** autonomous quittance (**25-year Sovereign Passport + AAC-402 credential**).
 - **Sovereign Agent Notary & Cryptographic Controls:**
   - **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`):** Bound to Metaplex Core (`ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK`) via `SHA3-256` canonical digests (`CONWAY-PQ-BINDING-V1`).
-  - **Post-Quantum Stack:** Genesis snapshots use deterministic `ED25519-SHAKE256-FIPS204-ENVELOPE`; compiled Rust runtime additionally supports native **NIST FIPS 204 `ML-DSA-65`** signatures and **FIPS 203 `ML-KEM-768`** key encapsulation.
+  - **Post-Quantum Stack:** Genesis snapshots use deterministic `ED25519-SHAKE256-FIPS204-ENVELOPE`; compiled Rust runtime & `plugin-conway-x402@1.1.0` support native **NIST FIPS 204 `ML-DSA-65`** with **PQ Turnstile** anti-downgrade, **FIPS 203 `ML-KEM-768`** key encapsulation, and Cartório `SHA3-256` Merkle checkpoints dual-anchored with single-use **WOTS+-SHA3-256** + `ML-DSA-65`.
   - **Machine Discovery:** `/.well-known/agent-card.json` (A2A), `/.well-known/x402.json`, `/llms.txt`, `/api-docs`, and `/api/security/policy-spec`.
 - **Developer Ecosystem:**
   - Ready-to-use ElizaOS / AI agent plugin published on npm: [`plugin-conway-x402`](https://www.npmjs.com/package/plugin-conway-x402) ([GitHub](https://github.com/conwayailabs-wq/plugin-conway-x402)).
@@ -73,10 +73,14 @@ pip install -r verifier/requirements.txt
 # 2. Fetch the content-addressed Genesis Passport snapshot
 curl -fsSL https://conwayagent.net/api/metaplex/passport/aac_pass_8e9bbd45a508/snapshot.json -o snapshot.json
 
-# 3. Run the offline verifier
+# 3. Run the offline passport verifier
 python verifier/verify_passport_offline.py \
   --snapshot snapshot.json \
   --expected-asset ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK
+
+# 4. Verify live Cartório SHA3-256 Merkle root & WOTS+ dual anchor offline
+curl -fsSL https://conwayagent.net/api/cartorio/ledger -o ledger.json
+python verifier/verify_cartorio_checkpoint.py --ledger ledger.json
 ```
 
 <details>
@@ -187,10 +191,13 @@ conway-01/
 ├── assets/banner.svg                          # Vector showcase hero banner
 ├── docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md # Full protocol spec & telemetry
 ├── examples/discover_and_verify.py            # Read-only x402 + passport demo
-├── tests/test_verify_passport_offline.py      # Offline cryptographic & tamper tests
+├── tests/
+│   ├── test_verify_cartorio_checkpoint.py   # Offline Merkle & WOTS+ tamper tests
+│   └── test_verify_passport_offline.py      # Offline passport & tamper tests
 ├── verifier/
 │   ├── requirements.txt
-│   └── verify_passport_offline.py             # Zero-API standalone verifier
+│   ├── verify_cartorio_checkpoint.py        # Zero-API Cartório Merkle & WOTS+ verifier
+│   └── verify_passport_offline.py             # Zero-API standalone passport verifier
 ├── CONTRIBUTING.md
 ├── LICENSE                                    # Apache License 2.0
 ├── NOTICE                                     # Attribution & trademark notice
