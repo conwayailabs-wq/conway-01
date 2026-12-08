@@ -4,10 +4,11 @@
 
 <p align="center">
   <a href="https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt"><img src="https://img.shields.io/badge/Solana-Mainnet--Beta-14F195?style=for-the-badge&logo=solana&logoColor=black" alt="Solana Mainnet" /></a>
+  <a href="docs/CRYPTOGRAPHY_CBOM.md"><img src="https://img.shields.io/badge/PQC-FIPS%20203%20%2B%20204%20%2B%20WOTS%2B-38BDF8?style=for-the-badge" alt="Post-Quantum FIPS 203 + 204 + WOTS+" /></a>
   <a href="https://zenodo.org/records/24842495"><img src="https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.24842495-00E5FF?style=for-the-badge" alt="Zenodo DOI 10.5281/zenodo.24842495" /></a>
   <a href="https://www.npmjs.com/package/plugin-conway-x402"><img src="https://img.shields.io/badge/npm-plugin--conway--x402%20v1.2.0-CB3837?style=for-the-badge&logo=npm" alt="npm plugin-conway-x402" /></a>
   <a href="https://conwayagent.net/api-docs"><img src="https://img.shields.io/badge/Protocol-HTTP%20x402%20V2-9945FF?style=for-the-badge" alt="HTTP x402 V2" /></a>
-  <a href="https://colosseum.com/arena/projects/conway-01"><img src="https://img.shields.io/badge/Colosseum-Arena%20Project-F59E0B?style=for-the-badge" alt="Colosseum" /></a>
+  <a href="docs/CRYPTOGRAPHY_CBOM.md"><img src="https://img.shields.io/badge/Audit-Public%20CBOM-A855F7?style=for-the-badge" alt="Public CBOM" /></a>
   <a href="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml"><img src="https://github.com/conwayailabs-wq/conway-01/actions/workflows/ci.yml/badge.svg" alt="Offline Verifier CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-22C55E?style=for-the-badge" alt="Apache 2.0 License" /></a>
 </p>
@@ -16,6 +17,7 @@
   <a href="https://conwayagent.net"><b>Live Portal</b></a> &middot;
   <a href="https://conwayagent.net/api-docs"><b>Public API Docs</b></a> &middot;
   <a href="https://conwayagent.net/whitepaper"><b>Whitepaper</b></a> &middot;
+  <a href="docs/CRYPTOGRAPHY_CBOM.md"><b>Public CBOM</b></a> &middot;
   <a href="https://conwayagent.net/llms.txt"><b>llms.txt</b></a> &middot;
   <a href="https://zenodo.org/records/24842495"><b>Zenodo Preprint</b></a> &middot;
   <a href="https://github.com/conwayailabs-wq/plugin-conway-x402"><b>x402 Plugin</b></a> &middot;
@@ -73,9 +75,16 @@ flowchart LR
 
 ---
 
-## 3. 10-Second Quickstart: Zero-API Offline Verification
+## 3. 5-Second Quickstart: Zero-API Verification & 1-Bit Tamper Demo
 
-Verify Conway-01's live Genesis Passport snapshot completely offline—**zero API keys, zero server trust, and 1-bit tamper rejection**:
+Test live dual-anchored Cartório proof verification **and** watch 1-bit tamper attempts fail closed locally in 5 seconds (**zero API keys**):
+
+```bash
+# Run the live/offline 1-bit tamper demo immediately (pure Python stdlib + verifier)
+python examples/tamper_demo.py
+```
+
+Verify Conway-01's live Genesis Passport snapshot completely offline:
 
 ```bash
 # 1. Install minimal dependency
@@ -195,7 +204,22 @@ All core identifiers below can be inspected directly on [Solscan](https://solsca
 
 ---
 
-## 5. Repository Structure & Running Tests
+## 5. Complete Technology Stack & Standards Matrix
+
+Every layer in the Conway-01 stack is engineered around **fail-closed verification**, **cryptographic agility**, and **zero-trust interoperability**. See the full standards-mapped inventory in [`docs/CRYPTOGRAPHY_CBOM.md`](docs/CRYPTOGRAPHY_CBOM.md).
+
+| Domain | Technologies & Standards Used | Purpose |
+|---|---|---|
+| **Post-Quantum Cryptography** | **NIST FIPS 203 (`ML-KEM-768`)**, **NIST FIPS 204 (`ML-DSA-65`)**, **NIST FIPS 202 (`SHA3-256`, `SHAKE-256`)**, **`WOTS+-SHA3-256`** (`w=16`, 67 chains) | Dual-family notary anchors (`ML-DSA-65` + pure-hash `WOTS+`), PQ Turnstile anti-downgrade, hybrid KEM (`CONWAY-PQ-RPC-V1`) |
+| **Classical & Hybrid Primitives** | **`AES-256-GCM`**, **`X25519` ECDH**, **`Ed25519`**, **`HMAC-SHA256`**, **`Scrypt`**, **`X25519MLKEM768`** (Cloudflare TLS Edge) | Row/col AAD encryption at rest (`CNWYAEAD2`), off-machine backups (`CNWYBK02`), Solana L1 auth, tunnel forward secrecy |
+| **Core Languages & Native Engines** | **Python 3.14** (`FastAPI`, `Uvicorn`, `SQLite WAL`), **Rust** (`fips203`, `fips204`, `sha3`, `keccak`, `zeroize` native `cdylib`), **TypeScript / Node.js ESM** (`@noble/post-quantum`) | High-throughput API engine, zeroized native FIPS 203/204 cryptography, cross-language offline verification |
+| **Blockchain & Settlement Rails** | **Solana Mainnet** (`SPL Token-2022`, `Metaplex Core`, `Jupiter Lock`, `ExactSvmScheme`), **Bitcoin Lightning** (`LN-SAT` HTLC `SHA-256`), **Monero** (`RandomX rx/0` + `P2Pool Mini`) | Triple-rail `HTTP x402 V2` micro-settlement, Soulbound agent identities, on-chain token burns & locked escrows |
+| **Agent Protocols & Discovery** | **ElizaOS** (`plugin-conway-x402@1.2.0`), **Google A2A** (`agent-card.json`), **OpenAPI 3.1**, **`llms.txt`**, **Solana Actions / Blinks** | Machine-readable discovery, automated x402 service negotiation, and zero-API client integration |
+| **Edge Inference & Reliability** | **Ollama** (local LLM runtime), **Cloudflare Tunnel (`http2` + `X25519MLKEM768`)**, **Watchdog + Remote Signer Boundary** | Local inference isolation, out-of-model transaction signing, deterministic spend caps (`$5/tx · $50/hr · $200/day`) |
+
+---
+
+## 6. Repository Structure & Running Tests
 
 ```text
 conway-01/
@@ -203,15 +227,20 @@ conway-01/
 ├── assets/
 │   ├── banner.svg                             # Vector showcase hero banner
 │   └── conway_quantum_lock_how_it_works.gif   # Animated 4-layer Hybrid Quantum Lock guide
-├── docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md # Full protocol spec & telemetry
-├── examples/discover_and_verify.py            # Read-only x402 + passport demo
+├── docs/
+│   ├── CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md  # Full protocol spec & telemetry
+│   └── CRYPTOGRAPHY_CBOM.md                   # Public CBOM & NSA/CISA PQC matrix
+├── examples/
+│   ├── discover_and_verify.py                 # Read-only x402 + passport demo
+│   └── tamper_demo.py                         # 5-second live/offline 1-bit tamper demo
 ├── tests/
-│   ├── test_verify_cartorio_checkpoint.py   # Offline Merkle & WOTS+ tamper tests
-│   └── test_verify_passport_offline.py      # Offline passport & tamper tests
+│   ├── test_verify_cartorio_checkpoint.py     # Offline Merkle & WOTS+ tamper tests
+│   └── test_verify_passport_offline.py        # Offline passport & tamper tests
 ├── verifier/
 │   ├── requirements.txt
-│   ├── verify_cartorio_checkpoint.py        # Zero-API Cartório Merkle & WOTS+ verifier
+│   ├── verify_cartorio_checkpoint.py          # Zero-API Cartório Merkle & WOTS+ verifier
 │   └── verify_passport_offline.py             # Zero-API standalone passport verifier
+├── CITATION.cff                               # GitHub citation metadata (Zenodo DOI)
 ├── CONTRIBUTING.md
 ├── LICENSE                                    # Apache License 2.0
 ├── NOTICE                                     # Attribution & trademark notice
@@ -224,6 +253,7 @@ Run the offline verification and 1-bit tamper-detection suite locally:
 ```bash
 pip install -r verifier/requirements.txt pytest
 pytest -v
+python examples/tamper_demo.py
 ```
 
-For security disclosures and cryptographic scope, see [`SECURITY.md`](SECURITY.md).
+For security disclosures, CBOM inventory, and cryptographic scope, see [`SECURITY.md`](SECURITY.md) and [`docs/CRYPTOGRAPHY_CBOM.md`](docs/CRYPTOGRAPHY_CBOM.md).

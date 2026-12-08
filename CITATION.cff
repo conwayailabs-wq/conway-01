@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "Conway-01: Sovereign Autonomous AI Agent Infrastructure with Triple-Rail x402 V2 Settlement & Dual-Family Post-Quantum Security"
+message: "If you reference Conway-01, its dual-family Cartório PQ verification architecture, or HTTP x402 V2 triple-rail settlement specs in your work, please cite this repository and the Zenodo preprint."
+type: software
+authors:
+  - name: "Conway AI Labs"
+    alias: "conwayailabs-wq"
+repository-code: "https://github.com/conwayailabs-wq/conway-01"
+url: "https://conwayagent.net"
+license: Apache-2.0
+version: "1.2.0"
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24842495"
+keywords:
+  - post-quantum-cryptography
+  - pqc
+  - ml-dsa-65
+  - ml-kem-768
+  - wots-plus
+  - sha3-256
+  - x402
+  - solana
+  - ai-agents
+  - cbom
+  - verifiable-credentials
+preferred-citation:
+  type: article
+  title: "Conway-01 Triple-Rail Autonomous Settlement & Hybrid Post-Quantum Cartório Specification"
+  authors:
+    - name: "Conway AI Labs"
+  doi: "10.5281/zenodo.24842495"
+  url: "https://zenodo.org/records/24842495"
+  year: 2026
