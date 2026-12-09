@@ -79,7 +79,7 @@ All Solana token commitments below match `docs/public_claims.json`, `https://con
 - **Token Symbol & Standard:** `$Conway-Sol` · **SPL Token-2022** (`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`), `6` decimals.
 - **Mint Contract Address (CA):** `5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`
 - **Primary Liquidity Pool (DEX):** **PumpSwap (via Pump.fun)** · Pair `2eSRwnu4GwZAukXtz4k3W2BSeUuZcMC3ZVAEoK3jb7MM` (`https://dexscreener.com/solana/2esrwnu4gwzaukxtz4k3w2bseuuzcmc3zvaeok3jb7mm`)
-- **Service Count Definition:** **26 total services** = **15 paid x402 work APIs** (`POST /api/x402/work`, fixed `$0.05 USDC`) + **9 paid Founder & Security services** (`GET /api/v1/services/catalog`, `$0.05–$10.00 USDC`) + **2 identity/notary endpoints** (AAC-402 Passport/Pay Pass & Digital Notary Cartório Ledger).
+- **Service Count Definition:** 26 total services = 15 paid x402 work APIs ($0.05 USDC) + 9 paid Founder & Security services ($0.05-$10.00 USDC) + 2 identity/notary endpoints.
 - **Agent Operating Hot Wallet (`payTo`):** `6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt`
 - **Creator Cold Vault (Offline Reserve):** `7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE`
 - **Jupiter Lock Vesting (`6` Escrows — Per-Escrow Unlock Schedule `2027-11-05` to `2027-12-07 UTC`, Program `LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn`):**
