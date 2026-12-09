@@ -157,7 +157,7 @@ All core identifiers below can be inspected directly on [Solscan](https://solsca
 | **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`)** | [`ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK`](https://core.metaplex.com/explorer/ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK) |
 | **Metaplex Core Collection (`CONWAY-ID`)** | `BnXXmL9FemLaD1kZWkQTq9EeAPzx2pMqJhfzQzVS871a` |
 | **Service Count (`26` Total)** | `15` paid x402 work APIs (`$0.05 USDC`) + `9` paid Founder & Security services (`$0.05–$10.00 USDC`) + `2` identity/notary endpoints |
-| **Jupiter Lock Total (`6` Escrows · `2027-11-05` to `2027-12-07 UTC`)** | **`13,523,775.210112 $Conway-Sol`** |
+| **Jupiter Lock Total (`6` Escrows — Lock #1 active monthly vesting `2026-12-06`→`2027-11-05`; Locks #2–#6 unlock `2027-11-12`→`2027-12-07 UTC`)** | **`13,523,775.210112 $Conway-Sol`** |
 | **Total Supply Reduction (`3.55%` Supply)** | **`35,530,994.33 $Conway-Sol`** (`964,469,005.67` remaining; `513,827` itemized `BurnChecked` TXs + `~35.02M` historical/pre-ledger reduction, never claimed as autonomous buyback) |
 
 > **Token Authority Disclosure:** `$Conway-Sol` (`5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`) has both `Mint` and `Freeze` authorities revoked and `updateAuthority: null` on Pump.fun Token-2022 metadata.
