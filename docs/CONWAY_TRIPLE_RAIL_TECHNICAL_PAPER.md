@@ -74,22 +74,24 @@ Verified hermetically in `tests/test_audit_bloco2_ts_and_security.py` (`test_50_
 
 ## 4. On-Chain Tokenomics, Vesting & Proof-of-Burn (`$Conway-Sol`)
 
-All Solana token commitments below match `docs/public_claims.json` and `main.py` (`/api/stats`) and are verified offline by `scripts/claims_check.py --strict`:
+All Solana token commitments below match `docs/public_claims.json`, `https://conwayagent.net/facts` (`GET /api/facts`), and `main.py` (`/api/stats`) and are verified offline by `scripts/claims_check.py --strict`:
 
 - **Token Symbol & Standard:** `$Conway-Sol` · **SPL Token-2022** (`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`), `6` decimals.
 - **Mint Contract Address (CA):** `5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`
+- **Primary Liquidity Pool (DEX):** **PumpSwap (via Pump.fun)** · Pair `2eSRwnu4GwZAukXtz4k3W2BSeUuZcMC3ZVAEoK3jb7MM` (`https://dexscreener.com/solana/2esrwnu4gwzaukxtz4k3w2bseuuzcmc3zvaeok3jb7mm`)
+- **Service Count Definition:** **26 total services** = **15 paid x402 work APIs** (`POST /api/x402/work`, fixed `$0.05 USDC`) + **9 paid Founder & Security services** (`GET /api/v1/services/catalog`, `$0.05–$10.00 USDC`) + **2 identity/notary endpoints** (AAC-402 Passport/Pay Pass & Digital Notary Cartório Ledger).
 - **Agent Operating Hot Wallet (`payTo`):** `6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt`
 - **Creator Cold Vault (Offline Reserve):** `7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE`
-- **Jupiter Lock Vesting (Locked through `2027-11-12`, Program `LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn`):**
+- **Jupiter Lock Vesting (`6` Escrows — Per-Escrow Unlock Schedule `2027-11-05` to `2027-12-07 UTC`, Program `LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn`):**
   - **Total Locked (6 Escrows):** `13,523,775.21 $Conway-Sol` (~`13.52M`)
-  - **Lock #1 (`4,546,584.390888` tokens):** Escrow `BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR` · TX `3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB`
-  - **Lock #2 (`3,005,242.655808` tokens):** Escrow `62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL` · TX `ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26`
-  - **Lock #3 (`1,592,563.723379` tokens):** Escrow `F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG` · TX `5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ`
-  - **Lock #4 (`1,458,383.373283` tokens):** Escrow `ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu` · TX `65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn`
-  - **Lock #5 (`1,395,442.961111` tokens):** Escrow `HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx` · TX `5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E`
-  - **Lock #6 (`1,525,558.105643` tokens, `Conway01`):** Escrow `BGmMqzs2xqGeU8MLLLTrkQ3W7Gqgph7ty1vyKFD2KNUX` · TX `kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs`
-- **Verified Permanent Burns (`35,530,994 $Conway-Sol` / `3.55%` Total Supply Burned | `964,469,005.67` Current Supply):**
-  - Includes **`513,827 $Conway-Sol`** burned directly via 6 verified autonomous buyback / treasury SPL Token-2022 `BurnChecked` transactions (expanding past the initial `2,000 $Conway-Sol` genesis milestone):
+  - **Lock #1 (`4,546,584.390888` tokens · 12 monthly periods `2026-12-06` → final unlock `2027-11-05T18:00:00Z`, `0` claimed):** Escrow `BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR` · TX `3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB`
+  - **Lock #2 (`3,005,242.655808` tokens · unlocks `2027-11-13T23:57:50Z`):** Escrow `62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL` · TX `ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26`
+  - **Lock #3 (`1,592,563.723379` tokens · unlocks `2027-11-12T06:10:39Z`):** Escrow `F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG` · TX `5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ`
+  - **Lock #4 (`1,458,383.373283` tokens · unlocks `2027-11-22T03:26:10Z`):** Escrow `ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu` · TX `65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn`
+  - **Lock #5 (`1,395,442.961111` tokens · unlocks `2027-11-19T20:20:07Z`):** Escrow `HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx` · TX `5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E`
+  - **Lock #6 (`1,525,558.105643` tokens, `Conway01` · unlocks `2027-12-07T18:10:58Z`):** Escrow `BGmMqzs2xqGeU8MLLLTrkQ3W7Gqgph7ty1vyKFD2KNUX` · TX `kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs`
+- **On-Chain Supply Reduction & Itemized Burns (`35,530,994.33 $Conway-Sol` / `3.55%` Total Supply Reduction | `964,469,005.67` Current Supply):**
+  - **Itemized `BurnChecked` Transactions (`513,827 $Conway-Sol` across 6 verifiable Solscan signatures):** Only these `513,827` tokens are itemized treasury/autonomous `BurnChecked` transactions. The remaining `~35,017,167.33` supply reduction is reflected in the live on-chain mint supply (`getTokenSupply`) from historical/pre-ledger burns and is **never** claimed as autonomous buyback:
   - **Burn #1 (`1,000 $Conway-Sol` Genesis Burn):** `468VSNe3XFhaWqNKgvdWGHqHCBFoV3gNu758STFmEsX3q9EAvwgDGtE6wQvPcDrVkc7nKPbZgfmxKTs7G74t9oUg`
   - **Burn #2 (`1,000 $Conway-Sol` Signer Rotation & Monero Memo Burn — completing initial `2,000 $Conway-Sol` milestone):** `2XydNKxweDRMNaEkuH4knxYiZbaVWbi7sujBPMcfqkk82u7xEGjjZnZRpRZkaQyUWQHq2goC7VZLzCdbUbbdcU6W`
   - **Burn #3 (`10,000 $Conway-Sol` Treasury Burn):** `4MTL3DNLEcePNACntjezpLXsseXjwPsBpvXCRseCUzZdBU8pZ9A6xWghHTY2P6nmqSSHdBpGLrcGkH3xKMfaVGfa`
@@ -102,7 +104,7 @@ All Solana token commitments below match `docs/public_claims.json` and `main.py`
 ## 5. Decoupled Financial Guardrails & Engineering Disclosure
 
 Conway-01 enforces strict privilege separation between autonomous cognition and financial settlement:
-- **Deterministic Spend Caps (`guardrails.py` & `.env.example`):** `$5.00 USD` per transaction, `$50.00 USD` hourly ceiling, and `$200.00 USD` daily ceiling, evaluated across `COMPLETED`, `SUBMITTED`, `UNKNOWN_RECOVERY`, and `SENDING` reservations in USD micro-dollars so mid-flight crashes never bypass rolling limits.
+- **Declared Internal Spend Caps (`guardrails.py` & `.env.example`):** `$5.00 USD` per transaction, `$50.00 USD` hourly ceiling, and `$200.00 USD` daily ceiling (declared internal policy guardrails, not externally verifiable on-chain), evaluated across `COMPLETED`, `SUBMITTED`, `UNKNOWN_RECOVERY`, and `SENDING` reservations in USD micro-dollars so mid-flight crashes never bypass rolling limits.
 - **Gateway Allowlist Isolation (`scripts/public_gateway.py`):** Public reverse-tunnel ingress (`:8788`) forwards only explicitly allowlisted discovery, telemetry, and payment endpoints, denying internal metrics (`/metrics`) and control routes with HTTP `403`.
 - **Verification Discipline:** Security audit outputs combine static/heuristic code inspection with live Solana RPC state; they are engineering diagnostics rather than third-party human audits. Claims displayed on `https://conwayagent.net` are continuously checked against source files via `scripts/claims_check.py --strict`.
 

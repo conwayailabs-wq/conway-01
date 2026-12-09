@@ -9,8 +9,8 @@ repository-code: "https://github.com/conwayailabs-wq/conway-01"
 url: "https://conwayagent.net"
 license: Apache-2.0
 version: "1.2.0"
-date-released: "2026-12-08"
-doi: "10.5281/zenodo.24842495"
+date-released: "2026-12-09"
+doi: "10.5281/zenodo.24842494"
 keywords:
   - post-quantum-cryptography
   - pqc
@@ -28,6 +28,6 @@ preferred-citation:
   title: "Conway-01 Triple-Rail Autonomous Settlement & Hybrid Post-Quantum Cartório Specification"
   authors:
     - name: "Conway AI Labs"
-  doi: "10.5281/zenodo.24842495"
-  url: "https://zenodo.org/records/24842495"
+  doi: "10.5281/zenodo.24842494"
+  url: "https://doi.org/10.5281/zenodo.24842494"
   year: 2026

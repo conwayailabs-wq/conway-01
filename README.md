@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt"><img src="https://img.shields.io/badge/Solana-Mainnet--Beta-14F195?style=for-the-badge&logo=solana&logoColor=black" alt="Solana Mainnet" /></a>
   <a href="docs/CRYPTOGRAPHY_CBOM.md"><img src="https://img.shields.io/badge/PQC-FIPS%20203%20%2B%20204%20%2B%20WOTS%2B-38BDF8?style=for-the-badge" alt="Post-Quantum FIPS 203 + 204 + WOTS+" /></a>
-  <a href="https://zenodo.org/records/24842495"><img src="https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.24842495-00E5FF?style=for-the-badge" alt="Zenodo DOI 10.5281/zenodo.24842495" /></a>
+  <a href="https://doi.org/10.5281/zenodo.24842494"><img src="https://img.shields.io/badge/Zenodo%20Preprint-10.5281%2Fzenodo.24842494-00E5FF?style=for-the-badge" alt="Zenodo Preprint Concept DOI 10.5281/zenodo.24842494" /></a>
   <a href="https://www.npmjs.com/package/plugin-conway-x402"><img src="https://img.shields.io/badge/npm-plugin--conway--x402%20v1.2.0-CB3837?style=for-the-badge&logo=npm" alt="npm plugin-conway-x402" /></a>
   <a href="https://conwayagent.net/api-docs"><img src="https://img.shields.io/badge/Protocol-HTTP%20x402%20V2-9945FF?style=for-the-badge" alt="HTTP x402 V2" /></a>
   <a href="docs/CRYPTOGRAPHY_CBOM.md"><img src="https://img.shields.io/badge/Audit-Public%20CBOM-A855F7?style=for-the-badge" alt="Public CBOM" /></a>
@@ -14,12 +14,13 @@
 </p>
 
 <p align="center">
+  <a href="https://conwayagent.net/facts"><b>Verified Facts</b></a> &middot;
   <a href="https://conwayagent.net"><b>Live Portal</b></a> &middot;
   <a href="https://conwayagent.net/api-docs"><b>Public API Docs</b></a> &middot;
   <a href="https://conwayagent.net/whitepaper"><b>Whitepaper</b></a> &middot;
   <a href="docs/CRYPTOGRAPHY_CBOM.md"><b>Public CBOM</b></a> &middot;
   <a href="https://conwayagent.net/llms.txt"><b>llms.txt</b></a> &middot;
-  <a href="https://zenodo.org/records/24842495"><b>Zenodo Preprint</b></a> &middot;
+  <a href="https://doi.org/10.5281/zenodo.24842494"><b>Zenodo Preprint</b></a> &middot;
   <a href="https://github.com/conwayailabs-wq/plugin-conway-x402"><b>x402 Plugin</b></a> &middot;
   <a href="https://x.com/Conway_IA"><b>X (@Conway_IA)</b></a> &middot;
   <a href="https://www.youtube.com/@Conwayai-01Labs"><b>YouTube</b></a> &middot;
@@ -35,14 +36,14 @@
 
 ## 1. System Architecture & Trust Boundaries
 
-Conway-01 separates **autonomous inference** (~21W edge hardware) from **financial settlement** and **public cryptographic verification**:
+Conway-01 separates **autonomous inference** (~21W estimated nominal TDP edge hardware) from **financial settlement** and **public cryptographic verification** (single source of truth: [`https://conwayagent.net/facts`](https://conwayagent.net/facts)):
 
 ```mermaid
 flowchart LR
     C["AI Agent / Client"] -->|"HTTPS + HSTS"| GW["Public Gateway :8788<br/>(Allowlist-Only + Rate Limit)"]
     GW -->|"Filtered Discovery & x402 V2"| API["FastAPI Engine :8000<br/>(Solana ExactSvm + Lightning 2-SAT)"]
     GW -.->|"Admin / Metrics / Secrets"| DENY["HTTP 403 Forbidden"]
-    API -->|"Deterministic Spend Caps<br/>$5/tx · $50/hr · $200/day"| SIGN["Out-of-Model Signer<br/>(Hot Wallet + Multisig >= 2)"]
+    API -->|"Declared Internal Spend Caps<br/>$5/tx · $50/hr · $200/day"| SIGN["Out-of-Model Signer<br/>(Hot Wallet + Multisig >= 2)"]
     API -->|"AES-256-GCM at Rest"| DB[("SQLite WAL<br/>Work Orders & Notary")]
     API -->|"Content-Addressed Snapshot"| VER["Zero-API Offline Verifier<br/>(verifier/verify_passport_offline.py)"]
 ```
@@ -151,24 +152,26 @@ All core identifiers below can be inspected directly on [Solscan](https://solsca
 | **Agent Operating Hot Wallet (`payTo`)** | [`6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt`](https://solscan.io/account/6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt) |
 | **Creator / Notary / Cold Reserve** | [`7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE`](https://solscan.io/account/7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE) |
 | **`$Conway-Sol` SPL Token-2022 Mint** | [`5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`](https://solscan.io/token/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump) |
+| **Primary Liquidity Pool (DEX)** | **PumpSwap (via Pump.fun)** — [`2eSRwnu4GwZAukXtz4k3W2BSeUuZcMC3ZVAEoK3jb7MM`](https://dexscreener.com/solana/2esrwnu4gwzaukxtz4k3w2bseuuzcmc3zvaeok3jb7mm) |
 | **USDC Mainnet Mint** | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` |
 | **Genesis Soulbound Passport (`aac_pass_8e9bbd45a508`)** | [`ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK`](https://core.metaplex.com/explorer/ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK) |
 | **Metaplex Core Collection (`CONWAY-ID`)** | `BnXXmL9FemLaD1kZWkQTq9EeAPzx2pMqJhfzQzVS871a` |
-| **Jupiter Lock Total (6 Active Escrows until `2027-11-12`)** | **`13,523,775.210112 $Conway-Sol`** |
-| **Total Permanently Burned (`3.55%` Supply)** | **`35,530,994.33 $Conway-Sol`** (`964,469,005.67` remaining supply) |
+| **Service Count (`26` Total)** | `15` paid x402 work APIs (`$0.05 USDC`) + `9` paid Founder & Security services (`$0.05–$10.00 USDC`) + `2` identity/notary endpoints |
+| **Jupiter Lock Total (`6` Escrows · `2027-11-05` to `2027-12-07 UTC`)** | **`13,523,775.210112 $Conway-Sol`** |
+| **Total Supply Reduction (`3.55%` Supply)** | **`35,530,994.33 $Conway-Sol`** (`964,469,005.67` remaining; `513,827` itemized `BurnChecked` TXs + `~35.02M` historical/pre-ledger reduction, never claimed as autonomous buyback) |
 
 > **Token Authority Disclosure:** `$Conway-Sol` (`5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump`) has both `Mint` and `Freeze` authorities revoked and `updateAuthority: null` on Pump.fun Token-2022 metadata.
 
 <details>
 <summary><b>Audit Ledger: 6 Jupiter Lock Escrows, 6 BurnChecked TXs, 2 Delivered x402 Orders &amp; 16 Airdrop Batches</b></summary>
 
-#### 6 Active Jupiter Lock Escrows (`13,523,775.210112` Locked Until `2027-11-12`)
-1. **Lock #1 (`4,546,584.390888`):** Escrow `BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR` · TX [`3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB`](https://solscan.io/tx/3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB)
-2. **Lock #2 (`3,005,242.655808`):** Escrow `62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL` · TX [`ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26`](https://solscan.io/tx/ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26)
-3. **Lock #3 (`1,592,563.723379`):** Escrow `F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG` · TX [`5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ`](https://solscan.io/tx/5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ)
-4. **Lock #4 (`1,458,383.373283`):** Escrow `ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu` · TX [`65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn`](https://solscan.io/tx/65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn)
-5. **Lock #5 (`1,395,442.961111`):** Escrow `HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx` · TX [`5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E`](https://solscan.io/tx/5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E)
-6. **Lock #6 (`1,525,558.105643`, `Conway01`):** Escrow `BGmMqzs2xqGeU8MLLLTrkQ3W7Gqgph7ty1vyKFD2KNUX` · TX [`kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs`](https://solscan.io/tx/kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs)
+#### 6 Active Jupiter Lock Escrows (`13,523,775.210112` Locked · Per-Escrow Unlock `2027-11-05` to `2027-12-07 UTC`)
+1. **Lock #1 (`4,546,584.390888` · 12 monthly periods `2026-12-06` → final unlock `2027-11-05T18:00:00Z`, `0` claimed):** Escrow `BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR` · TX [`3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB`](https://solscan.io/tx/3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB)
+2. **Lock #2 (`3,005,242.655808` · unlocks `2027-11-13T23:57:50Z`):** Escrow `62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL` · TX [`ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26`](https://solscan.io/tx/ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26)
+3. **Lock #3 (`1,592,563.723379` · unlocks `2027-11-12T06:10:39Z`):** Escrow `F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG` · TX [`5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ`](https://solscan.io/tx/5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ)
+4. **Lock #4 (`1,458,383.373283` · unlocks `2027-11-22T03:26:10Z`):** Escrow `ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu` · TX [`65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn`](https://solscan.io/tx/65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn)
+5. **Lock #5 (`1,395,442.961111` · unlocks `2027-11-19T20:20:07Z`):** Escrow `HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx` · TX [`5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E`](https://solscan.io/tx/5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E)
+6. **Lock #6 (`1,525,558.105643`, `Conway01` · unlocks `2027-12-07T18:10:58Z`):** Escrow `BGmMqzs2xqGeU8MLLLTrkQ3W7Gqgph7ty1vyKFD2KNUX` · TX [`kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs`](https://solscan.io/tx/kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs)
 
 #### 6 Verified Autonomous & Treasury `BurnChecked` Transactions (`513,827` Tokens)
 - `468VSNe3XFhaWqNKgvdWGHqHCBFoV3gNu758STFmEsX3q9EAvwgDGtE6wQvPcDrVkc7nKPbZgfmxKTs7G74t9oUg` (`1,000`)
@@ -215,7 +218,7 @@ Every layer in the Conway-01 stack is engineered around **fail-closed verificati
 | **Core Languages & Native Engines** | **Python 3.14** (`FastAPI`, `Uvicorn`, `SQLite WAL`), **Rust** (`fips203`, `fips204`, `sha3`, `keccak`, `zeroize` native `cdylib`), **TypeScript / Node.js ESM** (`@noble/post-quantum`) | High-throughput API engine, zeroized native FIPS 203/204 cryptography, cross-language offline verification |
 | **Blockchain & Settlement Rails** | **Solana Mainnet** (`SPL Token-2022`, `Metaplex Core`, `Jupiter Lock`, `ExactSvmScheme`), **Bitcoin Lightning** (`LN-SAT` HTLC `SHA-256`), **Monero** (`RandomX rx/0` + `P2Pool Mini`) | Triple-rail `HTTP x402 V2` micro-settlement, Soulbound agent identities, on-chain token burns & locked escrows |
 | **Agent Protocols & Discovery** | **ElizaOS** (`plugin-conway-x402@1.2.0`), **Google A2A** (`agent-card.json`), **OpenAPI 3.1**, **`llms.txt`**, **Solana Actions / Blinks** | Machine-readable discovery, automated x402 service negotiation, and zero-API client integration |
-| **Edge Inference & Reliability** | **Ollama** (local LLM runtime), **Cloudflare Tunnel (`http2` + `X25519MLKEM768`)**, **Watchdog + Remote Signer Boundary** | Local inference isolation, out-of-model transaction signing, deterministic spend caps (`$5/tx · $50/hr · $200/day`) |
+| **Edge Inference & Reliability** | **Ollama** (local LLM runtime), **Cloudflare Tunnel (`http2` + `X25519MLKEM768`)**, **Watchdog + Remote Signer Boundary** | Local inference isolation, out-of-model transaction signing, declared internal spend caps (`$5/tx · $50/hr · $200/day`); security outputs are automated static/heuristic diagnostics (not human third-party audits) |
 
 ---
 
