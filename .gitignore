@@ -1,0 +1,245 @@
+# ============================================================
+#  Conway — Autonomous Solana Agent
+# ============================================================
+
+# ---- Runtime databases (SQLite / WAL) -----------------------
+*.db
+*.db-wal
+*.db-shm
+*.db.bak
+*.sqlite
+*.sqlite3
+
+# ---- Secrets & keys (NEVER commit) --------------------------
+.env
+.env.*
+.env*.bak*
+*.bak
+*.key
+*.keys
+.secrets/
+!.secrets/.gitkeep
+*.key
+*.pem
+*.p12
+secrets/
+credentials/
+*.pem
+*.key
+*keypair*.json
+*secret*.json
+sender_keypair.json
+
+# ---- Python artifacts ---------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# ---- Rust artifacts -----------------------------------------
+target/
+native/**/target/
+
+# ---- Node artifacts -----------------------------------------
+node_modules/
+
+# ---- Logs & temp files --------------------------------------
+*.log
+*.err
+logs/
+config_dump.txt
+# data/ holds the LIVE SQLite DB + launch sentinel.
+# Docker persists it via the conway-data volume; local dev persists it on disk.
+# It stays git-ignored, but MUST be volume-mounted/backed-up in every deploy
+# (wiping data/ re-triggers the database-amnesia duplicate-launch class).
+data/
+# Legacy duplicate-launch sentinel location (root). The live sentinel now lives
+# in data/ next to the DB (see database.write_launch_sentinel); this root file
+# is only read for migration of pre-existing installs. Runtime state, never
+# committed.
+/.memecoin_launched_onchain
+temp/
+tmp/
+*.tmp
+*.bak
+
+# ---- Binaries & large artifacts -----------------------------
+*.exe
+*.tar.bz2
+solana-release/
+solana-release.tar.bz2
+agave-install-init.exe
+
+# ---- Development scratch areas ------------------------------
+scratch/
+temp_automaton/
+output_files/
+temp_*/
+backup_*/
+# backups/ holds VERIFIED restore points written by scripts/backup_restore.py.
+# The .db files are already covered by "*.db"; the sidecar *.manifest.json is
+# not, and it is runtime state (hashes of a specific machine's DB), so the whole
+# directory stays out of git.
+backups/
+.trunk/
+
+# ---- Session artifacts (diagnostics, executors, probes) -----
+/_diag*.py
+/_patch_*.py
+/_core_new_*.py
+/execute_phase*.py
+/preflight_phase*.py
+/audit_capability.py
+/audit_phase21b.py
+/audit_tx.py
+/find_original.py
+/append_tool.py
+/check_final.py
+/debug_sqlite.py
+/execute_e2e.py
+/external_payment_sim.py
+/external_payment.js
+/gate6_verify.py
+/gate7_verify.py
+/patch_tests.py
+/query_chain.py
+/reconcile_readonly.py
+/reset_tx.py
+/revert_patch.py
+/soak_12b2.py
+/verify_devnet.py
+/verify_devnet_urllib.py
+
+# ---- Test / pytest output artifacts -------------------------
+pytest_*.log
+server-*.log
+server-*.err
+/pytest_output.txt
+/pytest_log.txt
+/test_output.txt
+/test_results.txt
+/test_stderr.txt
+/_test_run*.txt
+/_surv_test.txt
+/_final_test.txt
+/_revinho.txt
+*.test_write
+
+# ---- Path-glitch artifacts (tooling accidents) --------------
+er[A-Za-z]*.geminiantigravity*
+# SOUL.md is a runtime-evolved identity document (like state.db):
+# the template lives in agent_core/soul.py DEFAULT_SOUL; the live file
+# must never be committed.
+SOUL.md
+docs/SOUL.md
+
+# ---- Knowledge / identity backup artifacts (runtime state) ---
+# memory/ holds the LOCAL lesson log that agent_core/learner.py appends to.
+# The canonical knowledge lives in the SQLite DB (lessons, learned_skills,
+# agent_memory_v3); this JSON is a convenience mirror, never source of truth.
+memory/
+# .quantusafe/ holds the export snapshot + checksum written by
+# sync_knowledge(). It is a BACKUP ARTIFACT (potentially the agent's whole
+# memory dump), not code — committing it would leak knowledge AND create
+# constant churn. local_ck.txt is a LOCAL checksum, never a remote ack.
+.quantusafe/
+
+# Temp debug scripts (underscore prefix)
+scripts/_*.py
+# Temp debug outputs (pylint/pytest captures) and pytest temp dirs
+scripts/_*.txt
+scripts/_bt*/
+
+# ---- Root debug/scan outputs (underscore-prefixed txt) ----
+/_*.txt
+git_status.txt
+pytest_out.txt
+/scratch.git_probe.ps1
+/dev_test.sh
+/dev_run.py
+/dev_watch.py
+/find_offender.py
+
+/tests/_dbg_out.txt
+# ---- Stray / scratch files ----
+/0
+account_store/
+scripts/audit_capability.py
+scripts/check_final.py
+scripts/external_payment.js
+scripts/external_payment_sim.py
+scripts/seed_payment.py
+data/deployed_commit.txt
+
+# One-off repair/scratch scripts (kept locally, not part of the codebase)
+/archive/
+pytest_*.log
+
+# Optional local compose overrides (may hold OPERATOR_TOKEN) — never commit
+compose.env
+.env.*
+.env*.bak*
+*.bak
+*.key
+
+# Config dump (runtime introspection artefact — may contain live config values)
+config_dump.txt
+
+# Audit and local patch artifacts (never commit)
+CRITICAL_BUGS_REPORT.md
+*.diff
+.omc/
+
+# Scratch, test outputs, and diagnostic logs (never commit)
+scratch_*.txt
+pytest_*.txt
+first_fail.txt
+intercept_log.txt
+log_debug.txt
+warnings.txt
+*.diagnostic.txt
+docs/archive/rascunhos/
+
+
+# Relatorios de teste gerados (contem URLs de fixture que disparam o secret-scan)
+evidence/junit.xml
+
+llm.env
+.env
+.env.*
+!.env.example
+!docs/*.env.example
+reports/golden_latest/
+
+reports/gitleaks-baseline.json
+reports/gitleaks-current.json
+
+reports/owner_diag_*.txt
+reports/status_*.txt
+reports/readiness_*.json
+
+reports/work_orders/
+scripts/owner_diag.ps1
+
+# Runtime-generated reports and readiness snapshots (never track — avoids dirty git & leak risk)
+reports/DAILY_REPORT_AND_IMPROVEMENTS.md
+reports/evidence/ready_*.txt
+
+mapa_sistema.txt
+cmp_db.py
+cmp2.py
+bk_vps.py
+pc_counts.txt
+vps_counts.txt
+kaggle_exports/
+reports/evidence/airdrop_*.json
+diag_prod.txt
+*.bak_*
+
+*.bak*
+*.zip
