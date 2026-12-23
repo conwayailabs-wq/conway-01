@@ -1,0 +1,12 @@
+[package]
+name = "conway_simd_accel"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fips204 = { version = "0.5.0", default-features = false, features = ["ml-dsa-65", "default-rng"] }
+fips203 = { version = "0.5.0", default-features = false, features = ["ml-kem-768", "default-rng"] }
+zeroize = "1"

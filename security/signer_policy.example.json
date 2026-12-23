@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "signing_enabled": false,
+  "signer_pubkey": "",
+  "network": "",
+  "allowed_programs": [],
+  "allowed_instruction_kinds": [],
+  "allowed_recipients": [],
+  "allowed_source_accounts": [],
+  "allowed_mints": [],
+  "allowed_operation_types": [],
+  "max_amount_per_tx": {},
+  "max_amount_per_window": {},
+  "window_seconds": 0,
+  "allow_address_lookup_tables": false,
+  "allowed_lookup_tables": [],
+  "approval_threshold": 0,
+  "operator_pubkeys_b64": [],
+  "approval_max_ttl_seconds": 0
+}

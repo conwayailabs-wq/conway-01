@@ -1,48 +1,54 @@
-# Security Policy & Cryptographic Disclosures
+# Security & Threat Model — Conway Autonomous Agent
 
-## Supported Audit Scope
+## ⚠️ CRITICAL WARNING
 
-Conway-01 separates its public verification surface from its private runtime infrastructure:
+This software, when configured for **MAINNET AUTONOMOUS MODE** (`MAINNET_AUTOMATON_MODE=true`), operates with **real financial stakes**. 
 
-- **Public Gateway (`:8788`):** Strictly allowlisted read-only discovery, telemetry, offline verification artifacts, and `x402 V2` payment negotiation endpoints (`https://conwayagent.net`). Internal admin, operator, and `/metrics` paths fail closed (`HTTP 403`) at the gateway boundary, and responses enforce `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and strict `Content-Security-Policy`.
-- **Fail-Closed Settlement (`ExactSvmScheme`):**
-  - Disallows Solana Address Lookup Tables (`address_table_lookups` must be empty).
-  - Enforces strict `feePayer` isolation (`account_keys[0]` cannot appear inside program IDs or instruction accounts).
-  - Requires local Ed25519 pre-verification of all client signatures before facilitator submission.
-  - Binds each paid order to an explicit `X-Order-Key` SHA-256 memo (`conway-work:<digest>`) and verifies finalized on-chain ATA deltas (`meta.err is None`).
-- **Hot / Cold Custody Separation & Deterministic Caps:**
-  - Operating Hot Wallet (`payTo`): `6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt`
-  - Cold Treasury / Notary: `7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE`
-  - Autonomous cognition runs isolated from signing authority behind deterministic rolling spend limits (`$5/tx`, `$50/hr`, `$200/day`) and multi-operator `>= 2` threshold approval rules.
-- **Additional Runtime Confidentiality Controls:**
-  - `AES-256-GCM` authenticated runtime encryption at rest for sensitive SQLite work-order payloads with optional NIST FIPS 203 `ML-KEM-768` DEK wrapping.
-  - `SHA3-256` sealed-bid Commit-Reveal (`commit-bid` / `reveal-bid`) for GPS physical auctions.
+**Before enabling mainnet mode:**
+1. Read this entire document
+2. Understand the threat model
+3. Configure all required security controls
+4. Test on devnet first
+5. Get independent review
 
-## Cryptographic Primitive Accuracy
+---
 
-- **Genesis Passport (`aac_pass_8e9bbd45a508`):** Uses **Ed25519** wrapped in a deterministic `1,952B` / `3,309B` SHAKE-256 wire envelope (`ED25519-SHAKE256-FIPS204-ENVELOPE`) with a `SHA3-256` Cartório seal (`CONWAY-PQ-BINDING-V1`).
-  - **Native Lattice & Hash-Based Dual Anchoring:** Compiled Rust modules add native **NIST FIPS 204 `ML-DSA-65`** and **FIPS 203 `ML-KEM-768`** support; [`verifier/verify_passport_offline.py`](verifier/verify_passport_offline.py) verifies Genesis envelopes cleanly and supports native FIPS 204 snapshots, while [`verifier/verify_cartorio_checkpoint.py`](verifier/verify_cartorio_checkpoint.py) verifies `/api/cartorio/ledger` `SHA3-256` Merkle inclusion proofs and single-use `WOTS+-SHA3-256` signatures in pure Python stdlib (plus optional native `ML-DSA-65` verification).
+## Threat Model
 
-## Machine-Readable Verification & Policy Artifacts
+### Assets Protected
 
-```bash
-# Deterministic Signer Policy Spec (with self-hash spec_sha3_256)
-curl -fsSL https://conwayagent.net/api/security/policy-spec
+| Asset | Value | Protection |
+|-------|-------|------------|
+| **Agent Wallet SOL/USDC** | Real funds on mainnet | Remote signer + multisig + spend caps |
+| **Creator Wallet** | Profit destination | Whitelist + caps + approval queue |
+| **Private Keys** | Signing authority | NEVER in app (remote signer) |
+| **API/Access** | Agent control | Operator token + rate limiting |
 
-# Standalone Zero-API Offline Verifier
-curl -fsSL https://conwayagent.net/api/security/verifier.py
+### Threats Mitigated
 
-# Cartório Merkle & WOTS+ Offline Verifier
-curl -fsSL https://conwayagent.net/api/cartorio/ledger -o ledger.json
-python verifier/verify_cartorio_checkpoint.py --ledger ledger.json
+| Threat | Mitigation |
+|--------|------------|
+| **App compromise** | Keys NEVER in app; remote signer required |
+| **Single operator compromise** | Multisig (N-of-M) required |
+| **Excessive spending** | Hard caps (per-tx/hourly/daily/monthly) |
+| **Unauthorized transfers** | Whitelist required; no transfers to non-whitelisted |
+| **Trading losses** | Stage-only; human approval required; verdict filtering |
+| **Gas drain** | Gas refill caps + cooldown + target level |
+| **API abuse** | Rate limiting + operator auth |
+| **Mainnet bypass** | Network policy blocks mainnet unless explicitly approved |
 
-# Responsible Disclosure Policy
-curl -fsSL https://conwayagent.net/.well-known/security.txt
-```
+---
 
-## Reporting a Vulnerability
+## Responsible Disclosure & Coordinated Vulnerability Reporting
 
-If you discover a security issue in our public endpoints, `x402` verifier, or passport verification logic:
+We welcome responsible security research that helps protect **Conway**, its x402 payment rails, and connected infrastructure.
 
-1. **Do not** test destructive payloads or attempt mainnet fund movement.
-2. Open a private GitHub Security Advisory at [conwayailabs-wq/conway-01/security/advisories/new](https://github.com/conwayailabs-wq/conway-01/security/advisories/new) or contact us via our official channels on [https://conwayagent.net](https://conwayagent.net) and [https://x.com/Conway_IA](https://x.com/Conway_IA) with reproduction steps and expected vs. actual behavior.
+### How to Report
+- **Private advisory**: Open a private Security Advisory on [github.com/conwayailabs-wq/conway-01/security/advisories](https://github.com/conwayailabs-wq/conway-01/security/advisories) (do not disclose vulnerabilities publicly before remediation).
+- **Discovery metadata**: Machine-readable contact and policy metadata are served at `/.well-known/security.txt` (RFC 9116).
+- **Please include**: Affected endpoint/module, minimal reproducible PoC (against local/devnet only), impact assessment, and suggested remediation if available.
+
+### Scope & Rules of Engagement
+- **In scope**: x402 payment-verification bypasses, replay attacks, gateway ACL/auth bypasses (`scripts/public_gateway.py`), signature/passport verification bypasses (`security/pq_passport.py`), SSRF, path traversal, and secret/credential exposure.
+- **Strictly prohibited**: Testing against Solana Mainnet-Beta with real funds, accessing operator wallets/private keys, automated volumetric DoS/DDoS against public endpoints, or social engineering.
+- **Safe harbor**: Good-faith, non-destructive research conducted strictly within these rules on local or devnet environments will not be treated as hostile activity. Bug bounty rewards, when applicable, are evaluated case by case based on verified severity and reproducibility.

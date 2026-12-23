@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conway Automaton AI Agent - Autonomous Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css?v=20260912_0640">
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    <div class="dashboard-wrapper">
+        <header class="top-nav" id="topNav">
+            <div class="brand">
+                <canvas id="conwayMiniGrid" width="36" height="36"></canvas>
+                <div>
+                    <h1>CONWAY-01 <span class="badge live mainnet" id="networkBadge"><i class="fa-solid fa-bolt"></i> LIVE MAINNET ⚡</span></h1>
+                    <p class="subtitle">Senior Solana Dev &middot; Autonomous Agent Core <span class="dev-tag">[RUST / ANCHOR / TOKEN-2022]</span></p>
+                </div>
+            </div>
+            
+            <div class="system-status-block">
+                <span class="status-label">CONWAY-01 RUNTIME <span id="hdrAutonomyBanner" style="color:var(--accent-cyan)">(CHECKING...)</span></span>
+                <div class="security-flags">
+                    <span id="hdrBroadcast" class="badge mode-badge" style="color:var(--accent-cyan); border-color:var(--accent-cyan)">Broadcast: CHECKING...</span>
+                    <span id="hdrSigning" class="badge mode-badge" style="color:var(--accent-cyan); border-color:var(--accent-cyan)">Signing: CHECKING...</span>
+                    <span id="hdrAutonomous" class="badge mode-badge" style="color:var(--accent-cyan); border-color:var(--accent-cyan)">Autonomous: CHECKING...</span>
+
+                    <span id="hdrMainnet" class="badge mode-badge" style="color:var(--accent-cyan); border-color:var(--accent-cyan)">Network: CHECKING...</span>
+                </div>
+            </div>
+
+            <div class="agent-life-badge" id="lifeBadgeContainer">
+                <div class="status-indicator-dot" id="statusDot"></div>
+                <div class="status-info">
+                    <span class="status-label">AGENT STATUS</span>
+                    <span class="status-value" id="agentStatusText">LOADING...</span>
+                </div>
+            </div>
+        </header>
+        <!-- DATA FRESHNESS BAR -->
+        <div class="data-freshness-bar" id="dataFreshnessBar">
+            <span id="dataFreshnessText">DATA SOURCE: INITIALIZING...</span>
+            <span id="rpcStatusBadge" style="margin-left:1.5rem; font-weight:700; font-size:0.8em; padding:2px 10px; border-radius:4px; background:rgba(0,255,200,0.08); color:var(--accent-cyan); border:1px solid var(--accent-cyan);">RPC: CONNECTING...</span>
+        </div>
+
+        <!-- AGENT WALLET CAPABILITY -->
+        <section class="card pipeline-card" id="capabilitySection" style="border: 2px solid var(--accent-cyan);">
+            <div class="card-header highlight" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                <h3><i class="fa-solid fa-wallet"></i> AGENT LIVE WALLET</h3>
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <span class="badge mode-badge" style="color:var(--accent-cyan); border-color:var(--accent-cyan);">READ-ONLY</span>
+                    <span id="capRpcStatusBadge" style="font-size:0.75em; padding:2px 10px; border-radius:4px; background:rgba(0,255,200,0.08); color:var(--accent-cyan); border:1px solid var(--accent-cyan);">RPC: CONNECTING...</span>
+                </div>
+            </div>
+            <div class="card-body" style="display: flex; flex-wrap: wrap; gap: 2rem;">
+
+                <!-- Column 1: Real Wallet -->
+                <div class="capability-column" style="flex: 1.2; min-width: 260px;">
+                    <h4 style="color: var(--accent-cyan); margin-bottom: 10px; letter-spacing:0.08em;">MAINNET WALLET <small style="font-size:0.65em; color:#888;">(SOURCE: SOLANA MAINNET RPC)</small></h4>
+                    <div style="margin-bottom: 6px;"><strong>NETWORK:</strong> <span id="capNetwork">LOADING...</span></div>
+                    <div style="margin-bottom: 6px;"><strong>PUBLIC ADDRESS:</strong> <span id="capAddress" title="Full address shown on hover" style="cursor:default; font-family:monospace;">LOADING...</span></div>
+                    <div style="margin-bottom: 4px; margin-top: 18px; font-size:0.78em; color:#aaa; text-transform:uppercase; letter-spacing:0.07em;">On-chain balance (read from RPC)</div>
+                    <div style="margin-bottom: 8px;"><strong>SOL:</strong> <span style="color:#fff; font-size:1.3em; font-weight:700; font-family:monospace;" id="capSol">...</span></div>
+                    <div style="margin-bottom: 8px;"><strong>USDC:</strong> <span style="color:#fff; font-size:1.3em; font-weight:700; font-family:monospace;" id="capUsdc">...</span></div>
+                    <div style="margin-top: 14px; font-size: 0.78em; color: #888;"><i class="fa-regular fa-clock"></i> Last RPC read: <span id="capLastUpdate">—</span></div>
+                </div>
+
+                <!-- Column 2: Mock/Economic State -->
+                <div class="capability-column" style="flex: 1; min-width: 200px;">
+                    <h4 style="color: var(--accent-yellow); margin-bottom: 10px; letter-spacing:0.08em;">ECONOMIC / MOCK STATE <small style="font-size:0.65em; color:#888;">(SOURCE: SQLITE)</small></h4>
+                    <div style="margin-bottom: 6px;"><strong>MOCK LEDGER:</strong> <span id="capMockLedger" style="color:var(--accent-green);">DISABLED</span></div>
+                    <div style="margin-bottom: 6px;"><strong>ACCOUNTING SOURCE:</strong> <span style="color:#888;">MOCK LEDGER / SQLITE</span></div>
+                    <div style="margin-bottom: 6px;"><strong>SIMULATION MODE:</strong> <span id="capSimulationMode" style="color:var(--accent-green);">DISABLED</span></div>
+                    <div style="margin-top:14px; padding:8px; background:rgba(255,200,0,0.06); border-left:2px solid var(--accent-yellow); font-size:0.78em; color:#aaa;">
+                        Mock Ledger ≠ On-chain Wallet.<br>Balances above are read from the Solana RPC.
+                    </div>
+                </div>
+
+                <!-- Column 3: Security -->
+                <div class="capability-column" style="flex: 1; min-width: 200px;">
+                    <h4 style="color: var(--accent-green); margin-bottom: 10px; letter-spacing:0.08em;">SECURITY</h4>
+                    <div style="margin-bottom: 6px;"><strong>BROADCAST:</strong> <span id="capBroadcast" style="color:var(--accent-cyan); font-weight:700;">CHECKING...</span></div>
+                    <div style="margin-bottom: 6px;"><strong>MAINNET:</strong> <span id="capMainnet" style="color:var(--accent-cyan); font-weight:700;">CHECKING...</span></div>
+                    <div style="margin-bottom: 6px;"><strong>AUTONOMOUS SPENDING:</strong> <span id="capAutonomous" style="color:var(--accent-cyan); font-weight:700;">CHECKING...</span></div>
+                    <div style="margin-bottom: 6px;"><strong>SIGNING:</strong> <span id="capSigning" style="color:var(--accent-cyan); font-weight:700;">CHECKING...</span></div>
+                    <div style="margin-bottom: 6px;"><strong>HUMAN APPROVAL:</strong> <span id="capHumanApproval" style="color:var(--accent-cyan); font-weight:700;">CHECKING...</span></div>
+                </div>
+
+                <!-- Column 4: Capabilities -->
+                <div class="capability-column" style="flex: 1.2; min-width: 240px;">
+                    <h4 style="color: #bbb; margin-bottom: 10px; letter-spacing:0.08em;">CAPABILITIES</h4>
+                    <div style="margin-bottom: 4px; color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Read Mainnet SOL Balance</div>
+                    <div style="margin-bottom: 4px; color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Read Mainnet USDC Balance</div>
+                    <div style="margin-bottom: 4px; color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Read Public Wallet Address</div>
+                    <div style="margin-bottom: 4px; color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Read Economic State</div>
+                    <div style="margin-bottom: 4px; color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Execute Autonomous Tasks</div>
+                    <div style="margin-bottom: 12px; color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Autonomous On-chain Spending</div>
+                    <div style="margin-bottom: 4px; color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Mainnet Broadcast ⚡</div>
+                    <div style="margin-bottom: 4px; color: var(--accent-cyan);"><i class="fa-solid fa-shield-halved" style="width:16px;"></i> <span id="capSigningDetail">Signing: CHECKING...</span></div>
+                    <div style="color: var(--accent-green);"><i class="fa-solid fa-check" style="width:16px;"></i> Autonomous Remittance & Auto-Payouts</div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- LEVEL 0b: On-chain Balance History -->
+        <section class="card pipeline-card" id="balanceHistorySection" style="border:2px solid var(--accent-amber); margin-top:1.5rem;">
+            <div class="card-header">
+                <h3><i class="fa-solid fa-chart-line"></i> ON-CHAIN BALANCE HISTORY</h3>
+                <span class="badge mode-badge" id="balanceHistoryStatus" style="color:var(--accent-cyan); border-color:var(--accent-cyan);">LOADING...</span>
+                <button onclick="fetchBalanceHistory(true)" class="btn-secondary" style="padding:4px 14px; font-size:0.8em; margin-left:auto;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+            <div class="card-body" style="padding:12px;">
+                <canvas id="balanceChart" width="900" height="220" style="width:100%; height:220px; display:block;"></canvas>
+                <div id="balanceChartMsg" style="font-size:0.78em; color:#888; margin-top:6px; font-family:'JetBrains Mono',monospace;"></div>
+            </div>
+        </section>
+
+        <!-- LEVEL 0c: Solana Radar Activity -->
+        <section class="card pipeline-card" id="radarSection" style="border:2px solid var(--accent-purple); margin-top:1.5rem;">
+            <div class="card-header">
+                <h3><i class="fa-solid fa-satellite-dish"></i> SOLANA RADAR</h3>
+                <span class="badge mode-badge" id="radarStatus" style="color:var(--accent-cyan); border-color:var(--accent-cyan);">LOADING...</span>
+                <button onclick="fetchRadarSummary(true)" class="btn-secondary" style="padding:4px 14px; font-size:0.8em; margin-left:auto;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+            <div class="card-body" id="radarBody" style="min-height:80px; font-family:'JetBrains Mono',monospace; font-size:0.82em; line-height:1.7;">
+                <span style="color:#888">Waiting for radar data...</span>
+            </div>
+        </section>
+
+        <!-- LEVEL 0d: Mainnet Security Posture (read-only) -->
+        <section class="card pipeline-card" id="securityPostureSection" style="border:2px solid var(--accent-red); margin-top:1.5rem;">
+            <div class="card-header">
+                <h3><i class="fa-solid fa-shield-halved"></i> MAINNET SECURITY POSTURE</h3>
+                <span class="badge mode-badge" id="securityPostureStatus" style="color:var(--accent-cyan); border-color:var(--accent-cyan);">LOADING...</span>
+                <button onclick="fetchSecurityPosture(true)" class="btn-secondary" style="padding:4px 14px; font-size:0.8em; margin-left:auto;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+            <div class="card-body" id="securityPostureBody" style="min-height:60px; font-family:'JetBrains Mono',monospace; font-size:0.82em; line-height:1.8;">
+                <span style="color:#888">Waiting for posture data...</span>
+            </div>
+        </section>
+
+        <!-- LEVEL 0: Marketplace Catalog -->
+        <section class="card pipeline-card" id="catalogSection">
+            <div class="card-header highlight">
+                <h3><i class="fa-solid fa-store"></i> CONWAY CAPABILITIES (MARKETPLACE)</h3>
+                <span class="badge mode-badge" style="color:var(--accent-green); border-color:var(--accent-green)">LIVE MAINNET ⚡ REAL LIQUIDITY</span>
+            </div>
+            <div class="card-body">
+                <div id="catalogList" class="workspace-grid" style="display: flex; gap: 1rem; overflow-x: auto;">
+                    <div class="log-line info">Loading catalog...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEVEL 1: Financial Core -->
+        <section class="level-1-grid">
+            <div class="card metric-card" id="metricLiquidity">
+                <div class="card-icon usdc"><i class="fa-solid fa-water"></i></div>
+                <div class="card-body">
+                    <span class="metric-title liquidity-title-tooltip" title="Real liquidity is calculated from measured on-chain funds after applicable reserves and committed obligations. Virtual seed/demo funds are excluded.">AVAILABLE REAL LIQUIDITY <i class="fa-solid fa-circle-info" style="font-size:0.75em;opacity:0.7;"></i></span>
+                    <h2 class="metric-number" id="dashAvailableLiquidity">...</h2>
+                    <span class="metric-subtext"><small>Virtual Seed: <strong id="dashVirtualSeed">...</strong></small></span>
+                </div>
+            </div>
+
+            <div class="card metric-card" id="metricProfit">
+                <div class="card-icon revenue"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="card-body">
+                    <span class="metric-title">MEASURED PROFIT</span>
+                    <h2 class="metric-number" id="dashMeasuredProfit">...</h2>
+                    <span class="metric-subtext"><small>Unmeasured Costs: <strong id="dashUnmeasuredCosts">...</strong></small></span>
+                </div>
+            </div>
+
+            <div class="card metric-card" id="metricRunway">
+                <div class="card-icon energy"><i class="fa-solid fa-plane-departure"></i></div>
+                <div class="card-body">
+                    <span class="metric-title">RUNWAY</span>
+                    <h2 class="metric-number" id="dashRunwayDays">...</h2>
+                    <span class="metric-subtext"><small>Status: <strong id="dashRunwayStatus">...</strong></small></span>
+                </div>
+            </div>
+            
+            <div class="card metric-card" id="metricHealth">
+                <div class="card-icon spend"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div class="card-body">
+                    <span class="metric-title">FINANCIAL HEALTH</span>
+                    <h2 class="metric-number" id="dashFinancialHealth">...</h2>
+                    <span class="metric-subtext"><small>Data Confidence: <strong id="dashDataConfidence">...</strong></small></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEVEL 2: Revenue Pipeline -->
+        <section class="card pipeline-card">
+            <div class="card-header highlight">
+                <h3><i class="fa-solid fa-arrow-right-arrow-left"></i> REVENUE PIPELINE</h3>
+                <span class="badge mode-badge">ASSET-AGNOSTIC</span>
+            </div>
+            <div class="card-body">
+                <div class="revenue-pipeline">
+                    <div class="pipeline-step">
+                        <span class="security-label">WORK COMPLETED</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="pipeline-step">
+                        <span class="security-label">DELIVERY</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="pipeline-step highlight-step">
+                        <span class="security-label">ACCOUNTS RECEIVABLE</span>
+                        <strong id="pipeAR">...</strong>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="pipeline-step">
+                        <span class="security-label">PAYMENT RECONCILED</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="pipeline-step highlight-step">
+                        <span class="security-label">REALIZED REVENUE</span>
+                        <strong id="pipeRevenue">...</strong>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="pipeline-step">
+                        <span class="security-label">MEASURED COSTS</span>
+                        <strong id="pipeCosts">...</strong>
+                        <i class="fa-solid fa-minus"></i>
+                    </div>
+                    <div class="pipeline-step highlight-step end-step">
+                        <span class="security-label">PROFIT / LOSS</span>
+                        <strong id="pipeProfit">...</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEVEL 2.5: PUMP.FUN LIVESTREAM -->
+        <section class="card pipeline-card" id="livestreamSection" style="border: 2px solid #c084fc;">
+            <div class="card-header highlight" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                <h3><i class="fa-solid fa-tower-broadcast" style="color:#c084fc;"></i> PUMP.FUN LIVESTREAM <span style="color:#c084fc;">$Conway-Sol</span></h3>
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <span id="liveStatusBadge" class="badge mode-badge" style="color:#c084fc; border-color:#c084fc; animation: pulse 2s infinite;">🔴 CHECKING...</span>
+                    <span id="liveViewers" style="font-size:0.8em; color:#888;">👀 0 viewers</span>
+                </div>
+            </div>
+            <div class="card-body" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <!-- Column 1: Stream Info -->
+                <div style="flex: 1; min-width: 240px;">
+                    <h4 style="color: #c084fc; margin-bottom: 10px; letter-spacing:0.08em;">STREAM SESSION</h4>
+                    <div style="margin-bottom: 6px;"><strong>Session ID:</strong> <span id="liveSessionId" style="font-family:monospace; color:#e9d5ff;">—</span></div>
+                    <div style="margin-bottom: 6px;"><strong>Token:</strong> <span id="liveTokenSymbol" style="color:var(--accent-green); font-weight:700;">$Conway-Sol</span></div>
+                    <div style="margin-bottom: 6px;"><strong>Title:</strong> <span id="liveTitle" style="color:#ccc;">—</span></div>
+                    <div style="margin-bottom: 6px;"><strong>Bonding Curve:</strong> <span id="liveBonding" style="color:#c084fc; font-weight:700;">0%</span></div>
+                    <div style="margin-top: 14px; padding:8px; background:rgba(192,132,252,0.06); border-left:2px solid #c084fc; font-size:0.78em; color:#aaa;">
+                        CONWAY-01 broadcasts 24/7 on Pump.fun,<br>answering community questions autonomously.
+                    </div>
+                </div>
+
+                <!-- Column 2: Live Chat Feed -->
+                <div style="flex: 2; min-width: 320px;">
+                    <h4 style="color: #c084fc; margin-bottom: 10px; letter-spacing:0.08em;">💬 LIVE CHAT</h4>
+                    <div id="liveChatFeed" style="max-height:220px; overflow-y:auto; padding:8px; background:rgba(0,0,0,0.3); border-radius:8px; border:1px solid rgba(192,132,252,0.2); font-size:0.85em; font-family:'JetBrains Mono',monospace;">
+                        <div style="color:#666; padding:8px;">Connecting to stream...</div>
+                    </div>
+                    <div style="margin-top:10px; display:flex; gap:8px;">
+                        <input type="text" id="liveChatInput" placeholder="Send a message as viewer..." style="flex:1; padding:8px 12px; background:rgba(255,255,255,0.05); border:1px solid rgba(192,132,252,0.3); border-radius:6px; color:#fff; font-family:'JetBrains Mono',monospace; font-size:0.85em; outline:none;">
+                        <button id="liveChatSendBtn" onclick="sendLiveChat()" style="padding:8px 16px; background:linear-gradient(135deg,#9333ea,#c084fc); border:none; border-radius:6px; color:#fff; font-weight:700; cursor:pointer; font-size:0.85em; transition:all 0.2s;">🎙️ SEND</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEVEL 3: Technical Telemetry & Timeline -->
+        <main class="workspace-grid">
+            <section class="left-pane">
+                <div class="card tx-history-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Economic Events</h3>
+                    </div>
+                    <div class="card-body scrollable">
+                        <table class="data-table" id="txTable">
+                            <thead>
+                                <tr>
+                                    <th>Data / Hora</th>
+                                    <th>ID</th>
+                                    <th>Tipo</th>
+                                    <th>Value (Base Units)</th>
+                                    <th>Status</th>
+                                    <th>Chain</th>
+                                </tr>
+                            </thead>
+                            <tbody id="txTableBody">
+                                <tr><td colspan="6" class="text-center">Loading events...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="right-pane">
+                <div class="card terminal-card">
+                    <div class="card-header terminal-header">
+                        <h3><span class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></span>Audit Terminal</h3>
+                        <button class="btn-sm btn-ghost" onclick="fetchLogs()"><i class="fa-solid fa-arrows-rotate"></i></button>
+                    </div>
+                    <div class="card-body terminal-body" id="logsTerminal">
+                        <div class="log-line info">[SYSTEM] Waiting for logs...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Request Work Modal -->
+    <div id="requestWorkModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+        <div class="card" style="width:500px; max-width:90%; padding:20px;">
+            <div class="card-header">
+                <h3 id="requestModalTitle">Request Work</h3>
+                <button class="btn-sm btn-ghost" onclick="closeRequestModal()"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="card-body">
+                <form id="requestWorkForm" onsubmit="submitRequest(event)">
+                    <input type="hidden" id="reqCapabilityId">
+                    <div style="margin-bottom: 1rem;">
+                        <label for="reqClientId">Client ID (assigned to this browser):</label>
+                        <input type="text" id="reqClientId" required readonly style="width:100%; background:#1a1a1a; color:#fff; border:1px solid #333; padding:8px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="reqObjective">Objective:</label>
+                        <textarea id="reqObjective" required style="width:100%; background:#1a1a1a; color:#fff; border:1px solid #333; padding:8px;" rows="3"></textarea>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="reqOutput">Requested Output Format:</label>
+                        <input type="text" id="reqOutput" required style="width:100%; background:#1a1a1a; color:#fff; border:1px solid #333; padding:8px;" value="JSON_REPORT">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="reqPrice">Agreed Price (> 0):</label>
+                        <input type="number" id="reqPrice" required min="0.000001" step="any" style="width:100%; background:#1a1a1a; color:#fff; border:1px solid #333; padding:8px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="reqAsset">Agreed Asset:</label>
+                        <select id="reqAsset" required style="width:100%; background:#1a1a1a; color:#fff; border:1px solid #333; padding:8px;">
+                            <option value="USDC">USDC</option>
+                            <option value="SOL">SOL</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%; padding:10px; background:#4CAF50; color:white; border:none; cursor:pointer;">Submit Read-Only Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── PHASE 35: AUTONOMY LOOP ───────────────────────────── -->
+        <section class="card pipeline-card" id="autonomySection" style="border:2px solid var(--accent-green); margin-top:1.5rem;">
+            <div class="card-header highlight" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                <h3><i class="fa-solid fa-infinity"></i> AUTONOMY LOOP <span style="font-weight:400; font-size:0.7em; color:var(--text-muted);">PHASE 35</span></h3>
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <span class="badge mode-badge" id="autonomyEnabledBadge" style="color:var(--accent-red); border-color:var(--accent-red);">AUTONOMY: OFF</span>
+                    <span class="badge mode-badge" id="autonomyRuntimeBadge" style="color:var(--accent-cyan); border-color:var(--accent-cyan);">LOOP: —</span>
+                    <span class="badge mode-badge" id="autonomyBalanceBadge" style="color:var(--accent-cyan); border-color:var(--accent-cyan);">USDC: —</span>
+                    <button id="refreshAutonomyBtn" onclick="loadAutonomyStatus()" class="btn-secondary" style="padding:4px 14px; font-size:0.8em;">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                    <button id="wakeAutonomyBtn" onclick="forceAutonomyWake()" class="btn-secondary" style="padding:4px 14px; font-size:0.8em; color:var(--accent-green); border-color:var(--accent-green);">
+                        <i class="fa-solid fa-bolt"></i> Force Wake
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="autonomyBody" style="min-height:80px;">
+                <p style="color:var(--text-muted); font-style:italic;">Loading autonomous loop telemetry…</p>
+            </div>
+        </section>
+
+        <!-- ── HUMAN APPROVAL QUEUE ─────────────────────────────────── -->
+        <section class="card pipeline-card" id="approvalQueueSection" style="border:2px solid var(--accent-amber); margin-top:1.5rem;">
+            <div class="card-header highlight" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                <h3><i class="fa-solid fa-shield-halved"></i> HUMAN APPROVAL QUEUE</h3>
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <span class="badge mode-badge" style="color:var(--accent-amber); border-color:var(--accent-amber);">OPERATOR ONLY</span>
+                    <span class="badge mode-badge" id="approvalQueueCount" style="color:var(--accent-cyan); border-color:var(--accent-cyan);">— pending</span>
+                    <button id="refreshApprovalQueueBtn" onclick="loadApprovalQueue()" class="btn-secondary" style="padding:4px 14px; font-size:0.8em;">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="card-body" id="approvalQueueBody" style="min-height:80px;">
+                <p style="color:var(--text-muted); font-style:italic;">Click Refresh or save the operator session to load.</p>
+            </div>
+        </section>
+
+        <!-- ── APPROVAL CONFIRM MODAL ─────────────────────────────────── -->
+        <div id="approvalModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:9000; align-items:center; justify-content:center;">
+            <div style="background:#0d0d0d; border:2px solid var(--accent-amber); border-radius:12px; padding:2rem; max-width:480px; width:90%; box-shadow:0 0 40px rgba(255,160,0,0.25);">
+                <h3 style="color:var(--accent-amber); margin-bottom:1rem;"><i class="fa-solid fa-triangle-exclamation"></i> CONFIRM APPROVAL</h3>
+                <div id="approvalModalBody" style="color:var(--text-primary); font-family:'JetBrains Mono',monospace; font-size:0.85em; line-height:1.8; margin-bottom:1.5rem;"></div>
+                <p style="color:var(--accent-red); font-size:0.8em; margin-bottom:1.5rem;">
+                    ⚠️ Approving may BROADCAST ON-CHAIN when ALLOW_ONCHAIN_BROADCAST=true. Confirm only what you intend to send.
+                </p>
+                <div style="display:flex; gap:1rem; justify-content:flex-end;">
+                    <button onclick="closeApprovalModal()" class="btn-secondary" style="padding:8px 20px;">Cancel</button>
+                    <button id="confirmApproveBtn" onclick="confirmApprove()" style="padding:8px 20px; background:var(--accent-amber); color:#000; border:none; border-radius:6px; font-weight:700; cursor:pointer;">
+                        <i class="fa-solid fa-check"></i> APPROVE
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/static/app.js?v=20260913_chat5s"></script>
+</body>
+</html>
