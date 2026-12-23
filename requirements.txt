@@ -1,0 +1,32 @@
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0
+python-dotenv>=1.0.0
+pytest>=7.0.0
+hypothesis>=6.82.0
+httpx>=0.24.0
+requests>=2.28.0
+solana==0.40.2
+solders==0.29.0
+# base58 is imported DIRECTLY by finance/jito_client.py (the Jito bundle path,
+# enabled by USE_JITO_BUNDLES). `pip show base58` reports "Required-by: (none)",
+# so it was only present because it happened to be installed by hand — a clean
+# `pip install -r requirements.txt` deploy would have raised ImportError the
+# first time a swap took the Jito path.
+base58>=2.1.1
+psutil>=5.9.0
+cryptography>=41.0.0
+# monitoring/prometheus.py (metrics registry). Declared so a clean install can
+# import every versioned module (the CI lint gate failed with E0401 on it).
+prometheus-client>=0.17.0
+# Community bots — optional, fail-closed when missing (bots self-disable).
+# Install only if you enable TWITTER_ENABLED / TELEGRAM_ENABLED.
+# tweepy>=4.14.0; python-telegram-bot>=20.0
+# NOTE: hypothesis is a TEST-ONLY dep (property tests). It crashes on Windows
+# AppLocker (DLL _native.pyd blocked) — dev_test.sh disables its plugin with
+# `-p no:hypothesis`. Keep it out of minimal prod images if you slim them.
+# NOTE: httpx backs agent_core/skills/bug_bounty.py (Bug-Bounty Hunter skill).
+# Kept; safe to drop only if you remove that skill.
+
+psycopg2-binary
+
