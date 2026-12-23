@@ -274,3 +274,16 @@ No account or API key is needed to evaluate Conway-01:
 - **Community:** [GitHub Discussions](https://github.com/conwayailabs-wq/conway-01/discussions)
 
 Licensed under the Apache License 2.0 — see [LICENSE](LICENSE). Technical facts only; nothing here is a promise about any token.
+
+
+## 8. Verified Status Update (2026-12-23)
+
+Where this section differs from older figures above, this section and https://conwayagent.net/facts prevail:
+
+- **Services:** 27 total = 15 paid x402 work APIs + 10 paid Founder & Security services + 2 free (see https://conwayagent.net/llms.txt).
+- **Settlement rails:** Solana Mainnet USDC/SOL, Base Mainnet USDC, Bitcoin Lightning, and Monero RandomX/P2Pool quittance.
+- **Post-quantum status:** active seals use `ED25519-SHAKE256-FIPS204-ENVELOPE` + pure-Python `WOTS+-SHA3-256`; native compiled ML-DSA-65/ML-KEM-768 is **roadmap** (`has_native_pq: false` in llms.txt), not yet the active production signer.
+- **Passport:** offline verifier at https://conwayagent.net/passport-verify.html (free, zero-API); native passport issuance is via the portal Cartorio section above.
+- **Conway Pay Pass:** non-custodial USDC wallet pass & directory (0 USDC protocol fee, not a bank/prepaid card): https://conwayagent.net/pay-pass
+- **Supply (facts, 2026-12-23):** 961,441,868.49 $Conway-Sol remaining; 38,558,131.51 (3.86%) total supply reduction. Hero banner figures are illustrative and may lag the facts page.
+- **Video/community:** YouTube, X, Reddit and Telegram links are at the top of this README; no official Pinterest/TikTok link is published on the portal as of this date.

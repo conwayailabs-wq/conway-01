@@ -31,3 +31,11 @@ jobs:
         run: |
           pytest -v
 
+    timeout-minutes: 10
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
