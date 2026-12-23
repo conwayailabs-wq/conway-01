@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement for conway-01
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What are you trying to do, and what is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API, spec or behaviour you would like.
+    validations:
+      required: true
