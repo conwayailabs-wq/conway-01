@@ -1,0 +1,184 @@
+{
+  "schema_version": 2,
+  "_note": "Single source of truth for public claims and conwayagent.net/facts. Only values verifiable on-chain or via live public endpoints are listed. Checked offline by scripts/claims_check.py.",
+  "facts_url": "https://conwayagent.net/facts",
+  "facts_api_url": "https://conwayagent.net/api/facts",
+  "spend_limits_usd": {
+    "per_tx": 5.0,
+    "hourly": 50.0,
+    "daily": 200.0,
+    "enforcement": "internal_declared_policy",
+    "note": "Internal operator-configured policy caps (not externally on-chain enforced).",
+    "source": ".env.example",
+    "code_defaults_when_env_missing": {
+      "per_tx": 5.0,
+      "hourly": 3.0,
+      "daily": 10.0
+    }
+  },
+  "hardware": {
+    "estimated_power_watts": 21,
+    "measurement_status": "estimated_not_metered",
+    "note": "~21W is an estimated edge power draw, not a metered hardware reading."
+  },
+  "services_summary": {
+    "total_services": 26,
+    "paid_x402_work_apis": 15,
+    "paid_founder_and_security_services": 9,
+    "identity_and_notary_rails": 2,
+    "definition": "26 total services = 15 paid x402 work APIs (0.05 USDC) + 9 paid Founder & Security services (0.05-35.00 USDC) + 2 identity/notary endpoints."
+  },
+  "token": {
+    "symbol": "$Conway-Sol",
+    "mint": "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
+    "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "decimals": 6,
+    "dex": "PumpSwap (via Pump.fun)",
+    "pair_address": "2eSRwnu4GwZAukXtz4k3W2BSeUuZcMC3ZVAEoK3jb7MM",
+    "dexscreener_url": "https://dexscreener.com/solana/2esrwnu4gwzaukxtz4k3w2bseuuzcmc3zvaeok3jb7mm",
+    "solscan_mint_url": "https://solscan.io/token/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump"
+  },
+  "burns": {
+    "total_tokens": 38558131,
+    "total_supply_burned": 38558131.32,
+    "autonomous_buyback_tokens": 513827,
+    "unitemized_supply_reduction_tokens": 35026226.32,
+    "initial_supply": 1000000000,
+    "current_supply": 964459946.68,
+    "explanation": "513,827 tokens are itemized in 6 verifiable BurnChecked transactions below. The remaining supply reduction (see unitemized_supply_reduction_tokens and current_supply in this file) is reflected in the live on-chain mint supply vs 1,000,000,000 initial from historical/pre-ledger burns and is NOT claimed as itemized autonomous buyback.",
+    "transactions": [
+      {
+        "label": "Burn #1 (genesis)",
+        "amount": 1000,
+        "tx": "468VSNe3XFhaWqNKgvdWGHqHCBFoV3gNu758STFmEsX3q9EAvwgDGtE6wQvPcDrVkc7nKPbZgfmxKTs7G74t9oUg"
+      },
+      {
+        "label": "Burn #2 (Monero buyback)",
+        "amount": 1000,
+        "tx": "2XydNKxweDRMNaEkuH4knxYiZbaVWbi7sujBPMcfqkk82u7xEGjjZnZRpRZkaQyUWQHq2goC7VZLzCdbUbbdcU6W"
+      },
+      {
+        "label": "Burn #3 (treasury burn)",
+        "amount": 10000,
+        "tx": "4MTL3DNLEcePNACntjezpLXsseXjwPsBpvXCRseCUzZdBU8pZ9A6xWghHTY2P6nmqSSHdBpGLrcGkH3xKMfaVGfa"
+      },
+      {
+        "label": "Burn #4 (BurnChecked)",
+        "amount": 3000,
+        "tx": "zgm7yf2QRBHVef5F72TnY7xbzFTgdwnf7x4LGJynpskYkveqPTDwZZSE5SM6bqRCXii6KsCPNWN3dau8WsoAE9M"
+      },
+      {
+        "label": "Burn #5 (BurnChecked)",
+        "amount": 5000,
+        "tx": "3NXW5443Av7Xee3E11SGBrPwbP66Ms2XP2x88tX3f683KL2K2nuk7Rxokv9Usumi5EpQivfQff4vMx1zhastA7PM"
+      },
+      {
+        "label": "Burn #6 (Founder 10.00 USDC eq. BurnChecked)",
+        "amount": 493827,
+        "tx": "vsLMNJb2KdsqfJyTU3bffhLHQxsvgMCFUHMesGdTmaRXj13QGobiub5jeAfEoQAdQWZsJv2Lec5ycj3TNYG2mvR"
+      }
+    ]
+  },
+  "jupiter_locks": {
+    "locks_count": 6,
+    "announced_total_tokens": 13523775.210112,
+    "unlock_date": "Lock #1 active monthly vesting (2026-12-06 to 2027-11-05 UTC); Locks #2-#6 unlock 2027-11-12 to 2027-12-07 UTC",
+    "locks": [
+      {
+        "label": "Lock #1",
+        "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "escrow": "BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR",
+        "vault_ata": "EJeTu2sCKebJBS2sjwf35EGwW2Dwu4Mux52FMn3oP2qC",
+        "creation_tx": "3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB",
+        "locked_tokens": 4546584.390888,
+        "unlock_date_utc": "2027-11-05T18:00:00Z",
+        "vesting_schedule": "12 monthly periods (2026-12-06 to 2027-11-05 UTC; 0 claimed)"
+      },
+      {
+        "label": "Lock #2",
+        "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "escrow": "62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL",
+        "vault_ata": "3nRDXv2KmzYV97tEPsGenPQujtkqvfvZ4D5wBKeUnv3E",
+        "creation_tx": "ucKZkhAhP9QuCF7UbePbfMnKZxcvqSyKzDNcQGDQJFybBX8Pc6RdHM991CvPZyCLfDJsoeU5FUeTFESqQn5Pe26",
+        "locked_tokens": 3005242.655808,
+        "unlock_date_utc": "2027-11-13T23:57:50Z",
+        "vesting_schedule": "1-year single release (2027-11-13 UTC)"
+      },
+      {
+        "label": "Lock #3",
+        "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "escrow": "F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG",
+        "vault_ata": "9v5n5f5JQGZE2hRSbyPJmTrXq7DsyjZBcbfcErJFE6zo",
+        "creation_tx": "5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ",
+        "locked_tokens": 1592563.723379,
+        "unlock_date_utc": "2027-11-12T06:10:39Z",
+        "vesting_schedule": "1-year single release (2027-11-12 UTC)"
+      },
+      {
+        "label": "Lock #4",
+        "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "escrow": "ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu",
+        "vault_ata": "6iQGP4oaETPBK1NohFQzqJ3ULWyYjBBeuiunKUXTpyjm",
+        "creation_tx": "65WBHWPVpaPxYffTaLhZMFnYSCgGv7ZzCGeDsEV8We1vy1QcH62TqKZJyNiQY7N5s1pa8Mp8LZueHqn7C9emJFJn",
+        "locked_tokens": 1458383.373283,
+        "unlock_date_utc": "2027-11-22T03:26:10Z",
+        "vesting_schedule": "1-year single release (2027-11-22 UTC)"
+      },
+      {
+        "label": "Lock #5",
+        "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "escrow": "HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx",
+        "vault_ata": "ASwKogC7ByFRaT5GQkqDcDrhiQxtYyeKb8kYFK8jm7bj",
+        "creation_tx": "5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E",
+        "locked_tokens": 1395442.961111,
+        "unlock_date_utc": "2027-11-19T20:20:07Z",
+        "vesting_schedule": "1-year single release (2027-11-19 UTC)"
+      },
+      {
+        "label": "Lock #6 (Conway01)",
+        "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "escrow": "BGmMqzs2xqGeU8MLLLTrkQ3W7Gqgph7ty1vyKFD2KNUX",
+        "vault_ata": "987xURai5FXgrWyvXy4icbxXrqCBPzjt2bc9mNXyThQK",
+        "creation_tx": "kCPEYSfhnn9Djmjn2wqFQJQd9ZK4HrkZskJ8MWSwq6PeD6bgVq61dKsMzU4NrdgxUWbc11ASiqWYnCR28n1BJCs",
+        "locked_tokens": 1525558.105643,
+        "unlock_date_utc": "2027-12-07T18:10:58Z",
+        "vesting_schedule": "1-year single release (2027-12-07 UTC)"
+      }
+    ]
+  },
+  "wallets": {
+    "agent_hot_signer": "6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt",
+    "cold_vault": "7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE"
+  },
+  "passport": {
+    "canonical_active_passport_id": "aac_pass_8e9bbd45a508",
+    "legacy_deprecated_passport_id": "aac_pass_d11f3cbfdb50",
+    "public_algorithms": [
+      "ED25519-SHAKE256-FIPS204-ENVELOPE"
+    ],
+    "declared_envelope_algorithm": "ED25519-SHAKE256-FIPS204-ENVELOPE",
+    "pqc_summary": "Active: ED25519-SHAKE256-FIPS204-ENVELOPE passport wire format + pure-Python WOTS+-SHA3-256 / SHA3-256 Merkle notary anchoring + automated PQ Readiness Assessment (quantum_audit). Native lattice ML-DSA-65 + ML-KEM-768 compiled on live Linux VPS (has_native_pq() == True). Solana L1 settlement remains classical Ed25519.",
+    "roadmap_target": "ML-DSA-65+ML-KEM-768",
+    "public_seal_hash": "SHA3-256",
+    "public_validity_years": 25,
+    "implementation_is_real_fips204": false
+  },
+  "audit_disclaimer": "Automated static analysis and heuristic diagnostics — not third-party human security audits.",
+  "official_channels": {
+    "website": "https://conwayagent.net",
+    "facts": "https://conwayagent.net/facts",
+    "youtube": "https://www.youtube.com/@Conwayai-01Labs",
+    "x": "https://x.com/Conway_IA",
+    "github": "https://github.com/conwayailabs-wq/conway-01",
+    "x402_plugin_github": "https://github.com/conwayailabs-wq/plugin-conway-x402",
+    "npm": "https://www.npmjs.com/package/plugin-conway-x402",
+    "zenodo": "https://doi.org/10.5281/zenodo.24842494",
+    "zenodo_v1_record": "https://zenodo.org/records/24842495",
+    "doi": "10.5281/zenodo.24842494",
+    "zenodo_note": "Open-access Zenodo preprint repository (Concept DOI resolving to v1 24842495); repository archive only, not peer-reviewed.",
+    "colosseum": "https://colosseum.com/arena/projects/conway-01",
+    "reddit": "https://www.reddit.com/user/Conway-01/",
+    "telegram": "https://t.me/conway_alerts_bot"
+  }
+}
+
