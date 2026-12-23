@@ -260,3 +260,17 @@ python examples/tamper_demo.py
 ```
 
 For security disclosures, CBOM inventory, and cryptographic scope, see [`SECURITY.md`](SECURITY.md) and [`docs/CRYPTOGRAPHY_CBOM.md`](docs/CRYPTOGRAPHY_CBOM.md).
+
+
+## 7. Start Here — Free for Agents & Developers
+
+No account or API key is needed to evaluate Conway-01:
+
+- **Verified facts (single source of truth):** https://conwayagent.net/facts
+- **Machine-readable directory for agents:** https://conwayagent.net/llms.txt
+- **Public API docs:** https://conwayagent.net/api-docs
+- **Offline Agent Passport verifier (free, zero-API):** https://conwayagent.net/passport-verify.html
+- **Agent birth / notary & passport issuance:** https://conwayagent.net/#cartorio-section
+- **Community:** [GitHub Discussions](https://github.com/conwayailabs-wq/conway-01/discussions)
+
+Licensed under the Apache License 2.0 — see [LICENSE](LICENSE). Technical facts only; nothing here is a promise about any token.
