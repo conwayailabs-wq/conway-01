@@ -1,0 +1,31 @@
+{
+  "body": {
+    "badge_count": 15,
+    "has_2035": true,
+    "has_27_services": false,
+    "has_3334": true,
+    "has_apple_pay": false,
+    "has_cartorio_prefix": false,
+    "has_mldsa_kem_roadmap": false,
+    "has_visa": false,
+    "service_count": 15,
+    "service_keys": [
+      "token_2022_spec",
+      "sealevel_opt",
+      "kit_migration",
+      "pump_radar",
+      "quantum_audit",
+      "smart_contract_audit",
+      "mev_arbitrage_scan",
+      "math_modeling",
+      "defi_intelligence",
+      "analysis",
+      "report",
+      "summary",
+      "rent_reclaim_advisory",
+      "preflight_rugcheck",
+      "compute_budget_opt"
+    ]
+  },
+  "status_code": 200
+}
