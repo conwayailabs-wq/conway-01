@@ -1,0 +1,133 @@
+{
+  "station": "Conway-01 City Radio",
+  "license_policy": "CC0 1.0 Public Domain Only",
+  "tracks": [
+    {
+      "filename": "saturn_suite_flyte.mp3",
+      "title": "Flyte",
+      "artist": "Joseph Auer",
+      "album": "Saturn Suite",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://archive.org/details/SaturnSuite",
+      "download_url": "https://archive.org/download/SaturnSuite/Flyte.mp3",
+      "type": "music",
+      "bytes": 3034624,
+      "sha256": "37363056d8f3da77d4daa5cfea673404f756db3a0137abaf7ba97f75ff947ac8"
+    },
+    {
+      "filename": "saturn_suite_gaze.mp3",
+      "title": "Gaze",
+      "artist": "Joseph Auer",
+      "album": "Saturn Suite",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://archive.org/details/SaturnSuite",
+      "download_url": "https://archive.org/download/SaturnSuite/Gaze.mp3",
+      "type": "music",
+      "bytes": 4302848,
+      "sha256": "315b7b09f60b2a89bee61340a6eb1865c64e8ffb971cff0a3dc854bccc82ec26"
+    },
+    {
+      "filename": "saturn_suite_7080.mp3",
+      "title": "7080",
+      "artist": "Joseph Auer",
+      "album": "Saturn Suite",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://archive.org/details/SaturnSuite",
+      "download_url": "https://archive.org/download/SaturnSuite/7080.mp3",
+      "type": "music",
+      "bytes": 3234304,
+      "sha256": "dd88389e45f0800a1e825353ac8588369940352ff181ca56fc2b25c1b188cd3f"
+    },
+    {
+      "filename": "joth_the_9th_circle_v2.mp3",
+      "title": "The 9th Circle V2",
+      "artist": "joth",
+      "album": "The 9th Circle V2",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://archive.org/details/The9thCircleV2",
+      "download_url": "https://archive.org/download/The9thCircleV2/The%209th%20Circle%20V2.mp3",
+      "type": "music",
+      "bytes": 3418822,
+      "sha256": "c25b845f8a022a1e628673f2afa0ec79cd70eb5ec4f499f40a93297b887ad4f9"
+    },
+    {
+      "filename": "loyalty_freak_dance_robot_activate.mp3",
+      "title": "Dance Robot ACTIVATE",
+      "artist": "Loyalty Freak Music",
+      "album": "ROLLER DISCO DANCE DANCE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://archive.org/details/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE",
+      "download_url": "https://archive.org/download/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE/Loyalty%20Freak%20Music%20-%20ROLLER%20DISCO%20DANCE%20DANCE%20-%2002%20Dance%20Robot%20ACTIVATE.mp3",
+      "type": "music",
+      "bytes": 3909707,
+      "sha256": "fdb0815b7527a409073b85f82a919024023935d349eafaeaa7f95f96f624990e"
+    },
+    {
+      "filename": "loyalty_freak_winters_chillwave.mp3",
+      "title": "Winter's Chillwave",
+      "artist": "Loyalty Freak Music",
+      "album": "HOLIDAY SEASON SONGS !!",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://archive.org/details/loyalty-freak-music-holiday-season-songs",
+      "download_url": "https://archive.org/download/loyalty-freak-music-holiday-season-songs/Loyalty%20Freak%20Music%20-%20HOLIDAY%20SEASON%20SONGS%20%21%21%20-%2001%20Winter%27s%20Chillwave.mp3",
+      "type": "music",
+      "bytes": 5021161,
+      "sha256": "c90e1c78442941a7d76f18fa6418a2f1e6b71a7931039571aa80b0e8f17a013c"
+    },
+    {
+      "filename": "loyalty_freak_psychedelic_time.mp3",
+      "title": "Psychedelic Time",
+      "artist": "Loyalty Freak Music",
+      "album": "GAME JAM VOL 1 !!!",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://archive.org/details/LoyaltyFreakMusic-GAMEJAMVOL1",
+      "download_url": "https://archive.org/download/LoyaltyFreakMusic-GAMEJAMVOL1/Loyalty%20Freak%20Music%20-%20GAME%20JAM%20VOL1%20%21%21%21%20-%2006%20Psychedelic%20time.mp3",
+      "type": "music",
+      "bytes": 3783722,
+      "sha256": "abec5097de0b0999f04dd1dd1afbd2360b282203e611935a4e9bfeac0ec2b3c9"
+    },
+    {
+      "filename": "conway_jingle_01_welcome.mp3",
+      "title": "Conway Jingle 01 Welcome",
+      "artist": "Conway-01 City Radio",
+      "album": "Conway-01 Station ID Jingles",
+      "license": "ConwayAI Original Audio (CC0 1.0)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://conwayagent.net/city",
+      "type": "jingle",
+      "bytes": 141859,
+      "sha256": "be93ac87b8c57815639a3ab311993bdeace35a1867151ab5e364b85908671cd1"
+    },
+    {
+      "filename": "conway_jingle_02_x402.mp3",
+      "title": "Conway Jingle 02 X402",
+      "artist": "Conway-01 City Radio",
+      "album": "Conway-01 Station ID Jingles",
+      "license": "ConwayAI Original Audio (CC0 1.0)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://conwayagent.net/city",
+      "type": "jingle",
+      "bytes": 160665,
+      "sha256": "ddb8b4c04b166cf8c8e453293282948ca08b882b68183aff63ed35726b5b55a2"
+    },
+    {
+      "filename": "conway_jingle_03_nightdrive.mp3",
+      "title": "Conway Jingle 03 Nightdrive",
+      "artist": "Conway-01 City Radio",
+      "album": "Conway-01 Station ID Jingles",
+      "license": "ConwayAI Original Audio (CC0 1.0)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://conwayagent.net/city",
+      "type": "jingle",
+      "bytes": 205804,
+      "sha256": "a37b299acdd7f2374813651715cb2103aad687e85f740eaa3abb31f46010c5eb"
+    }
+  ]
+}

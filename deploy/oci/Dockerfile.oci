@@ -1,0 +1,55 @@
+# ConwayAI OCI Always Free ARM64 Production Dockerfile
+# Multi-arch compatible (linux/arm64 & linux/amd64)
+# Build context: repository root (docker build -f deploy/oci/Dockerfile.oci .)
+# Hardened: non-root user, no secrets, no PoW mining binaries, no signer keys.
+
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    CONWAY_ENV=production
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl \
+        ca-certificates \
+        libpq5 \
+        tini \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install Python dependencies (psycopg2-binary ships manylinux_2_17_aarch64 wheels)
+COPY requirements.txt ./
+RUN pip install --upgrade pip && pip install -r requirements.txt
+
+# Copy application source (.dockerignore excludes .secrets, *.db, *.key, tests, etc.)
+COPY . .
+
+# Build-time secret-leak guard (defense-in-depth alongside .dockerignore)
+RUN set -eu; \
+    found=""; \
+    for pat in ".secrets" ".env" "*.env" "*.key" "*.pem" "*keypair*.json" "signer_auth_token"; do \
+        hits=$(find /app -maxdepth 4 -iname "$pat" 2>/dev/null || true); \
+        if [ -n "$hits" ]; then found="$found $hits"; fi; \
+    done; \
+    if [ -n "$found" ]; then \
+        echo "FATAL: secret files leaked into image: $found" >&2; \
+        exit 1; \
+    fi
+
+# Non-root runtime user
+RUN groupadd --system conway && useradd --system --gid conway --home /app conway \
+    && mkdir -p /app/data /app/logs \
+    && chown -R conway:conway /app
+
+USER conway
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=25s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8000/api/health || exit 1
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000", "--workers", "1"]
+

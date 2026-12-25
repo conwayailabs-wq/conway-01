@@ -120,7 +120,7 @@ CONWAY is an extensible autonomous operating system on Solana. You can easily ad
 
 ```bash
 # 1. Clone the repository
-git clone https://gitlab.com/conway-core-group/conway-agent.git
+git clone https://github.com/conwayailabs-wq/conway-01.git
 cd conway-agent
 
 # 2. Setup virtual environment

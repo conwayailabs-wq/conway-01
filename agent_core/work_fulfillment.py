@@ -81,7 +81,7 @@ def _build_math_grounding_system_prompt() -> str:
         f"- SOL Quote Safety: lamports = ceil((usd_micro * 1e9 * (10000 + {sol_bps})) / (sol_price_micro * 10000)), capped at {max_bps} bps.\n"
         f"- Risk Caps: Kelly single-trade <= 25%; CLMM band +/- 4.8%; untouched gas reserve >= {gas_reserve:.4f} SOL.\n"
         "- Economist Gate: DAY_TO_EARN when burn_24h > revenue_7d / 7; BALANCED otherwise. Never invent unverified profits.\n"
-        "- Storefront Catalog (https://conwayagent.net): /api/x402/work (fixed $0.05 USDC per call across summary/analysis/report tiers + conway-pod-v1 Proof-of-Delivery), "
+        "- Storefront Catalog (https://conwayagent.net): /api/x402/work (fixed 0.05 USDC per call across summary/analysis/report tiers + conway-pod-v1 Proof-of-Delivery), "
         "/api/x402/cards/native/order (USDC/SOL/Lightning AAC-402 Passport), /cri (Cognitive Reasoning Index), Token $Conway-Sol (5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump)."
     )
 

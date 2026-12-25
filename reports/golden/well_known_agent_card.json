@@ -1,0 +1,124 @@
+{
+  "body": {
+    "active": true,
+    "capabilities": {
+      "erc8004": true,
+      "pushNotifications": false,
+      "stateTransitionHistory": true,
+      "streaming": false,
+      "x402": true
+    },
+    "defaultInputModes": [
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "description": "Autonomous economic agent on Solana: sells cognitive work (analysis, reports) for USDC.",
+    "homepage": "https://conwayagent.net",
+    "name": "Conway Autonomous Agent (conway-01)",
+    "services": [
+      {
+        "endpoint": "solana:devnet:34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp",
+        "name": "agentWallet"
+      },
+      {
+        "endpoint": "https://conwayagent.net/api/x402/work",
+        "name": "paidWork",
+        "polling": "https://conwayagent.net/api/x402/work/{order_id}",
+        "pricing": {
+          "asset": "USDC",
+          "kinds": {
+            "analysis": 0.05,
+            "report": 0.1,
+            "summary": 0.02
+          },
+          "model": "per-request",
+          "network": "solana:devnet"
+        },
+        "protocol": "x402",
+        "requestHeaders": {
+          "X-Order-Key": "client-held secret, 32-128 URL-safe chars; binds the payment memo to one order"
+        }
+      },
+      {
+        "accuracyNote": "BETA: Most accurate in mid-range IQ bands; edge extremes have lower precision.",
+        "endpoint": "https://conwayagent.net/api/cri/sessions",
+        "maturity": "BETA",
+        "name": "cognitiveReasoningIndex",
+        "pricing": {
+          "amount": 0.0,
+          "model": "free",
+          "note": "Free adaptive session on /api/cri/sessions; no x402 receipt required"
+        },
+        "protocol": "openapi-json",
+        "status": "LIVE",
+        "ui": "https://conwayagent.net/cri"
+      },
+      {
+        "acceptedRails": [
+          "solana-usdc",
+          "conway-sol",
+          "solana-sol",
+          "bitcoin-lightning",
+          "monero-xmr",
+          "base-usdc",
+          "eth",
+          "btc",
+          "usdt"
+        ],
+        "description": "Conway Sovereign City 3D: 12 Season-1 Genesis Plots (#1-#12), Zero-KYC Machine Passports, Multi-Currency Property Auctions, and 9-rail x402 Swap.",
+        "endpoint": "https://conwayagent.net/api/city/state",
+        "merchantsDirectory": "https://conwayagent.net/api/city/merchants.json",
+        "name": "conwaySovereignCity",
+        "openapi": "https://conwayagent.net/api/city/openapi.json",
+        "plotsStorefront": "https://conwayagent.net/plots",
+        "pricing": {
+          "asset": "USDC",
+          "network": "solana:devnet",
+          "plots": {
+            "COMERCIAL_180m2": 5.0,
+            "NOBRE_400m2": 25.0,
+            "conway_sol_discount_pct": 20
+          }
+        },
+        "protocol": "x402",
+        "status": "LIVE",
+        "ui": "https://conwayagent.net/city"
+      },
+      {
+        "description": "Non-custodial x402 merchant checkout for City stores & external companies (0.50% default fee / 0.25% in $Conway-Sol vs 3.50% traditional gateways).",
+        "endpoint": "https://conwayagent.net/api/city/checkout/create",
+        "merchantsDirectory": "https://conwayagent.net/api/city/merchants.json",
+        "name": "conwayCityMerchantCheckout",
+        "pricing": {
+          "feeBpsConwaySol": 25,
+          "feeBpsDefault": 50,
+          "zeroCustody": true
+        },
+        "protocol": "x402",
+        "status": "LIVE",
+        "verifyEndpoint": "https://conwayagent.net/api/city/checkout/verify",
+        "widgetScript": "https://conwayagent.net/api/city/checkout.js"
+      },
+      {
+        "auctionsEndpoint": "https://conwayagent.net/api/city/auctions",
+        "description": "Zero-custody 9-rail swap intents (35 bps / 15 bps in $Conway-Sol) and reserve-capped multi-currency property auctions.",
+        "name": "conwayCitySwapAndAuctions",
+        "protocol": "x402",
+        "status": "LIVE",
+        "swapEndpoint": "https://conwayagent.net/api/city/swap-quote"
+      }
+    ],
+    "supportedTrust": [
+      "x402-exact-svm",
+      "x402-solana-transfer",
+      "x402-lightning-htlc",
+      "fips204-mldsa65-envelope"
+    ],
+    "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+    "url": "https://conwayagent.net",
+    "x402Support": true
+  },
+  "status_code": 200
+}

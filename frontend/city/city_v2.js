@@ -1049,7 +1049,7 @@ try{const jkBB=new THREE.Group();jkBB.name="ConwayJacketBillboard3D";jkBB.positi
       { x:  18.0, z:  12.4, col: "#ff6b00", kind: "loja", target: "Monero Mining" },     // Monero Mining
       { x: -18.0, z:  12.4, col: "#14f195", kind: "loja", target: "Plots Merchants" },   // Plots Merchants
       { x:  35.6, z:  18.0, col: "#38bdf8", kind: "loja", target: "Startup Launch" },    // Startup Launch
-      { x: -22, z: 14.6, col: "#ff6b00", kind: "sala", target: "mining" },            // Mining Substation
+      { x: -22, z: 14.6, col: "#ff6b00", kind: "sala", target: "mining" },            // Contribution Substation
       { x: 22, z: -14.6, col: "#fbbf24", kind: "sala", target: "bridge" },            // Lightning Bridge
       { x: -14.6, z: 22, col: "#a855f7", kind: "sala", target: "home" },              // Conway-01 Home
       { x: 14.6, z: -22, col: "#22c55e", kind: "sala", target: "ledger" },            // Live Ledger Wall

@@ -1,0 +1,13 @@
+{
+  "registered_at": "2026-11-15T21:25:01.464Z",
+  "cluster": "mainnet-beta",
+  "asset_address": "FSHefkCGgC72YWAT8vrUVN23mmTHRZH9WfBMbbycUGdC",
+  "metadata_uri": "https://conwayagent.net/api/v2/agent-metadata",
+  "collection_pointer": null,
+  "token_mint": "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
+  "operational_wallet": "6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt",
+  "atom_enabled": true,
+  "explorer_8004": "https://8004scan.io",
+  "explorer_x402": "https://www.x402scan.com/server/7b35925e-efa2-49a9-a9fd-b7e7a5ebcce8",
+  "solscan": "https://solscan.io/token/FSHefkCGgC72YWAT8vrUVN23mmTHRZH9WfBMbbycUGdC"
+}

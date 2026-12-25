@@ -235,8 +235,8 @@ function quadroTex(tex,link,x,z,ry){const g=new THREE.Group();g.position.set(x,2
 
   const eu = buildCitizenBotAvatar({ form: "hologram", scale: 1.62 });
   eu.group.position.set(0, 0, 7); eu.group.rotation.y = Math.PI; scene.add(eu.group);
-  const robo = buildCitizenBotAvatar({ form: "citizen", scale: 1.45 }); robo.group.position.set(1.8, 0, -4.35); scene.add(robo.group); // ROBO_BALCAO_LOJA
-  const profs=loja.agentes?[["CARPENTER","79 USDC",-5.25],["BUILDER","99 USDC",-3.75],["STYLIST","79 USDC",-2.25],["MECHANIC","79 USDC",-0.75],["RESTAURANT","149 USDC",0.75],["DENTIST","149 USDC",2.25],["CREATOR","99 USDC",3.75],["TRUCKER","99 USDC",5.25]]:[];profs.forEach(function(p){const n=buildCitizenBotAvatar({form:"citizen",scale:1.35});n.group.position.set(p[2],0,-3.55);scene.add(n.group);const t=tex(512,160,function(g,w,h){g.fillStyle="rgba(4,12,20,0.9)";g.fillRect(0,0,w,h);g.strokeStyle="#22d3ee";g.lineWidth=6;g.strokeRect(6,6,w-12,h-12);g.fillStyle="#e0f2fe";g.font="800 54px system-ui";g.textAlign="center";g.fillText(p[0],w/2,68);g.fillStyle="#14f195";g.font="800 44px system-ui";g.fillText(p[1],w/2,126);});const s=new THREE.Mesh(new THREE.PlaneGeometry(1.35,0.42),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));s.position.set(p[2],2.75,-3.5);scene.add(s);}); // NPC_PROFISSOES
+  const robo = buildCitizenBotAvatar({ form: "citizen", scale: 1.45 }); robo.group.position.set(0, 0, -4.35); scene.add(robo.group); // ROBO_BALCAO_LOJA
+  // NPC_PROFISSOES removidos: manequins nas laterais sem roupa profissional degradavam a loja; catalogo fica no painel do balcao
   const guia = buildCitizenBotAvatar({ form: "citizen", scale: 1.5 });
   guia.group.position.set(1.6, 0, 6); guia.group.rotation.y = Math.PI; scene.add(guia.group);
 

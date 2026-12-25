@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore gitleaks baseline and report JSON files"
+paths = [
+    '''^reports/gitleaks-.*\.json$''',
+]
+

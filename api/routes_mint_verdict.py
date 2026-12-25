@@ -231,10 +231,10 @@ def get_funnel_metrics_snapshot() -> Dict[str, Any]:
         "star_quotes_started": quotes,
         "star_orders_paid": paid,
         "star_reports_viewed": counts.get("star_reports_viewed", 0),
-        "view_to_quote_pct": round((quotes / views) * 100.0, 2) if views > 0 else 0.0,
+        "quotes_per_100_page_views": round((quotes / views) * 100.0, 2) if views > 0 else 0.0,
         "quote_to_paid_pct": round((paid / quotes) * 100.0, 2) if quotes > 0 else 0.0,
         "revenue_by_service": revenue_by_service,
-        "privacy_note": "Aggregate counters only; zero cookies, zero IP storage, zero personal data.",
+        "privacy_note": "Aggregate counters only; zero cookies, zero IP storage, zero personal data. Quotes and page views come from different surfaces, so quotes can exceed views; quotes_per_100_page_views is not a conversion rate.",
     }
 
 
@@ -390,9 +390,9 @@ async def run_mint_verdict(req: MintVerdictRequest, request: Request):
     accepts = _build_verdict_accepts(price, pay_to)
     atomic = str(int(round(price * 1_000_000)))
     resource_url = (
-        "https://api.conwayagent.net/api/v1/verdict/run?tier=agent"
+        "https://conwayagent.net/api/v1/verdict/run?tier=agent"
         if tier == "agent"
-        else "https://api.conwayagent.net/api/v1/verdict/run"
+        else "https://conwayagent.net/api/v1/verdict/run"
     )
     resource_obj = {
         "url": resource_url,
@@ -632,7 +632,7 @@ async def run_mint_verdict(req: MintVerdictRequest, request: Request):
             gross_usd=price,
             asset_class="mint_verdict",
             asset_id=report_id,
-            source_rail="solana_usdc",
+            source_rail=("base_usdc" if str(payment_sig).startswith("0x") else "solana_usdc"),
             tx_signature=payment_sig,
         )
     except Exception as exc:

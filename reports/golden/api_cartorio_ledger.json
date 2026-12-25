@@ -1,0 +1,12 @@
+{
+  "body": {
+    "authority": "Conway-01",
+    "network": "solana-devnet",
+    "protocol": "AAC-402 (Autonomous Agent Certification Protocol)",
+    "records": [],
+    "source": "live_db",
+    "title": "Cartório Digital de Agentes · Public Ledger",
+    "total_records": 0
+  },
+  "status_code": 200
+}

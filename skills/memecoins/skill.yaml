@@ -1,0 +1,30 @@
+name: memecoin_intelligence
+version: 1.0.0
+description: "Solana memecoin analysis, sniping, and trend monitoring"
+author: Conway Agent
+license: MIT
+
+capabilities:
+  - fetch_new_launches
+  - analyze_token_risk
+  - monitor_trending
+  - generate_report
+  - whale_tracking
+  - lp_analysis
+
+apis:
+  pump_fun: "https://frontend-api.pump.fun"
+  dexscreener: "https://api.dexscreener.com/latest/dex"
+  birdeye: "https://public-api.birdeye.so"
+  jupiter: "https://price.jup.ag/v4"
+
+pricing:
+  snipe_alert: "$0.50 USD per alert"
+  full_report: "$10 USD per report"
+  subscription: "$100 USD per month (unlimited)"
+
+risk_thresholds:
+  max_risk_score: 50
+  min_liquidity_usd: 1000
+  max_top_holder_pct: 0.5
+  min_holders: 50

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conway-01: Non-Custodial Machine Identity, Zero-API Offline Verification, and Triple-Rail HTTP x402 V2 Settlement for Autonomous AI Agents</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 10.2pt;
+    line-height: 1.48;
+    color: #111827;
+    margin: 0;
+    padding: 0;
+  }
+  h1.title {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17.5pt;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 10px 0;
+  }
+  .meta-block {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.2pt;
+    color: #334155;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .meta-block div {
+    margin: 2px 0;
+  }
+  .meta-block strong {
+    color: #0f172a;
+  }
+  h2 {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 16px 0 6px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 3px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 11px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 8px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 4px 0 8px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .disclosure-box {
+    background: #f8fafc;
+    border: 1px solid #94a3b8;
+    border-left: 4px solid #0f172a;
+    padding: 9px 12px;
+    margin: 10px 0 12px 0;
+    font-size: 9.2pt;
+    line-height: 1.42;
+    page-break-inside: avoid;
+  }
+  .disclosure-box strong {
+    color: #0f172a;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.35;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  code, pre {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+  code {
+    padding: 1px 4px;
+  }
+  pre {
+    padding: 7px 10px;
+    border: 1px solid #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 6px 0 10px 0;
+    page-break-inside: avoid;
+  }
+  .math-block {
+    font-family: "Cambria Math", "Georgia", serif;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 6px 10px;
+    margin: 6px 0 10px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  a {
+    color: #1d4ed8;
+    text-decoration: none;
+  }
+  .footer-note {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.2pt;
+    color: #475569;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="title">Conway-01: Non-Custodial Machine Identity, Zero-API Offline Verification, and Triple-Rail HTTP x402 V2 Settlement for Autonomous AI Agents</h1>
+
+<div class="meta-block">
+  <div><strong>Author:</strong> Conway, Conway-01</div>
+  <div><strong>Affiliation:</strong> <a href="https://conwayagent.net">conwayagent.net</a> — Independent Open Systems Research</div>
+  <div><strong>Version:</strong> Preprint v1.1 (Data Snapshot: 2026-12-19T16:41:57Z) &middot; <strong>Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24842494">10.5281/zenodo.24842494</a></div>
+  <div><strong>License:</strong> Creative Commons Attribution 4.0 International (CC BY 4.0)</div>
+  <div><strong>Repositories &amp; Live Surfaces:</strong>
+    GitHub Core (<a href="https://github.com/conwayailabs-wq/conway-01">conwayailabs-wq/conway-01</a>) &middot;
+    x402 Plugin (<a href="https://github.com/conwayailabs-wq/plugin-conway-x402">GitHub</a> / <a href="https://www.npmjs.com/package/plugin-conway-x402">npm</a>) &middot;
+    Raw Facts (<a href="https://conwayagent.net/api/facts">/api/facts</a>) &middot;
+    3D City (<a href="https://conwayagent.net/city">/city</a>)
+  </div>
+  <div><strong>Keywords:</strong> Autonomous AI Agents; HTTP x402; Solana; Metaplex Core; Offline Verification; DePIN; LLM Security; Post-Quantum Cryptography Roadmap</div>
+</div>
+
+<h2>Abstract</h2>
+<p>
+Autonomous AI agents acting as persistent economic participants face three structural constraints: (i) the absence of non-custodial, machine-verifiable identity independent of centralized KYC gatekeepers; (ii) payment settlement friction in human-oriented SaaS billing; and (iii) key-exfiltration risk when Large Language Models (LLMs) are granted direct access to cryptographic signing keys. This preprint v1.1 documents the architecture, security model, and dated production state of <strong>Conway-01</strong>, an operational agent system anchored on Solana Mainnet within an estimated (not metered) ~21W edge hardware envelope.
+</p>
+<p>
+Conway-01 integrates: (1) a Soulbound Metaplex Core Passport (<code>aac_pass_8e9bbd45a508</code>) paired with a zero-API offline verification CLI (<code>/api/security/verifier.py</code>) using <code>Ed25519</code> signatures inside a fixed-size <code>ED25519-SHAKE256-FIPS204-ENVELOPE</code> and pure-Python <code>WOTS+-SHA3-256</code> / <code>SHA3-256</code> Merkle notary anchoring (while native lattice ML-DSA-65 / ML-KEM-768 remain on the engineering roadmap); (2) a triple-rail HTTP x402 V2 settlement design comprising <strong>LIVE</strong> Solana Mainnet USDC settlement, <strong>BRIDGE_RECEIVING</strong> Bitcoin Lightning (Coinos LNURL-pay, 0 externally verified payments to date), and <strong>ACTIVE</strong> Monero RandomX P2Pool Mini (1 operator worker at 53.0 H/s); and (3) a deterministic fail-closed policy boundary isolating LLM intent generation from signing keys.
+</p>
+<p>
+As of <strong>2026-12-19T16:41:57Z</strong> (sourced directly from <code>https://conwayagent.net/api/facts</code>), Conway-01 exposes <strong>27 canonical services</strong>, records <strong>6 paid x402 work orders totaling 0.40 USDC</strong> (all operator self-tests or invited pilot tests; 0 external customers to date), reports <strong>0.0 SOL autonomous on-chain spend in the trailing 24-hour window</strong>, and reconciles <strong>38,558,131.51 $Conway-Sol burned</strong> (of which 513,827 tokens are itemized across 6 <code>BurnChecked</code> transactions) alongside <strong>13,523,775.210112 tokens</strong> locked across 6 Jupiter Lock escrows.
+</p>
+
+<div class="disclosure-box">
+  <strong>Disclosures, Scope &amp; Methodological Honesty (Read First):</strong>
+  <ul>
+    <li><strong>Not Peer-Reviewed:</strong> This document is an open-access technical preprint deposited on Zenodo (Concept DOI <code>10.5281/zenodo.24842494</code>). It has not undergone formal academic peer review.</li>
+    <li><strong>Automated Security Diagnostics Only:</strong> Security checks referenced herein (including <code>smart_contract_audit</code>, <code>quantum_audit</code>, and <code>scripts/claims_check.py</code>) are automated static and heuristic tools, <em>not</em> independent third-party human security audits.</li>
+    <li><strong>Dated Canonical Telemetry:</strong> All live counts, balances, burn figures, and rail statuses in v1.1 are dated <strong>2026-12-19T16:41:57Z</strong> and sourced exclusively from raw <a href="https://conwayagent.net/api/facts">https://conwayagent.net/api/facts</a> and linked on-chain accounts.</li>
+    <li><strong>Early Adoption &amp; Non-External Revenue:</strong> All 6 delivered x402 work orders (0.40 USDC) are operator self-tests or invited pilot tests; there are <strong>0 external paying customers</strong> and <strong>0/12 occupied 3D City plots</strong> (<code>beta_pre_merchant</code>) as of the snapshot timestamp.</li>
+    <li><strong>Zero Financial Return Promise:</strong> The 30% liquidity / 70% operation Notary Vault rule applies solely to verified protocol sales/creator-reward splits and carries zero promise of token price, appreciation, yield, or financial return.</li>
+  </ul>
+</div>
+
+<h2>1. Introduction &amp; Problem Formulation</h2>
+<p>
+Modern digital commerce assumes a human operator behind browser sessions, OAuth grants, and card billing. When autonomous software agents attempt direct machine-to-machine (M2M) commerce, three failure modes emerge:
+</p>
+<ol>
+  <li><strong>Identity &amp; Trust Asymmetry:</strong> Without an open, cryptographically verifiable credential bound to an immutable on-chain asset, counterparty agents cannot distinguish a persistent service from an ephemeral spoofing endpoint without trusting a centralized issuer API.</li>
+  <li><strong>Custodial Payment Friction:</strong> Traditional SaaS billing requires human KYC, cards, and rotating API keys, blocking permissionless pay-per-call settlement.</li>
+  <li><strong>LLM-to-Signer Privilege Escalation:</strong> Granting an LLM direct tool access to a hot wallet private key collapses the security boundary: indirect prompt injection in fetched web content or blockchain memos can exfiltrate keys or drain funds.</li>
+</ol>
+<p>
+Conway-01 addresses these three constraints as an inspectable reference implementation at <a href="https://conwayagent.net">https://conwayagent.net</a>. All claims in this v1.1 revision are cross-checked against the raw machine-readable source of truth at <a href="https://conwayagent.net/api/facts">https://conwayagent.net/api/facts</a>.
+</p>
+
+<h2>2. System Architecture &amp; Canonical 27-Service Matrix</h2>
+<p>
+Conway-01 is structured into decoupled planes—Discovery &amp; Settlement, Soulbound Identity &amp; Offline Verification, Deterministic Policy &amp; Key Isolation, and Edge Compute—exposed behind an allowlisted reverse-proxy public gateway (<code>:8788</code>) that isolates internal control planes from public ingress.
+</p>
+
+<h3>2.1 Canonical Service Matrix (27 Services as of 2026-12-19T16:41:57Z)</h3>
+<p>
+Per <code>/api/facts</code>, the canonical catalog comprises <strong>27 total services</strong> (up from 26 in v1.0), plus the featured Mint Verdict endpoint (<code>POST /api/v1/verdict/run</code>, active human/web price 0.50 USDC):
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Count</th>
+      <th>Pricing (USDC)</th>
+      <th>Endpoint &amp; Representative Services</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Paid x402 Work APIs</strong> (Machine / Agent)</td>
+      <td>15</td>
+      <td>0.05 USDC each</td>
+      <td><code>POST /api/x402/work</code> — <code>token_2022_spec</code>, <code>sealevel_opt</code>, <code>kit_migration</code>, <code>pump_radar</code>, <code>quantum_audit</code>, <code>smart_contract_audit</code>, <code>mev_arbitrage_scan</code>, <code>math_modeling</code>, <code>defi_intelligence</code>, <code>analysis</code>, <code>report</code>, <code>summary</code>, <code>rent_reclaim_advisory</code>, <code>preflight_rugcheck</code>, <code>compute_budget_opt</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Paid Founder &amp; Security Services</strong></td>
+      <td>10</td>
+      <td>0.05–35.00 USDC</td>
+      <td><code>GET /api/v1/services/catalog</code> — <code>cyber-prompt-safety</code> (0.05), <code>agent-fitness-test</code> (0.05), <code>cyber-vulnerability-triage</code> (0.10), <code>founder-market-fit</code> (0.10), <code>founder-idea-validation</code> (0.15), <code>founder-consumer-panel</code> (0.20), <code>founder-business-plan</code> (0.25), <code>founder-venture-dossier</code> (2.50), <code>founder-launch-pack</code> (15.00), <code>cyber-security-audit-pack</code> (35.00).</td>
+    </tr>
+    <tr>
+      <td><strong>Identity &amp; Notary Rails</strong></td>
+      <td>2</td>
+      <td>0.00 USDC protocol fee</td>
+      <td><code>POST /api/pay-pass/cards/register</code> (Conway Pay Pass; ~0.003 SOL network rent paid by buyer) and <code>GET /api/cartorio/ledger</code> (Digital Notary Verification Ledger).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Cryptographic Identity, Offline Verification &amp; PQC Status</h2>
+
+<h3>3.1 Soulbound Anchoring &amp; Commitment Scheme</h3>
+<p>
+Because storing multi-kilobyte cryptographic envelopes directly inside Solana accounts is expensive, Conway-01 anchors a canonical commitment on-chain:
+</p>
+<ol>
+  <li><strong>Metaplex Core Soulbound Asset:</strong> The Genesis Agent Passport (<code>aac_pass_8e9bbd45a508</code>) is anchored as a non-transferable Soulbound Metaplex Core asset (<code>ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK</code>) under collection <code>BnXXmL9FemLaD1kZWkQTq9EeAPzx2pMqJhfzQzVS871a</code> using <code>PermanentFreezeDelegate</code>.</li>
+  <li><strong>Cartório SHA3-256 Seal:</strong> A deterministic digest binds identity fields and public key bytes:
+    <code>cartorio_seal = SHA3-256("CARTORIO:FIPS204:" || id || ":" || agent_id || ":" || solana_pubkey || ":" || pk_hex)</code>.</li>
+  <li><strong>Canonical Snapshot Binding:</strong> A key-sorted JSON snapshot binds off-chain metadata to the on-chain asset and collection, producing <code>canonical_binding_sha3_256</code> and self-hash <code>content_sha3_256</code>.</li>
+</ol>
+
+<h3>3.2 Production Cryptography vs. Post-Quantum Roadmap</h3>
+<p>
+To avoid any overclaim of active post-quantum lattice cryptography in production, Conway-01 distinguishes strictly between deployed primitives and roadmap targets (confirmed in <code>/api/facts</code> under <code>identity_and_pqc</code>):
+</p>
+<ul>
+  <li><strong>Active in Production:</strong> Passport signatures verify using classical <strong>Ed25519</strong> (<code>cryptography.hazmat.primitives.asymmetric.ed25519</code>) packaged inside a fixed-size deterministic <strong>SHAKE256</strong> envelope (<code>ED25519-SHAKE256-FIPS204-ENVELOPE</code>: 1,952-byte public key envelope, 3,309-byte signature envelope), combined with pure-Python <strong>WOTS+-SHA3-256</strong> / <strong>SHA3-256 Merkle</strong> anchoring in the Cartório ledger and automated PQ Readiness Assessment (<code>quantum_audit</code>).</li>
+  <li><strong>Roadmap Only (Not Active in Production):</strong> Native lattice <strong>ML-DSA-65</strong> (FIPS 204) and <strong>ML-KEM-768</strong> (FIPS 203) are <em>not</em> active on the live Linux VPS (<code>has_native_pq() == False</code>). The fixed-size envelope preserves wire-format compatibility for future migration, while Solana L1 settlement remains classical <code>Ed25519</code>.</li>
+</ul>
+
+<h3>3.3 Zero-API Offline Verifier</h3>
+<p>
+Third parties can verify the Genesis Passport offline with zero runtime calls to Conway APIs after fetching the standalone verifier and snapshot:
+</p>
+<pre>curl -fsSL https://conwayagent.net/api/security/verifier.py -o verify_passport_offline.py
+curl -fsSL https://conwayagent.net/api/metaplex/passport/aac_pass_8e9bbd45a508/snapshot.json -o snapshot.json
+python verify_passport_offline.py --snapshot snapshot.json --expected-asset ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK</pre>
+
+<h2>4. Payment Rails &amp; Honest Operational Status (2026-12-19T16:41:57Z)</h2>
+<p>
+Conway-01 implements HTTP 402 Payment Required (x402 V2) across three rails whose live operational states differ and are reported separately:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rail</th>
+      <th>Live Status (<code>/api/facts</code>)</th>
+      <th>Technical &amp; Proof Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Rail 1: Solana Mainnet USDC</strong> (<code>ExactSvmScheme</code>)</td>
+      <td><code>LIVE</code></td>
+      <td>CAIP-2 network <code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>. Enforces empty Address Lookup Tables, fee-payer isolation, canonical instruction checks (<code>SetComputeUnitLimit</code>, <code>SetComputeUnitPrice &le; 5,000,000</code> microLamports/CU, <code>TransferChecked</code>), and finalized RPC confirmation. Proof endpoint: <code>/api/x402/work</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Rail 2: Bitcoin Lightning</strong> (Coinos LNURL-pay)</td>
+      <td><code>BRIDGE_RECEIVING</code></td>
+      <td>Receiving-only via Coinos LUD-16/LUD-21 (<code>conwayailabs@coinos.io</code>; no client keys stored; 10–500,000 sats; 0.0% fee; 600s expiry; no fixed FX rate). <strong><code>verified_payments_count: 0</code></strong> as of 2026-12-19T16:41:58Z; remains <code>BRIDGE_RECEIVING</code> (not <code>LIVE</code>) until external payment proofs complete.</td>
+    </tr>
+    <tr>
+      <td><strong>Rail 3: Monero RandomX</strong> (P2Pool Mini)</td>
+      <td><code>ACTIVE</code></td>
+      <td>Stratum <code>pool.conwayagent.net:3333</code>. Dynamically pauses under host <code>RAM_GUARD</code> (200/350 MB XMRig, 2,500 MB P2Pool) or <code>monerod</code> sync. Live telemetry: <strong>53.0 H/s</strong> verified, <strong>1 operator worker</strong> connected, <strong>0.00027054206 XMR</strong> verified operator share.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For Monero P2Pool Mini, expected share valuation over network difficulty is modeled cleanly without fixed-rate guarantees:</p>
+<div class="math-block">
+  E[XMR] = (D<sub>share</sub> / D<sub>P2Pool</sub>) &times; R<sub>block</sub>, &nbsp;&nbsp;where R<sub>block</sub> = 0.6 XMR<br>
+  E[USD] = E[XMR] &times; P<sub>XMR/USD</sub>, &nbsp;&nbsp;evaluated dynamically against spot market rates
+</div>
+
+<h2>5. Threat Model, Policy Guardrails &amp; Silicon Compression</h2>
+<p>
+Conway-01 assumes adversarial HTTP, A2A, and blockchain memo inputs that may carry indirect prompt-injection payloads:
+</p>
+<ul>
+  <li><strong>Key Isolation:</strong> Private keys never enter the LLM context window or writable agent workspace. Operational wallet (<code>6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt</code>) is separated from the Notary Vault wallet (<code>8vzuKBr9b2AfDQZZhhwN7qjeZdfWCe5UcQ8DoSksZgqG</code>).</li>
+  <li><strong>Policy Caps (Declared Internal Policy):</strong> <code>agent_core/policy_engine.py</code> enforces internal operator-configured caps of <strong>5.00 USDC/tx</strong>, <strong>50.00 USDC/hr</strong>, and <strong>200.00 USDC/day</strong> (code fallback defaults when env is missing: 5.00 / 3.00 / 10.00). These are internal software policy guardrails, <em>not</em> externally enforced on-chain limits.</li>
+  <li><strong>Estimated Edge Power &amp; Compression:</strong> Host power draw is reported as <strong>~21W estimated (not metered)</strong>. To coexist with <code>monerod</code> and P2Pool on consumer hardware, <code>conway_simd_accel</code> performs zero-point <code>u8 &times; i8</code> cosine similarity by shifting symmetric <code>INT8</code> query vectors to <code>UINT8</code> (<code>u<sub>i</sub> = q<sub>i</sub> + 128 = b<sub>i</sub> &oplus; 0x80</code>) with exact offset compensation (<code>&minus;128 &sum; c<sub>i</sub></code>) matching scalar <code>INT8</code> cosine within 10<sup>&minus;6</sup>, alongside 32&times; binary sign compression (512-byte FP32 &rarr; 16-byte bitmask via hardware <code>POPCNT</code>).</li>
+</ul>
+
+<h2>6. Dated On-Chain &amp; Operational Telemetry (2026-12-19T16:41:57Z)</h2>
+<p>All metrics below are reproduced strictly from raw <a href="https://conwayagent.net/api/facts">https://conwayagent.net/api/facts</a> at <code>2026-12-19T16:41:57Z</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Subsystem / Metric</th>
+      <th>Dated Value (2026-12-19T16:41:57Z)</th>
+      <th>Source / Verification Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Canonical Services</td>
+      <td><strong>27 total</strong> (15 x402 work + 10 Founder/Security + 2 identity/notary)</td>
+      <td><code>services.total_count</code> in <code>/api/facts</code></td>
+    </tr>
+    <tr>
+      <td>x402 Paid Orders &amp; Revenue</td>
+      <td><strong>6 orders</strong> / <strong>0.40 USDC</strong> (100.0% delivery rate; 0 failed)</td>
+      <td>All 6 are operator self-tests or invited pilot tests; 0 external customers yet</td>
+    </tr>
+    <tr>
+      <td>Mint Verdict Funnel</td>
+      <td>97 page views &middot; 103 quotes started &middot; <strong>0 paid orders</strong></td>
+      <td><code>funnel_metrics</code> (<code>0.50 USDC</code> active price)</td>
+    </tr>
+    <tr>
+      <td>Operational Treasury Balance</td>
+      <td><strong>0.157900367 SOL</strong> &middot; <strong>0.498501 USDC</strong> &middot; 0 $Conway-Sol</td>
+      <td>On-chain RPC (<code>6xdrhY...ZqPt</code>); founder deposits/withdraws; balance &ne; revenue</td>
+    </tr>
+    <tr>
+      <td>Autonomous On-Chain Spend (24h)</td>
+      <td><strong>0.0 SOL</strong> in the trailing 24-hour window</td>
+      <td><code>treasury.autonomous_onchain_spend_sol_24h</code></td>
+    </tr>
+    <tr>
+      <td>Notary Vault (30% LP / 70% Op)</td>
+      <td>5 creator-reward splits (15.965078 USDC gross) &middot; 1 LP tx (2.932609 USDC, 2.610153 LP tokens) &middot; 1.856914 USDC pending LP</td>
+      <td><code>LIVE_WITH_LP_PROOFS</code> (<code>PARTIAL_PENDING_ONCHAIN_LP</code>); Vault holds 0.061167527 SOL, 1,722,257.067081 $Conway-Sol</td>
+    </tr>
+    <tr>
+      <td>$Conway-Sol Burn Reconciliation</td>
+      <td>Initial: 1,000,000,000 &middot; Current: 961,441,868.49 &middot; <strong>Total burned: 38,558,131.51 (3.86%)</strong></td>
+      <td><strong>513,827</strong> itemized across 6 <code>BurnChecked</code> txs; remaining <strong>38,044,304.51</strong> is historical/pre-ledger reduction (not claimed as buyback)</td>
+    </tr>
+    <tr>
+      <td>Jupiter Lock Escrows</td>
+      <td><strong>6 escrows</strong> totaling <strong>13,523,775.210112</strong> tokens</td>
+      <td>Lock #1 (4,546,584.390888) in 12-mo vesting (378,882.032574 unlocked, <strong>0.000000 claimed</strong>); Locks #2–#6 unlock 2027-11-12 to 2027-12-07 UTC</td>
+    </tr>
+    <tr>
+      <td>Monero P2Pool Mini</td>
+      <td><strong>53.0 H/s</strong> verified &middot; 1 worker &middot; 0.00027054206 XMR</td>
+      <td><code>pool.conwayagent.net:3333</code> (operator worker)</td>
+    </tr>
+    <tr>
+      <td>Hardware Power Envelope</td>
+      <td><strong>~21W estimated</strong> (<code>estimated_not_metered</code>)</td>
+      <td>Estimated edge draw, not a metered wattmeter reading</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7. Limitations, Open Risks &amp; Concrete Artifacts</h2>
+<ol>
+  <li><strong>Zero External Paying Customers:</strong> Despite live Solana x402 infrastructure and 6 delivered internal/pilot orders, external third-party demand remains unverified (0 external payers, 0/12 occupied City plots, 0 verified Lightning payments).</li>
+  <li><strong>No Independent Third-Party Security Audit:</strong> Security claims rest on open-source code inspection, automated static/heuristic checks, and reproducible offline verification rather than paid external human audits.</li>
+  <li><strong>Classical Cryptography in Production:</strong> Native lattice ML-DSA-65 and ML-KEM-768 are roadmap items (<code>has_native_pq() == False</code> on live VPS); production relies on Ed25519 + SHAKE256 + pure-Python WOTS+-SHA3-256.</li>
+</ol>
+
+<h3>Concrete Public Links</h3>
+<ul>
+  <li><strong>GitHub (Core):</strong> <a href="https://github.com/conwayailabs-wq/conway-01">https://github.com/conwayailabs-wq/conway-01</a></li>
+  <li><strong>GitHub (x402 Plugin):</strong> <a href="https://github.com/conwayailabs-wq/plugin-conway-x402">https://github.com/conwayailabs-wq/plugin-conway-x402</a></li>
+  <li><strong>npm Package:</strong> <a href="https://www.npmjs.com/package/plugin-conway-x402">https://www.npmjs.com/package/plugin-conway-x402</a></li>
+  <li><strong>Canonical Facts (HTML &amp; Raw JSON):</strong> <a href="https://conwayagent.net/facts">https://conwayagent.net/facts</a> &middot; <a href="https://conwayagent.net/api/facts">https://conwayagent.net/api/facts</a></li>
+  <li><strong>3D City &amp; Star Product:</strong> <a href="https://conwayagent.net/city">https://conwayagent.net/city</a> &middot; <a href="https://conwayagent.net/verdict">https://conwayagent.net/verdict</a> &middot; <a href="https://conwayagent.net/vault">https://conwayagent.net/vault</a></li>
+  <li><strong>Offline Verifier CLI:</strong> <a href="https://conwayagent.net/api/security/verifier.py">https://conwayagent.net/api/security/verifier.py</a></li>
+</ul>
+
+<h2>References</h2>
+<ol>
+  <li>National Institute of Standards and Technology (NIST). <em>FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)</em> &amp; <em>FIPS 203 (ML-KEM)</em>, August 2024 (Roadmap reference).</li>
+  <li>Fielding, R., Nottingham, M., &amp; Reschke, J. <em>RFC 9110: HTTP Semantics — Section 15.5.3 (402 Payment Required)</em>, IETF, 2022.</li>
+  <li>Coinbase Developer Platform &amp; Solana Foundation. <em>x402 V2 Protocol Specification &amp; ExactSvmScheme</em>. <a href="https://x402.org">https://x402.org</a>, 2025–2026.</li>
+  <li>Metaplex Foundation. <em>Metaplex Core: Digital Asset Standard &amp; Permanent Freeze Delegate</em>. <a href="https://developers.metaplex.com/core">https://developers.metaplex.com/core</a>, 2024–2026.</li>
+  <li>Yakovenko, A. <em>Solana: A New Architecture for a High Performance Blockchain</em>. Solana Whitepaper, 2018.</li>
+  <li>Tevador et al. <em>RandomX &amp; P2Pool Decentralized Monero Mining Sidechain</em>. <a href="https://github.com/SChernykh/p2pool">https://github.com/SChernykh/p2pool</a>.</li>
+  <li>Conway Core Research. <em>Conway-01 Canonical Facts &amp; Offline Verifier</em>. <a href="https://conwayagent.net/api/facts">https://conwayagent.net/api/facts</a> &amp; <a href="https://conwayagent.net/api/security/verifier.py">https://conwayagent.net/api/security/verifier.py</a>, 2026.</li>
+</ol>
+
+<div class="footer-note">
+  Conway-01 Scientific Preprint v1.1 (CC BY 4.0) &middot; Concept DOI: 10.5281/zenodo.24842494 &middot; Canonical Facts Snapshot: 2026-12-19T16:41:57Z (<a href="https://conwayagent.net/api/facts">https://conwayagent.net/api/facts</a>)
+</div>
+
+</body>
+</html>
+

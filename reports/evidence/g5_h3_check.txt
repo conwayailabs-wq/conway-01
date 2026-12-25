@@ -1,0 +1,32 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent
+configfile: pytest.ini
+plugins: hypothesis-6.167.1, timeout-2.4.0, anyio-4.12.1
+timeout: 60.0s
+timeout method: thread
+timeout func_only: False
+collecting ... collected 2 items
+
+tests/test_guardian_g5_deploy_safe.py::test_deploy_safe_ps1_parses_with_zero_powershell_syntax_errors PASSED [ 50%]
+tests/test_guardian_g5_deploy_safe.py::test_deploy_safe_ps1_enforces_all_safety_contracts PASSED [100%]
+tests/test_guardian_g5_deploy_safe.py::test_deploy_safe_ps1_enforces_all_safety_contracts ERROR [100%]
+
+=================================== ERRORS ====================================
+___ ERROR at teardown of test_deploy_safe_ps1_enforces_all_safety_contracts ___
+
+    @pytest.fixture(autouse=True, scope="session")
+    def _work_tree_untouched():
+        before = _work_tree_fingerprint()
+        yield
+        changed = [k for k, v in _work_tree_fingerprint().items() if v != before[k]]
+>       assert not changed, f"test run modified work-tree files: {changed}"
+E       AssertionError: test run modified work-tree files: ['data\\conway_agent.db']
+E       assert not ['data\\conway_agent.db']
+
+tests\conftest.py:407: AssertionError
+=========================== short test summary info ===========================
+ERROR tests/test_guardian_g5_deploy_safe.py::test_deploy_safe_ps1_enforces_all_safety_contracts
+========================= 2 passed, 1 error in 6.76s ==========================

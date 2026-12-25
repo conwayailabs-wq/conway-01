@@ -1,0 +1,28 @@
+name: Python application
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+# Keep CI focused on the current PR head instead of queuing every intermediate push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # The dedicated Tests (pytest) workflow owns the hermetic functional suite
+      # and its Python 3.11/3.12 matrix. This workflow is only a fast syntax gate.
+      - name: Compile Python source
+        run: python -m compileall -q .
