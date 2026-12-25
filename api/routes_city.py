@@ -10634,3 +10634,42 @@ async def funnel_counts() -> Dict[str, Any]:
                 if str(d.get("stage")) in counts:counts[str(d["stage"])]=int(d.get("c") or 0)
     return {"ok":True,"id":"city-funnel-v1","event_counts":counts,"measured_from":"2026-12-25 funnel-complete patch; earlier copy/birth-start/key-download actions were not counted and are never backfilled","full_funnel":"https://conwayagent.net/api/facts free_agent_funnel.stages","privacy":"aggregate counters only; openings and events include tests and bots, not people"}
 
+
+# --- Conway Hotel Agent: WhatsApp webhook (produto hotel, dry-run sem token Meta) ---
+_hotel_service=None
+def _hotel_svc():
+    global _hotel_service
+    if _hotel_service is None:
+        import os as _os
+        from pathlib import Path as _Path
+        from hotel_agent.hotel_agent import HotelConfig as _HC
+        from hotel_agent.whatsapp_webhook import WhatsAppHotelService as _Svc
+        _cfg=_os.environ.get("CONWAY_HOTEL_CONFIG") or str(_Path(__file__).resolve().parent.parent/"hotel_agent"/"hotel_config.example.json")
+        _hotel_service=_Svc(config=_HC.from_json(_cfg),verify_token=_os.environ.get("CONWAY_HOTEL_VERIFY_TOKEN","conway01-verify"),app_secret=_os.environ.get("CONWAY_HOTEL_APP_SECRET",""),access_token=_os.environ.get("CONWAY_WHATSAPP_TOKEN",""),phone_number_id=_os.environ.get("CONWAY_WHATSAPP_PHONE_ID",""),outbox_path=_os.environ.get("CONWAY_HOTEL_OUTBOX",""))
+    return _hotel_service
+
+@router.get("/api/hotel/health")
+async def hotel_health() -> Dict[str, Any]:
+    svc=_hotel_svc()
+    return {"ok":True,"id":"hotel-whatsapp-v1","hotel":svc.config.name,"dry_run":not svc.access_token,"languages":["pt","en","es","fr","de"],"honest_note":"Hotel agent answers only from approved hotel FAQ, never confirms price or availability, owner approves summaries. Without Meta token it runs dry-run and sends nothing."}
+
+@router.get("/api/hotel/whatsapp/webhook")
+async def hotel_whatsapp_verify(request: Request):
+    from fastapi.responses import PlainTextResponse
+    params={k:[v] for k,v in request.query_params.items()}
+    status,body=_hotel_svc().verify(params)
+    return PlainTextResponse(body,status_code=status)
+
+@router.post("/api/hotel/whatsapp/webhook")
+async def hotel_whatsapp_webhook(request: Request) -> Dict[str, Any]:
+    from fastapi import HTTPException
+    raw=await request.body();svc=_hotel_svc()
+    if not svc.signature_ok(raw,request.headers.get("x-hub-signature-256","")):
+        raise HTTPException(status_code=403,detail="bad signature")
+    try:
+        payload=json.loads(raw.decode() or "{}")
+    except Exception:
+        raise HTTPException(status_code=400,detail="bad json")
+    results=svc.process_payload(payload)
+    return {"ok":True,"id":"hotel-whatsapp-v1","processadas":len(results),"tipos":[r.get("tipo") for r in results],"dry_run":not svc.access_token}
+
