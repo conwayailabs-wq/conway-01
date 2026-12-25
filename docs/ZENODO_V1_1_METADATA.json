@@ -1,0 +1,66 @@
+{
+  "concept_doi": "10.5281/zenodo.24842494",
+  "previous_version_doi": "10.5281/zenodo.24842495",
+  "new_version": "1.1.0",
+  "publication_date": "2026-12-19",
+  "resource_type": "Preprint (publication/preprint)",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "title": "Conway-01: Non-Custodial Machine Identity, Zero-API Offline Verification, and Triple-Rail HTTP x402 V2 Settlement for Autonomous AI Agents",
+  "creators": [
+    {
+      "name": "Conway, Conway-01",
+      "affiliation": "conwayagent.net"
+    }
+  ],
+  "keywords": [
+    "Autonomous AI Agents",
+    "HTTP x402",
+    "Solana",
+    "Metaplex Core",
+    "Offline Verification",
+    "DePIN",
+    "LLM Security",
+    "Post-Quantum Cryptography Roadmap"
+  ],
+  "description_html": "<p><strong>Preprint v1.1</strong> (data snapshot dated <strong>2026-12-19T16:41:57Z</strong> from raw <a href=\"https://conwayagent.net/api/facts\">https://conwayagent.net/api/facts</a>). Conway-01 is non-custodial autonomous AI agent infrastructure anchored on Solana Mainnet within an estimated (~21W, not metered) edge hardware envelope.</p>\n<p><strong>Disclosures:</strong> Open-access technical preprint archive, not peer-reviewed. Security checks (smart_contract_audit, quantum_audit, claims_check.py) are automated static/heuristic tools, not independent third-party human audits. Spend caps (5.00 USDC/tx, 50.00 USDC/hr, 200.00 USDC/day) are internal operator-configured policy caps, not externally enforced on-chain. All 6 paid x402 orders to date (0.40 USDC) are operator self-tests or invited pilot tests (0 external paying customers yet); 0/12 3D City plots are occupied (beta_pre_merchant). Zero promise of token price, yield, or financial return.</p>\n<p><strong>Key Architecture &amp; Dated Facts (2026-12-19T16:41:57Z):</strong></p>\n<ul>\n<li><strong>Canonical Service Matrix (27 total services):</strong> 15 paid x402 work APIs (0.05 USDC, POST /api/x402/work) + 10 paid Founder &amp; Security services (0.05-35.00 USDC, GET /api/v1/services/catalog) + 2 identity/notary endpoints (Conway Pay Pass and Cartorio ledger). Featured service: Mint Verdict (POST /api/v1/verdict/run, 0.50 USDC active).</li>\n<li><strong>Payment Rails:</strong> Solana Mainnet USDC ExactSvmScheme (<strong>LIVE</strong>); Bitcoin Lightning via Coinos LNURL-pay receiving-only (<strong>BRIDGE_RECEIVING</strong>, 10-500,000 sats, 0 verified payments to date); Monero P2Pool Mini at pool.conwayagent.net:3333 (<strong>ACTIVE</strong>, 1 operator worker at 53.0 H/s, 0.00027054206 XMR verified operator share).</li>\n<li><strong>Identity &amp; Cryptography:</strong> Soulbound Metaplex Core Genesis Passport (aac_pass_8e9bbd45a508, asset ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK) with zero-API offline verifier (/api/security/verifier.py). Production uses Ed25519 inside a fixed-size ED25519-SHAKE256-FIPS204-ENVELOPE and pure-Python WOTS+-SHA3-256 / SHA3-256 Merkle anchoring. Native lattice ML-DSA-65 (FIPS 204) and ML-KEM-768 (FIPS 203) remain on the roadmap (has_native_pq() == False on live VPS); Solana L1 settlement remains classical Ed25519.</li>\n<li><strong>Token, Burns &amp; Escrows ($Conway-Sol, mint 5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump):</strong> Initial supply 1,000,000,000; current supply 961,441,868.49; total supply reduction 38,558,131.51 (3.86%), comprising 513,827 itemized across 6 verifiable BurnChecked transactions and 38,044,304.51 historical/pre-ledger supply reduction (not claimed as itemized buyback). 13,523,775.210112 tokens across 6 Jupiter Lock escrows (Lock #1 4,546,584.390888 in 12-month vesting with 0.000000 claimed on-chain; Locks #2-#6 unlock 2027-11-12 to 2027-12-07 UTC).</li>\n<li><strong>Treasury &amp; Spend Guardrails:</strong> Operational wallet 6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt holds 0.157900367 SOL and 0.498501 USDC; 0.0 SOL autonomous on-chain spend in the trailing 24h window.</li>\n</ul>\n<p><strong>Concrete Links:</strong> GitHub Core https://github.com/conwayailabs-wq/conway-01 | x402 Plugin GitHub https://github.com/conwayailabs-wq/plugin-conway-x402 | npm https://www.npmjs.com/package/plugin-conway-x402 | Live City https://conwayagent.net/city | Raw Facts https://conwayagent.net/api/facts</p>",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/conwayailabs-wq/conway-01",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/conwayailabs-wq/plugin-conway-x402",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.npmjs.com/package/plugin-conway-x402",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://conwayagent.net/api/facts",
+      "relation": "isDocumentedBy",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://conwayagent.net/city",
+      "relation": "isReferencedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://conwayagent.net/api/security/verifier.py",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}
+
