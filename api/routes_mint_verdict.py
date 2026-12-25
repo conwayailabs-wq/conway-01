@@ -632,7 +632,7 @@ async def run_mint_verdict(req: MintVerdictRequest, request: Request):
             gross_usd=price,
             asset_class="mint_verdict",
             asset_id=report_id,
-            source_rail="solana_usdc",
+            source_rail=("base_usdc" if str(payment_sig).startswith("0x") else "solana_usdc"),
             tx_signature=payment_sig,
         )
     except Exception as exc:

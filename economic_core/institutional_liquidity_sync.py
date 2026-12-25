@@ -524,7 +524,10 @@ def record_cartorio_vault_sale_split(
         op_usd = round(max(0.0, gross - liq_usd), 6)
 
     sig = str(tx_signature or "").strip()
-    solscan = f"https://solscan.io/tx/{sig}" if sig else ""
+    # Rail rule: tx 0x... = Base/Basescan, base58 signature = Solana/Solscan.
+    if sig.startswith("0x") and str(source_rail or "").strip() in ("", "solana_usdc"):
+        source_rail = "base_usdc"
+    solscan = (f"https://basescan.org/tx/{sig}" if sig.startswith("0x") else f"https://solscan.io/tx/{sig}") if sig else ""
     mv_id = f"vault_{uuid.uuid4().hex[:12]}"
     now = time.time()
     seal = hashlib.sha3_256(
@@ -724,13 +727,13 @@ def get_cartorio_vault_snapshot(include_onchain_balances: bool = True, limit: in
                     "movement_type": r[1],
                     "asset_class": r[2],
                     "asset_id": r[3],
-                    "source_rail": r[4],
+                    "source_rail": ("base_usdc" if str(r[9] or "").startswith("0x") and r[4] == "solana_usdc" else r[4]),
                     "payment_ref": r[5],
                     "gross_usdc": round(float(r[6] or 0.0), 6),
                     "liquidity_share_usdc": round(float(r[7] or 0.0), 6),
                     "operational_share_usdc": round(float(r[8] or 0.0), 6),
                     "tx_signature": r[9],
-                    "solscan_url": r[10],
+                    ("basescan_url" if str(r[9] or "").startswith("0x") else "solscan_url"): (f"https://basescan.org/tx/{r[9]}" if str(r[9] or "").startswith("0x") else r[10]),
                     "notary_seal_sha3": r[11],
                     "status": r[12],
                     "timestamp_utc": datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if ts else "",

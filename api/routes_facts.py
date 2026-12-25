@@ -301,7 +301,7 @@ def _live_revenue_and_orders() -> Dict[str, Any]:
         "paid_orders_count": delivered_count,
         "accumulated_revenue_usdc": round(delivered_usdc, 4),
         "orders": orders_proof,
-        "note": "Paid x402 work orders; on-chain payments carry Solscan links, Agent Card spends are ledger debits backed by on-chain top-ups. All to date are operator self-tests or invited pilot tests. External trial citizens exist; no external payment yet.",
+        "note": "Paid x402 work orders; on-chain payments carry explorer links (Base tx 0x... on Basescan, Solana signatures on Solscan), Agent Card spends are ledger debits backed by on-chain top-ups. Operator and invited pilot tests are labelled. One external paid probe is recorded: SettledScout paid 0.02 USDC on Base for Mint Verdict on 2026-12-25 (tx 0xcb5361aa6aadd6be9cf64e683b86e54ceb4ed46372daaf3d317925c4974da2fc). It is an indexer/crawler verification purchase, not an organic client or trial conversion. Two external trial citizens exist, unpaid.",
     }
 
 
