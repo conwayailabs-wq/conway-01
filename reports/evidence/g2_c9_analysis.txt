@@ -1,0 +1,61 @@
+# G2 — Análise Forense do `C9` (`scripts/readiness_check.py` / `/api/cartorio/ledger`)
+
+## Conclusão
+**FALSO POSITIVO** (PASS vacuous por lista vazia `records=[]` enquanto o banco real `data/conway_agent.db` ainda contém o registro problemático).
+
+---
+
+## Evidências Comparadas
+
+### 1. Histórico Git de `scripts/readiness_check.py`
+- Único commit na branch `fix/prontidao`: `a1e151f` (`fix(guardian-item5): harden readiness_check.py endpoints, rate-limit pacing, and pool/catalog checks`).
+- A lógica de `C9` não foi alterada nesse commit e avalia:
+  ```python
+  records = ledger_json.get("records") or []
+  pending_cards = [r.get("id") for r in records if isinstance(r, dict) and r.get("card_id") == "PENDING_AAC_CARD"]
+  bad_algos = sorted({
+      str(r.get("pq_algorithm") or "")
+      for r in records
+      if isinstance(r, dict) and str(r.get("pq_algorithm") or "") != code_algo
+  })
+  ok_c9 = (not pending_cards) and (not bad_algos)
+  ```
+- Quando `records == []`, tanto `pending_cards` quanto `bad_algos` ficam vazios, logo `ok_c9` vira `True` (`PASS`), mesmo sem ter validado nenhum registro.
+
+### 2. Snapshot Golden (`reports/golden/api_cartorio_ledger.json`)
+```json
+{
+  "body": {
+    "authority": "Conway-01",
+    "network": "solana-devnet",
+    "protocol": "AAC-402 (Autonomous Agent Certification Protocol)",
+    "records": [],
+    "source": "live_db",
+    "title": "Cartório Digital de Agentes · Public Ledger",
+    "total_records": 0
+  },
+  "status_code": 200
+}
+```
+O snapshot golden possui `records: []` apenas porque `scripts/prove_working.py` roda contra um banco SQLite temporário vazio.
+
+### 3. Estado Real de `data/conway_agent.db` (consulta somente leitura `?mode=ro`)
+```text
+table: ('sovereign_agent_passports',)
+rows: [('aac_pass_8e9bbd45a508', 'conway-01', 'PENDING_AAC_CARD', 'ML-DSA-65+ML-KEM-768', 'ACTIVE')]
+```
+O banco real em disco **ainda contém** o registro `aac_pass_8e9bbd45a508` com `card_id='PENDING_AAC_CARD'` e `pq_algorithm='ML-DSA-65+ML-KEM-768'`.
+
+### 4. Por que `C9` deu `FAIL` às 14:38Z e `PASS` às 18:44Z sem deploy?
+- Na execução de `2026-11-28T14:38:31Z`, `https://conwayagent.net/api/cartorio/ledger` conseguiu ler `data/conway_agent.db` e devolveu `records=1, pending_aac_card=1, mismatched_algos=['ML-DSA-65+ML-KEM-768']` -> **`FAIL`**.
+- Na execução de `2026-11-28T18:44:58Z` (`reports/readiness_2026-11-28.json`), `https://conwayagent.net/api/cartorio/ledger` devolveu `HTTP 200` com `records=[]` (`total_records=0`).
+- Causa raiz no código de `api/routes_storefront_api.py:494-495`:
+  ```python
+  except Exception as exc:
+      _warn_rate_limited("cartorio_ledger", "Cartorio ledger DB probe failed", exc)
+  ```
+  Quando ocorre erro/lock transitório de SQLite no processo servidor ao vivo, `cartorio_ledger()` engole a exceção e retorna `HTTP 200` com `records: []`. Como `C9` não rejeitava `len(records) == 0`, o check interpretou a falha silenciosa como **`PASS`** — um **falso positivo clássico**.
+
+### 5. Correção Aplicada na Trilha (G4)
+Em `scripts/readiness_check.py` (Item G4), `C9` será corrigido para nunca dar `PASS` quando `records` vier vazio (`len(records) == 0` -> `NAO_VERIFICADO`, ou `FAIL` se a consulta `?mode=ro` em `data/conway_agent.db` mostrar registros em `sovereign_agent_passports` que a API omitiu).
+

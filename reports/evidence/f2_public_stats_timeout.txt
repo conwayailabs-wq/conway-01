@@ -1,0 +1,17 @@
+F2 /api/city/public-stats 502 Timeout Fix Evidence (2026-11-30)
+==================================================================
+File modified: api/routes_city.py (line 1283)
+Root cause:
+  get_city_public_stats() awaited asyncio.to_thread(collect_fn, True) without a timeout.
+  When _collect_p2pool_live_stats_sync() stalled >25s on Solana RPC timeouts inside
+  _collect_survival_for_stats() / _collect_solana_telemetry_for_stats(),
+  scripts/public_gateway.py hit its 25s upstream timeout and logged 502 Bad Gateway.
+Fix:
+  Wrapped with asyncio.wait_for(asyncio.to_thread(collect_fn, True), timeout=4.0),
+  falling back cleanly to build_city_state() + _live_supply_snapshot() (cached/non-blocking).
+
+Verification:
+  - py_compile api/routes_city.py: PASS (exit 0)
+  - pytest tests/test_phase13_conway_city.py: NAO_VERIFICADO in sandbox (TestClient uses
+    anyio -> ProactorEventLoop._make_self_pipe -> socket.socketpair(), blocked by sandbox).
+    Must be executed outside sandbox by operator.

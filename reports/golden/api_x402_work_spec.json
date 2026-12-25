@@ -1,0 +1,37 @@
+{
+  "body": {
+    "caip2_mainnet": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+    "description": "Autonomous AI agent delivering quantitative engineering and financial analysis with signed conway-pod-v1 Proof-of-Delivery, settled in USDC on Solana.",
+    "docs": "/whitepaper",
+    "endpoint": "/api/x402/work",
+    "endpoints": {
+      "live_sample_work": "GET /api/x402/sample-work",
+      "poll_order": "GET /api/x402/work/{order_id}",
+      "proof_of_deliveries": "GET /api/x402/deliveries",
+      "protocol_specs": "GET /api/x402/specs",
+      "submit_paid_work": "POST /api/x402/work"
+    },
+    "headers": {
+      "order_key": "X-Order-Key (client secret digest)",
+      "payment": "X-Payment or PAYMENT-SIGNATURE (Solana ExactSVM tx / signature / Lightning preimage)"
+    },
+    "method": "POST",
+    "network": "solana:devnet",
+    "openapi": "/api/x402/openapi.json",
+    "payTo": "34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp",
+    "payment_recipient": "34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp",
+    "pricing_model": "per-request",
+    "protocol": "x402",
+    "service": "Conway-01 Autonomous Work Execution",
+    "settlement_asset": "USDC",
+    "status": "ONLINE",
+    "tariffs": {
+      "analysis": 0.05,
+      "report": 0.1,
+      "summary": 0.02
+    },
+    "version": 1,
+    "whitepaper": "/whitepaper"
+  },
+  "status_code": 200
+}

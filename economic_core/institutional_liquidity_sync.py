@@ -775,7 +775,7 @@ def get_cartorio_vault_snapshot(include_onchain_balances: bool = True, limit: in
     )
 
     total_split_events = sales_count + creator_rewards_count
-    pending_lp_usdc = round(max(0.0, liquidity_allocated_usdc - lp_executed_usdc), 6)
+    pending_lp_usdc = round((liquidity_allocated_usdc - lp_executed_usdc), 6)
     if lp_tx_count > 0:
         vault_status = "LIVE_WITH_LP_PROOFS"
         lp_exec_status = "EXECUTED_ONCHAIN" if pending_lp_usdc <= 0.0 else "PARTIAL_PENDING_ONCHAIN_LP"
@@ -826,6 +826,7 @@ def get_cartorio_vault_snapshot(include_onchain_balances: bool = True, limit: in
             "lp_transactions_executed": lp_tx_count,
             "lp_executed_usdc": lp_executed_usdc,
             "pending_lp_allocation_usdc": pending_lp_usdc,
+            "lp_excess_over_allocation_usdc": round(max(0.0, -(pending_lp_usdc)), 6),
             "lp_execution_status": lp_exec_status,
             "last_lp_execution_error": last_lp_error,
         },

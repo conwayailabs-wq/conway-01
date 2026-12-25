@@ -1,0 +1,17 @@
+﻿============================================================
+Conway Latency Profiler — J3
+============================================================
+
+Measuring /api/stats × 10...
+  ALL 10 REQUESTS FAILED (server not reachable?)
+
+Measuring /api/x402/survival × 10...
+  ALL 10 REQUESTS FAILED (server not reachable?)
+
+Profiling collectors...
+  monerod RPC... avg=1.0ms  max=1.1ms
+  p2pool API... not reachable via /api/pool_info
+  SQLite... avg=Nonems
+  Solana RPC... avg=6.9ms  max=11.5ms  (https://api.mainnet-beta.solana.com)
+
+Report written to: C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\reports\latency_profile.md

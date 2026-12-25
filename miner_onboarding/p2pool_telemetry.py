@@ -1050,6 +1050,81 @@ def build_mining_state_snapshot(
         "stale": vps_stale or (overall_status == STATUS_DEGRADED),
     }
     snap["p2pool_intelligence"] = _compute_p2pool_intelligence(snap)
+    _snap = snap
+
+    # CONWAY_POOL_RECONCILE_V1: o daemon P2Pool corre neste VPS e o
+    # data-api local (/var/lib/p2pool/local/stratum) e a fonte de verdade.
+    # A probe remota separada falhava e marcava OFFLINE um daemon vivo;
+    # e havia 3 hashes (snapshot suavizado, pc1/live instantaneo, facts).
+    # Uma so fonte: stratum_hps do data-api local para todos os campos.
+    try:
+        if local_stratum is not None:
+            _vp = _snap.get("vps_p2pool")
+            if isinstance(_vp, dict):
+                _vp["status"] = "ONLINE"
+                _vp["hashrate_hps"] = _snap.get("hashrate_hps")
+                _vp["stale"] = False
+                _vp["source"] = "local_data_api"
+            _sh = _snap.get("source_health")
+            if isinstance(_sh, dict):
+                _sh["vps_stratum"] = "ONLINE"
+            # CONWAY_POOL_RECONCILE_V2: workers unicos != conexoes stratum.
+            # O total (data-api 15m) fica so no snapshot; cada worker mantem
+            # o seu hashrate instantaneo de heartbeat, nunca copia do total.
+            _lw = _snap.get("live_workers")
+            if isinstance(_lw, dict):
+                _workers = [w for w in (_lw.get("workers") or []) if isinstance(w, dict)]
+                _tags = []
+                for _w in _workers:
+                    _t = str(_w.get("worker_tag") or _w.get("display_tag") or "")
+                    if _t and _t not in _tags:
+                        _tags.append(_t)
+                _conns = None
+                _raw = []
+                try:
+                    _raw = (local_stratum or {}).get("workers") or []
+                    if not _raw:
+                        import json as _json
+                        with open("/var/lib/p2pool/local/stratum", encoding="utf-8") as _fh:
+                            _api = _json.load(_fh)
+                        _raw = _api.get("workers") or []
+                        _conns = _api.get("connections")
+                    if _conns is None:
+                        _conns = (local_stratum or {}).get("connections")
+                except Exception:
+                    _raw = []
+                _raw_tags = []
+                for _r in _raw:
+                    _parts = str(_r).rsplit(",", 1)
+                    if len(_parts) == 2 and _parts[1] and _parts[1] not in _raw_tags:
+                        _raw_tags.append(_parts[1])
+                if _conns is None:
+                    _conns = len(_raw) if _raw else _lw.get("connected_count")
+                _unique = len(_tags) if _tags else len(_raw_tags)
+                _lw["connected_count"] = _unique
+                _lw["unique_workers"] = _unique
+                _lw["stratum_connections"] = int(_conns or _unique)
+                _snap["stratum_connections"] = int(_conns or _unique)
+                _snap["unique_workers"] = _unique
+                for _w in _workers:
+                    _w["hashrate_kind"] = "instant_heartbeat"
+                for _key in ("pc1_miner", "pc2_miner"):
+                    _m = _snap.get(_key)
+                    if isinstance(_m, dict):
+                        _m["hashrate_kind"] = "instant_heartbeat"
+            _shares = _snap.get("shares")
+            if isinstance(_shares, dict):
+                # shares_found do data-api = shares da sidechain P2Pool
+                # (raras: ~1 por 44 dias a este hash), NAO shares stratum
+                # aceites do xmrig, que o data-api nao conta.
+                _shares["kind"] = "p2pool_sidechain_shares_found"
+                _shares["attribution_note"] = (
+                    "Sidechain shares found (data-api shares_found), not "
+                    "stratum job shares and not confirmed XMR payouts."
+                )
+    except Exception:
+        pass
+    return _snap
     return snap
 
 

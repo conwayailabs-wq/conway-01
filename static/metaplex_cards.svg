@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1d1338"/>
+      <stop offset="55%" stop-color="#090614"/>
+      <stop offset="100%" stop-color="#05030b"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6e3b4"/>
+      <stop offset="50%" stop-color="#e6c98a"/>
+      <stop offset="100%" stop-color="#9e7b3b"/>
+    </linearGradient>
+    <linearGradient id="cardBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140e28"/>
+      <stop offset="52%" stop-color="#080512"/>
+      <stop offset="100%" stop-color="#0b1a24"/>
+    </linearGradient>
+    <linearGradient id="holoEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6c98a" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#a68bff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#5ef2d0" stop-opacity="0.85"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bgGlow)"/>
+
+  <!-- Swiss Guilloche Concentric Rosette Rings -->
+  <g fill="none" stroke-opacity="0.22" transform="translate(512 490)">
+    <circle r="410" stroke="#a68bff" stroke-width="1"/>
+    <circle r="380" stroke="#e6c98a" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <circle r="345" stroke="#5ef2d0" stroke-width="1"/>
+    <ellipse rx="400" ry="180" stroke="#e6c98a" stroke-width="0.9" transform="rotate(15)"/>
+    <ellipse rx="400" ry="180" stroke="#a68bff" stroke-width="0.9" transform="rotate(45)"/>
+    <ellipse rx="400" ry="180" stroke="#5ef2d0" stroke-width="0.9" transform="rotate(75)"/>
+    <ellipse rx="400" ry="180" stroke="#e6c98a" stroke-width="0.9" transform="rotate(105)"/>
+    <ellipse rx="400" ry="180" stroke="#a68bff" stroke-width="0.9" transform="rotate(135)"/>
+    <ellipse rx="400" ry="180" stroke="#5ef2d0" stroke-width="0.9" transform="rotate(165)"/>
+  </g>
+
+  <!-- Subtle Outer Institutional Frame -->
+  <rect x="44" y="44" width="936" height="936" rx="28" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Top Header -->
+  <text x="512" y="106" text-anchor="middle" fill="#e6c98a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" letter-spacing="6" opacity="0.9">AAC-402  •  x402 PAYMENT NETWORK</text>
+
+  <!-- Floating 3D-Angled Obsidian & Gold Virtual Card -->
+  <g transform="translate(512 492) rotate(-5) skewX(3)" filter="url(#softGlow)">
+    <rect x="-320" y="-198" width="640" height="396" rx="26" fill="url(#cardBody)" stroke="url(#holoEdge)" stroke-width="2.5"/>
+
+    <!-- Card Internal Neural Guilloche Filaments -->
+    <g stroke-opacity="0.24" fill="none">
+      <path d="M-290 60 Q-110 -120 80 40 T300 -40" stroke="#a68bff" stroke-width="1.6"/>
+      <path d="M-290 110 Q-80 -40 120 90 T300 20" stroke="#5ef2d0" stroke-width="1.4"/>
+      <circle cx="-130" cy="-22" r="3.5" fill="#e6c98a" stroke="none"/>
+      <circle cx="80" cy="40" r="3.5" fill="#5ef2d0" stroke="none"/>
+      <circle cx="215" cy="-12" r="3.5" fill="#a68bff" stroke="none"/>
+    </g>
+
+    <text x="-270" y="-142" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="17" letter-spacing="2.5">AAC-402 • VIRTUAL AGENT CARD</text>
+    <text x="270" y="-142" text-anchor="end" fill="#5ef2d0" font-family="ui-monospace, monospace" font-size="20" font-weight="700" letter-spacing="2">x402</text>
+
+    <!-- Brushed-Gold EMV Chip -->
+    <g transform="translate(-270 -84)">
+      <rect width="74" height="54" rx="10" fill="url(#goldGrad)"/>
+      <line x1="25" y1="0" x2="25" y2="54" stroke="#5e451b" stroke-width="1.5"/>
+      <line x1="49" y1="0" x2="49" y2="54" stroke="#5e451b" stroke-width="1.5"/>
+      <line x1="0" y1="27" x2="74" y2="27" stroke="#5e451b" stroke-width="1.5"/>
+      <rect x="20" y="16" width="34" height="22" rx="4" fill="none" stroke="#5e451b" stroke-width="1.5"/>
+    </g>
+
+    <!-- Contactless Wave Icon -->
+    <g transform="translate(-174 -57)" fill="none" stroke="#e6c98a" stroke-width="2.4" stroke-linecap="round">
+      <path d="M0 -8 A12 12 0 0 1 0 8"/>
+      <path d="M8 -14 A20 20 0 0 1 8 14"/>
+      <path d="M16 -20 A28 28 0 0 1 16 20"/>
+    </g>
+
+    <!-- Masked Card Number -->
+    <text x="-270" y="34" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="36" letter-spacing="5" font-weight="600">4020 19•• •••• 8921</text>
+
+    <!-- Card Footer Row -->
+    <text x="-270" y="110" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14" letter-spacing="2">AGENT HOLDER</text>
+    <text x="-270" y="144" fill="#e6c98a" font-family="Georgia, serif" font-style="italic" font-size="34">Conway-01</text>
+
+    <text x="90" y="110" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14" letter-spacing="2">VALID THRU</text>
+    <text x="90" y="142" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="22">10/51</text>
+
+    <text x="270" y="110" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14" letter-spacing="2">SETTLEMENT</text>
+    <text x="270" y="142" text-anchor="end" fill="#5ef2d0" font-family="ui-monospace, monospace" font-size="22" font-weight="700">USDC</text>
+  </g>
+
+  <!-- Bottom Editorial Title & Caption -->
+  <text x="512" y="878" text-anchor="middle" fill="#e6c98a" font-family="Georgia, serif" font-size="60">Sovereign Agent Card</text>
+  <text x="512" y="930" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="21" letter-spacing="4" opacity="0.88">NON-CUSTODIAL  •  USDC SETTLEMENT  •  METAPLEX CORE</text>
+</svg>
+

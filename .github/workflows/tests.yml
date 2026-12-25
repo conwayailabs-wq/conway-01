@@ -1,0 +1,91 @@
+name: Tests (pytest)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Keep CI focused on the current PR head instead of queuing every intermediate push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.11 = the production image (Dockerfile FROM python:3.11-slim).
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Never prints a value: TYPE / PATH / LINE / FINGERPRINT only.
+      - name: Secret scan (tracked files)
+        run: python scripts/secret_scan.py --tracked
+
+      # Walk every reachable Git blob; output is TYPE / PATH / LINE / FINGERPRINT only.
+      # This intentionally blocks releases while leaked credentials remain in history.
+      - name: Secret scan (reachable Git history)
+        run: python scripts/secret_scan.py --history
+
+      # Signer / policy / multisig / replay / network: run first and on their
+      # own so a red security gate is visible even if unrelated tests fail.
+      - name: Security regression suite (signer, quorum, limits, RPC)
+        env:
+          OPENAI_API_KEY: ""
+          SIMULATION_MODE: "false"
+          ALLOW_ONCHAIN_BROADCAST: "false"
+          AUTONOMY_ENABLED: "false"
+        run: >-
+          python -m pytest -q --tb=short
+          tests/test_signer_policy_tx_totals_and_quorum.py
+          tests/test_signer_policy_production.py
+          tests/test_signer_server_policy.py
+          tests/test_signer_e2e.py
+          tests/test_signer_real_funds_hardening.py
+          tests/test_approve_operation_binding.py
+          tests/test_offline_multisig_protocol.py
+          tests/test_mainnet_local_signing_refused.py
+          tests/test_rpc_host_validation.py
+          tests/test_network_split_consistency.py
+          tests/test_runtime_regressions_2026_10.py
+          tests/test_financial_integrity_2026_10.py
+          tests/test_app_multisig_binding.py
+          tests/test_automaton_parity_gaps.py
+          tests/test_spend_valuation_h1.py
+          tests/test_signer_fee_h2.py
+          tests/test_tool_policy_boundary_l4.py
+          tests/test_devnet_send_outcome_l5.py
+          tests/test_balance_provenance_l6.py
+          tests/test_rpc_redirects_l7.py
+
+      # pytest.ini sets addopts = -m "not net", so tests touching REAL outbound
+      # network I/O (memecoin APIs, RPC) are excluded here by default. Run them
+      # explicitly/local-only with: pytest -m net
+      - name: Run full test suite (hermetic — conftest redirects DB and forces safety defaults)
+        env:
+          # Belt-and-suspenders: conftest.py already forces these; explicit
+          # env guarantees no secrets/flags leak from the CI environment.
+          OPENAI_API_KEY: ""
+          SIMULATION_MODE: "false"
+          ALLOW_ONCHAIN_BROADCAST: "false"
+          DEVNET_AUTONOMY_ENABLED: "false"
+          DEVNET_AUTONOMOUS_EXECUTION: "false"
+          AUTONOMY_ENABLED: "false"
+          DEVNET_OBSERVER_ENABLED: "false"
+          TREASURY_LISTENER_ENABLED: "false"
+        run: python -m pytest tests -q --tb=short

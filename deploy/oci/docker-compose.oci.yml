@@ -1,0 +1,136 @@
+# ConwayAI OCI Always Free ARM64 Production Stack
+# Target VM: OCI Ampere A1 (2 OCPUs, 12 GB RAM, Ubuntu 22.04/24.04 ARM64)
+#
+# Security & Architecture Guarantees:
+# - Zero public ports exposed on the OCI host (traffic enters only via Cloudflare Tunnel)
+# - Remote signer (:8443) and signer.key remain isolated off-cloud via WireGuard/Tailscale
+# - Zero PoW mining (no XMRig, monerod, or P2Pool)
+# - conway-gateway & conway-cloudflared share conway-app's loopback namespace so
+#   scripts/run_gateway.py's fail-closed GATEWAY_BIND=127.0.0.1 check stays intact.
+
+services:
+  conway-postgres:
+    image: postgres:16-alpine
+    container_name: conway-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-conway_prod}
+      POSTGRES_USER: ${POSTGRES_USER:-conway}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.oci}
+    volumes:
+      - conway_pgdata:/var/lib/postgresql/data
+    networks:
+      - conway_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-conway} -d ${POSTGRES_DB:-conway_prod}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "0.60"
+          memory: 1536M
+    security_opt:
+      - no-new-privileges:true
+
+  conway-redis:
+    image: redis:7-alpine
+    container_name: conway-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "192mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - conway_redisdata:/data
+    networks:
+      - conway_internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "0.20"
+          memory: 256M
+    security_opt:
+      - no-new-privileges:true
+
+  conway-app:
+    build:
+      context: ../..
+      dockerfile: deploy/oci/Dockerfile.oci
+    image: conwayai-app:oci-arm64
+    container_name: conway-app
+    restart: unless-stopped
+    env_file:
+      - .env.oci
+    environment:
+      CONWAY_DB_PATH: /app/data/conway_agent.db
+    volumes:
+      - conway_appdata:/app/data
+      - conway_logs:/app/logs
+    depends_on:
+      conway-postgres:
+        condition: service_healthy
+      conway-redis:
+        condition: service_healthy
+    networks:
+      - conway_internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 4096M
+    security_opt:
+      - no-new-privileges:true
+
+  conway-gateway:
+    image: conwayai-app:oci-arm64
+    container_name: conway-gateway
+    restart: unless-stopped
+    network_mode: "service:conway-app"
+    env_file:
+      - .env.oci
+    command: ["python", "scripts/run_gateway.py"]
+    depends_on:
+      conway-app:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.20"
+          memory: 512M
+    security_opt:
+      - no-new-privileges:true
+
+  conway-cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: conway-cloudflared
+    restart: unless-stopped
+    network_mode: "service:conway-app"
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env.oci}
+    depends_on:
+      - conway-gateway
+    deploy:
+      resources:
+        limits:
+          cpus: "0.20"
+          memory: 256M
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  conway_pgdata:
+  conway_redisdata:
+  conway_appdata:
+  conway_logs:
+
+networks:
+  conway_internal:
+    driver: bridge
+

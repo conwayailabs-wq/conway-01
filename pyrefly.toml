@@ -1,0 +1,18 @@
+# Pyrefly configuration for conway-autonomous-agent
+# Keeps real type/syntax checks active while pointing to the repo venv
+# and excluding virtualenvs, backups, and scratch directories.
+
+project-excludes = [
+    "venv/**",
+    ".venv/**",
+    "node_modules/**",
+    "backup_12b5/**",
+    "scratch/**",
+    "output_files/**",
+    "**/__pycache__/**",
+]
+
+search-path = ["."]
+python-interpreter-path = "venv/Scripts/python.exe"
+python-platform = "windows"
+

@@ -5,7 +5,7 @@ Phase 13P — Controlled Production Gate Configuration & Safety Invariants
 
 Enforces strict operational boundaries for the promoted Agent Core:
   - Explicit production DB path (conway_agent.db).
-  - Strict cognitive budget limit per cycle ($0.05 default, hard ceiling $0.10).
+  - Strict cognitive budget limit per cycle (0.05 USDC default, hard ceiling $0.10).
   - Explicit SOLANA_NETWORK_ACCESS="ZERO" invariant.
   - Zero private key, wallet, or broadcast access.
 """
@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 DEFAULT_PROD_DB = "conway_agent.db"
 DEFAULT_PROD_SOUL = "SOUL.md"
-DEFAULT_PROD_COGNITIVE_BUDGET = 0.05  # $0.05 default per turn
+DEFAULT_PROD_COGNITIVE_BUDGET = 0.05  # 0.05 USDC default per turn
 MAX_PROD_COGNITIVE_BUDGET = 0.10      # $0.10 hard ceiling
 
 

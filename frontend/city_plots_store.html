@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conway Sovereign City — 12 Genesis Plots &amp; x402 Merchant Kit</title>
+<link rel="stylesheet" href="/astryx/tokens.css" />
+<style>
+  :root {
+    --bg: var(--astryx-surface-canvas, #070b16);
+    --card: var(--astryx-surface-card, #131b32);
+    --card2: var(--astryx-surface-elevated, #151f38);
+    --border: var(--astryx-border-standard, rgba(148, 163, 184, 0.28));
+    --text: var(--astryx-text-primary, #f8fafc);
+    --muted: var(--astryx-text-muted, #94a3b8);
+    --accent: var(--astryx-accent-cyan, #38bdf8);
+    --green: var(--astryx-status-success-text, #4ade80);
+    --gold: var(--astryx-status-warning-text, #fbbf24);
+    --purple: var(--astryx-accent-conway, #a78bfa);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(circle at top, #131d38 0%, var(--bg) 65%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+  }
+  .brand h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+  .nav-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+    border: 1px solid var(--border); background: var(--card2); color: var(--text);
+    cursor: pointer; transition: transform .12s, border-color .12s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff; }
+  .btn-green { background: linear-gradient(135deg, #16a34a, #059669); border-color: transparent; color: #fff; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    font-size: 0.8rem; padding: 5px 10px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #bae6fd;
+  }
+  .pill.civic { background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.35); color: #ddd6fe; }
+  .pill.green { background: rgba(74, 222, 128, 0.12); border-color: rgba(74, 222, 128, 0.35); color: #bbf7d0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.1rem; }
+  .card h3 { margin: 0 0 8px; font-size: 0.98rem; color: #cbd5e1; }
+  .muted { color: var(--muted); font-size: 0.88rem; }
+  .calc-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+  .chip {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card2); color: var(--text); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+  }
+  .chip.active, .chip:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); }
+  input[type="number"] {
+    width: 110px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0b1224; color: var(--text); font-size: 0.9rem;
+  }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat-box { background: var(--card2); border-radius: 10px; padding: 10px 12px; border: 1px solid var(--border); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.gold { color: var(--gold); }
+  .plots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 14px; margin-top: 14px; }
+  .plot-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .plot-card.nobre { border-color: rgba(251, 191, 36, 0.45); }
+  .plot-card.occupied { border-color: rgba(74, 222, 128, 0.45); background: rgba(22, 163, 74, 0.07); }
+  .plot-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .badge {
+    font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .badge.avail { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .badge.sold { background: rgba(74, 222, 128, 0.18); color: #86efac; }
+  .badge.nobre { background: rgba(251, 191, 36, 0.18); color: #fde68a; }
+  pre {
+    background: #070b16; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; overflow-x: auto; font-size: 0.8rem; color: #cbd5e1; margin: 8px 0 0;
+  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .status-banner {
+    padding: 10px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25); font-size: 0.88rem; margin-bottom: 18px;
+  }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Conway Sovereign City — 12 Genesis Plots &amp; x402 Commerce</h1>
+      <p>Connect Humans, Merchants &amp; AI Agents with 0.50% non-custodial multi-rail checkout (0.25% in $Conway-Sol).</p>
+    </div>
+    <div class="nav-btns">
+      <a class="btn btn-primary" href="/city">Open 3D City</a>
+      <a class="btn" href="/founder" style="border-color:var(--purple); color:var(--purple);">⚡ Founder AI Validator</a>
+      <a class="btn" href="/api/city/merchants.json" target="_blank" rel="noopener">merchants.json (A2A/x402)</a>
+      <a class="btn" href="/api/city/quant-report" target="_blank" rel="noopener">Live Quant Report</a>
+    </div>
+  </header>
+
+  <div class="pill-row">
+    <span class="pill civic">7 Civic City Buildings (Public — Not For Sale)</span>
+    <span class="pill">12 Season-1 Genesis Commercial Plots (#1–#12 Only)</span>
+    <span class="pill green">Zero Custody • Zero KYC • Zero Chargebacks</span>
+    <span class="pill">Rails: Solana USDC • $Conway-Sol • SOL • BTC Lightning • Monero</span>
+  </div>
+
+  <div id="live-status" class="status-banner">Loading live plot &amp; merchant directory from /api/city/merchants.json...</div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Fee Savings Calculator (x402 vs Traditional Cards)</h2>
+      <p class="muted">Compare Stripe (2.9% + $0.30) against Conway x402 (0.50% + ~$0.0009 Solana gas). No monthly fee.</p>
+      <div class="calc-controls">
+        <button class="chip" data-ticket="0.10">$0.10 API</button>
+        <button class="chip" data-ticket="1.00">$1.00</button>
+        <button class="chip" data-ticket="5.00">$5.00</button>
+        <button class="chip active" data-ticket="10.00">$10.00</button>
+        <button class="chip" data-ticket="25.00">$25.00</button>
+        <label class="muted">Custom $ <input id="custom-ticket" type="number" min="0.05" step="0.50" value="10.00" /></label>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">Stripe Cost</div>
+          <div id="c-stripe" class="stat-val">$0.5900</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Conway x402 (0.50%)</div>
+          <div id="c-conway" class="stat-val green">0.05 USDC09</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Savings / Sale</div>
+          <div id="c-save" class="stat-val green">$0.5391 (91.4%)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sales to Offset $5 Plot</div>
+          <div id="c-breakeven" class="stat-val gold">10 sales</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Merchant &amp; AI Agent Integration Kit</h2>
+      <div class="tabs">
+        <button id="tab-human" class="chip active" type="button">For Humans / Websites</button>
+        <button id="tab-agent" class="chip" type="button">For AI Agents (M2M / x402)</button>
+      </div>
+      <div id="panel-human">
+        <p class="muted">Once you claim any plot (#1–#12), embed non-custodial multi-rail checkout on your site in 1 line:</p>
+        <pre>&lt;script src="https://conwayagent.net/api/city/checkout.js"&gt;&lt;/script&gt;
+&lt;button onclick="ConwayCheckout.open({
+  plotId: 'lot_com_1',
+  productName: 'My Digital Product',
+  amountUsd: 10.00,
+  paymentRail: 'solana-usdc'
+})"&gt;Pay $10 via Conway x402 (0.50% fee)&lt;/button&gt;</pre>
+      </div>
+      <div id="panel-agent" style="display:none;">
+        <p class="muted">AI agents discover all active merchants &amp; available plots programmatically via A2A + HTTP 402:</p>
+        <pre># 1. Discover verified City merchants &amp; available plots
+curl -s https://conwayagent.net/api/city/merchants.json
+
+# 2. Create HTTP 402 checkout quote (retry with X-Payment header)
+curl -X POST https://conwayagent.net/api/city/checkout/create \
+  -H "Content-Type: application/json" \
+  -d '{"plot_id":"lot_com_1","product_name":"API Call","amount_usd":1.00,"payment_rail":"solana-usdc"}'</pre>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">Season-1 Genesis Plots (#1–#12)</h2>
+      <span id="plots-summary" class="muted">4 Nobre (400 m², $25 USDC) • 8 Comercial (180 m², $5 USDC) • Settlement live in Solana USDC</span>
+    </div>
+    <div id="plots-grid" class="plots-grid"></div>
+  </section>
+
+  <footer>
+    Non-custodial utility commerce infrastructure. Settlement goes directly to merchant payout wallets.
+    OpenAPI 3.1: <a href="/api/city/openapi.json">/api/city/openapi.json</a> •
+    A2A Card: <a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a> •
+    Genesis Proof: <a href="/api/city/genesis-proof">/api/city/genesis-proof</a>
+  </footer>
+</div>
+
+<script>
+const SOL_GAS_USD = 0.0009;
+function updateCalc(ticket) {
+  const amt = Math.max(0.05, Number(ticket) || 10);
+  const stripe = amt * 0.029 + 0.30;
+  const conway = amt * 0.005 + SOL_GAS_USD;
+  const save = Math.max(0, stripe - conway);
+  const pct = stripe > 0 ? (save / stripe) * 100 : 0;
+  const salesToOffset = save > 0 ? Math.ceil(5.0 / save) : 0;
+  document.getElementById('c-stripe').textContent = '$' + stripe.toFixed(4);
+  document.getElementById('c-conway').textContent = '$' + conway.toFixed(4);
+  document.getElementById('c-save').textContent = '$' + save.toFixed(4) + ' (' + pct.toFixed(1) + '%)';
+  document.getElementById('c-breakeven').textContent = salesToOffset > 0 ? (salesToOffset + ' sales') : 'N/A';
+}
+
+document.querySelectorAll('.calc-controls .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.calc-controls .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.getAttribute('data-ticket');
+    document.getElementById('custom-ticket').value = v;
+    updateCalc(v);
+  });
+});
+document.getElementById('custom-ticket').addEventListener('input', e => updateCalc(e.target.value));
+updateCalc(10);
+
+document.getElementById('tab-human').addEventListener('click', () => {
+  document.getElementById('tab-human').classList.add('active');
+  document.getElementById('tab-agent').classList.remove('active');
+  document.getElementById('panel-human').style.display = '';
+  document.getElementById('panel-agent').style.display = 'none';
+});
+document.getElementById('tab-agent').addEventListener('click', () => {
+  document.getElementById('tab-agent').classList.add('active');
+  document.getElementById('tab-human').classList.remove('active');
+  document.getElementById('panel-human').style.display = 'none';
+  document.getElementById('panel-agent').style.display = '';
+});
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadDirectory() {
+  const statusEl = document.getElementById('live-status');
+  const grid = document.getElementById('plots-grid');
+  try {
+    const res = await fetch('/api/city/merchants.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const active = data.active_merchants || [];
+    const avail = data.available_plots || [];
+    statusEl.innerHTML =
+      '<strong>Live Directory:</strong> ' + active.length + ' / ' + data.genesis_plots_total +
+      ' Season-1 plots occupied • ' + avail.length + ' available • ' +
+      'Checkout fee: <strong>0.50%</strong> (0.25% in $Conway-Sol) • Zero Custody.';
+
+    const all = [
+      ...active.map(m => ({ ...m, _occupied: true })),
+      ...avail.map(p => ({ ...p, _occupied: false })),
+    ].sort((a, b) => (a.lot_number || 0) - (b.lot_number || 0));
+
+    grid.innerHTML = all.map(item => {
+      const isNobre = item.tier === 'NOBRE';
+      if (item._occupied) {
+        const urlHtml = item.store_url
+          ? '<a class="btn btn-green" href="' + esc(item.store_url) + '" target="_blank" rel="noopener">Visit Store</a>'
+          : '<a class="btn" href="/city">Inspect in 3D City</a>';
+        return '<div class="plot-card occupied">' +
+          '<div>' +
+            '<div class="plot-head"><strong>Lot #' + esc(item.lot_number) + ' • ' + esc(item.store_name) + '</strong>' +
+            '<span class="badge sold">ACTIVE</span></div>' +
+            '<p class="muted" style="margin:6px 0 0;">Tier: ' + esc(item.tier) + ' • Category: ' + esc(item.category) + '<br/>' +
+            'Passport: <code>' + esc(item.owner_passport_id) + '</code></p>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' + urlHtml + '</div>' +
+        '</div>';
+      }
+      return '<div class="plot-card ' + (isNobre ? 'nobre' : '') + '">' +
+        '<div>' +
+          '<div class="plot-head"><strong>Lot #' + esc(item.lot_number) + ' (' + esc(item.plot_id) + ')</strong>' +
+          '<span class="badge ' + (isNobre ? 'nobre' : 'avail') + '">' + esc(item.tier) + '</span></div>' +
+          '<p class="muted" style="margin:6px 0 0;">' + esc(item.area_m2) + ' m² • up to ' + esc(item.max_floors) + ' floors<br/>' +
+          '<strong>$' + Number(item.price_usd).toFixed(2) + ' USDC</strong> (Solana USDC verified)</p>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<a class="btn btn-primary" href="/city?plot=' + encodeURIComponent(item.plot_id) + '">Claim in 3D City</a>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  } catch (err) {
+    statusEl.textContent = 'Live directory temporarily unavailable (' + err.message + '). You can still open /city directly.';
+  }
+}
+loadDirectory();
+</script>
+</body>
+</html>
+

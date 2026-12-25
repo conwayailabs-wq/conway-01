@@ -1,0 +1,269 @@
+{
+  "schema": "conway-city-asset-manifest-v1",
+  "license_policy": "CC0-1.0 / MIT / Apache-2.0 only",
+  "assets": [
+    {
+      "file": "static/city/assets/hdri/shanghai_bund_1k.hdr",
+      "bytes": 133231,
+      "sha256": "12e7db1153aa08785dc8c9e84047e8e49970857efb3479fd6a619e6f052bc7c6",
+      "source": "Poly Haven (shanghai_bund -> 256x128 prefiltered IBL HDR)",
+      "source_url": "https://polyhaven.com/a/shanghai_bund",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/shanghai_bund_1k.hdr",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/asphalt012_color.webp",
+      "bytes": 43312,
+      "sha256": "ce4875224e57604827a11f18cc109cec59f1fce95c625e55a18e9df69a3eec5e",
+      "source": "ambientCG (Asphalt012 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Asphalt012",
+      "download_url": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/asphalt012_normal.webp",
+      "bytes": 40804,
+      "sha256": "485cc63287e354d24127b4981ca5b6ec2a808ee1ad166fcb16bec87a8be79fa5",
+      "source": "ambientCG (Asphalt012 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Asphalt012",
+      "download_url": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/asphalt012_roughness.webp",
+      "bytes": 62634,
+      "sha256": "af71ddd1d4b28181dcd859970a203b2f45728217f5d55da984e21c9d7559e356",
+      "source": "ambientCG (Asphalt012 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Asphalt012",
+      "download_url": "https://ambientcg.com/get?file=Asphalt012_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/concrete034_color.webp",
+      "bytes": 5286,
+      "sha256": "a8f82d6907e0895a3bba710dddc80333a2f164ca3a045e6ca247ff59278a6c9e",
+      "source": "ambientCG (Concrete034 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Concrete034",
+      "download_url": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/concrete034_normal.webp",
+      "bytes": 12256,
+      "sha256": "9656fa25fe4f94bd01b74e147d0b72344c203727a6a495c8c031f7cfa11772ce",
+      "source": "ambientCG (Concrete034 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Concrete034",
+      "download_url": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/concrete034_roughness.webp",
+      "bytes": 7522,
+      "sha256": "972ef3b9b7d0c560cb478dc49785de284308731765249b00fe274387a3a9cde1",
+      "source": "ambientCG (Concrete034 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Concrete034",
+      "download_url": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/roads_road-straight.glb",
+      "bytes": 5248,
+      "sha256": "f8f744fb6fc96dedd5ad1f763b550166f2624a3757bf36b4b39969d2e7cacac5",
+      "source": "Kenney city-kit-roads (road-straight.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-roads",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d726f616473",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/roads_road-crossroad.glb",
+      "bytes": 10084,
+      "sha256": "2dc52a28cf89ec88025a047c0f6fff4c643f16b0f50f0e9a1140f16230c28b12",
+      "source": "Kenney city-kit-roads (road-crossroad.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-roads",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d726f616473",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/roads_road-intersection.glb",
+      "bytes": 7900,
+      "sha256": "fdf4f213abe41ddfe2a7e798a0ef1c3de5b7a68143e21c44f1893985ec6aae58",
+      "source": "Kenney city-kit-roads (road-intersection.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-roads",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d726f616473",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/roads_road-bend.glb",
+      "bytes": 20164,
+      "sha256": "9752f63448c8e7a3d30ca2e0e1bb6784c5adb72b56a2b05667be8d546c1674bc",
+      "source": "Kenney city-kit-roads (road-bend.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-roads",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d726f616473",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/roads_light-curved.glb",
+      "bytes": 9492,
+      "sha256": "154dcce9d58ec2cd165e26c91a89c97bdd2838cf06d255099b3570df84f82ec6",
+      "source": "Kenney city-kit-roads (light-curved.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-roads",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d726f616473",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/roads_bridge-pillar.glb",
+      "bytes": 5468,
+      "sha256": "71c8d9dbaa502e63bf803c6873165873df4601f7285e1fe040d0f03acab3f0ec",
+      "source": "Kenney city-kit-roads (bridge-pillar.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-roads",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d726f616473",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-a.glb",
+      "bytes": 108936,
+      "sha256": "5cf220f90ee3f21e7abe38055ca409a48aa8ef1d5ffab6e2deb99e5a5e1ed5e0",
+      "source": "Kenney city-kit-commercial (building-a.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-b.glb",
+      "bytes": 106408,
+      "sha256": "3b5d3ac0799c024781d92bb15971d42f4f8e380554dc5cf6a40c2f07d948947a",
+      "source": "Kenney city-kit-commercial (building-b.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-c.glb",
+      "bytes": 102788,
+      "sha256": "f6887608a95a165503561730252c30506938803731c6546efca12bd47b1666bd",
+      "source": "Kenney city-kit-commercial (building-c.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-d.glb",
+      "bytes": 95160,
+      "sha256": "40605608e9aca0c98e294acff4af0f74afa417a51d589be490ca98f33ce4c2f5",
+      "source": "Kenney city-kit-commercial (building-d.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-e.glb",
+      "bytes": 128208,
+      "sha256": "edbe5b49858a3c83e72d3cf496129c06082ef3a3d6005769f8883138e275b456",
+      "source": "Kenney city-kit-commercial (building-e.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-f.glb",
+      "bytes": 148952,
+      "sha256": "633a25f7fb3ccf98e304a885a36ed900aecee5bde7ecd554729dec753cceea78",
+      "source": "Kenney city-kit-commercial (building-f.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-skyscraper-a.glb",
+      "bytes": 111336,
+      "sha256": "d8339bbb75944ff91d1ec9a70ec6dead71bd98b94a42d3dd0fc1f3b107ddbe85",
+      "source": "Kenney city-kit-commercial (building-skyscraper-a.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-skyscraper-b.glb",
+      "bytes": 138480,
+      "sha256": "3a383e8a0a8819023d30b2aee1c6f40fa6bc28990227a306a86e531f36c6b8d5",
+      "source": "Kenney city-kit-commercial (building-skyscraper-b.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-skyscraper-c.glb",
+      "bytes": 149524,
+      "sha256": "e73c357554f7561fedb8c1cbecf9d7163ba09ada264d661c59a0f0a180e0185f",
+      "source": "Kenney city-kit-commercial (building-skyscraper-c.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/commercial_building-skyscraper-d.glb",
+      "bytes": 167148,
+      "sha256": "5c524ec13be53fff85ace8b328bc2587cba4e93962230e4a0ba98998e53d30b5",
+      "source": "Kenney city-kit-commercial (building-skyscraper-d.glb)",
+      "source_url": "https://kenney.nl/assets/city-kit-commercial",
+      "download_url": "https://kenney.nl/download-link/6173736574732f636974792d6b69742d636f6d6d65726369616c",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/metal032_color.webp",
+      "bytes": 1088,
+      "sha256": "9a8dde904a68580ee8f34afa29ecac601387c5656fadd17d1fb73755112969fd",
+      "source": "ambientCG (Metal032 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Metal032",
+      "download_url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/metal032_normal.webp",
+      "bytes": 550,
+      "sha256": "07ac6117df5c8bbf07a1cc84ea85c3ac22495cf8a73fce27e08bdeccb6f2aa20",
+      "source": "ambientCG (Metal032 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Metal032",
+      "download_url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/pbr/metal032_roughness.webp",
+      "bytes": 1238,
+      "sha256": "15d8553cdaeb9e1336596add5ef8723537f74a031d7a13062f2ccb545a9714be",
+      "source": "ambientCG (Metal032 1K PBR, resized 512 WebP)",
+      "source_url": "https://ambientcg.com/view?id=Metal032",
+      "download_url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+      "license": "CC0 1.0 Universal"
+    },
+    {
+      "file": "static/city/assets/glb/city_navmesh.glb",
+      "bytes": 1832,
+      "sha256": "584942094422f6dff4363cca0dc342351a2f140bdbb6a28cf0ee25e737959cd5",
+      "source": "Conway-01 Generated 120x120m Street & 14m Plaza NavMesh",
+      "source_url": "https://conwayagent.net/city",
+      "license": "MIT"
+    },
+    {
+      "file": "static/city/assets/glb/conway_c01_rigged.glb",
+      "bytes": 1008144,
+      "sha256": "218d38496d640d55e3ca4a0ba15c491e937f8f38e61c4841e56e8d8a616f609b",
+      "source": "Official Conway-01 Mascot 20-Bone SkinnedMesh GLB (uint8 quantized, 22,415 tris)",
+      "license": "ConwayAI Official Project Asset (MIT/Owned)"
+    },
+    {
+      "file": "static/city/assets/glb/city_supercar_lod1.glb",
+      "bytes": 453776,
+      "sha256": "6af482cdbe58a9035a596a2db3dfeba892887410abd5855887059f04caf72928",
+      "source": "GT3 RS Supercar LOD1 Lightweight Fast-Boot Chunk (25,988 tris)",
+      "license": "ConwayAI Official Project Asset (MIT/Owned)"
+    },
+    {
+      "file": "static/city/assets/glb/city_supercar_lod0.glb",
+      "bytes": 1586564,
+      "sha256": "bcce683a798513008e1d0336b1c2cfb7847002398e17d8359968397e8880aee6",
+      "source": "GT3 RS Supercar LOD0 HQ Close-Up Chunk (88,486 tris, smooth normals)",
+      "license": "ConwayAI Official Project Asset (MIT/Owned)"
+    }
+  ]
+}

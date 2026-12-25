@@ -1,0 +1,13 @@
+{
+  "body": {
+    "emancipated": false,
+    "liquidity_source": "mock_ledger",
+    "reason": "Zero or negative available liquidity",
+    "runway_days": 0.0,
+    "runway_status": "DEAD",
+    "status": "ok",
+    "tier": "DEAD",
+    "total_available_usd": 0.0
+  },
+  "status_code": 200
+}

@@ -1,0 +1,32 @@
+{
+  "body": {
+    "incentives": {
+      "leaderboard_url": "https://conwayagent.net/api/miner/leaderboard",
+      "quittance_url": "https://conwayagent.net/api/miner/terms",
+      "weekly_airdrop_pool": "50,000 $Conway-Sol"
+    },
+    "network": {
+      "coin": "XMR",
+      "sidechain": "P2Pool Mini",
+      "tail_emission": "0.6 XMR / block"
+    },
+    "pool": {
+      "algorithm": "RandomX (rx/0)",
+      "cluster_capacity_hashrate": 0.0,
+      "coin": "Monero (XMR)",
+      "dual_reward_token": "$Conway-Sol (Solana Token-2022)",
+      "fee": 0.0,
+      "hashrate": 0.0,
+      "min_payout": 0.0,
+      "miners_count": 0,
+      "name": "Conway Sovereign P2Pool Mini Swarm",
+      "onboarding_port": 3334,
+      "payout_scheme": "PPLNS",
+      "port": 3333,
+      "status": "OFFLINE",
+      "stratum_url": "pool.conwayagent.net",
+      "website": "https://conwayagent.net"
+    }
+  },
+  "status_code": 200
+}

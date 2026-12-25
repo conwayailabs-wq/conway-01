@@ -1,0 +1,245 @@
+﻿=== PROVE_WORKING --compare-golden ===
+python : C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+health_check_health_head for function health_check at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+At line:1 char:482
++ ... oding utf8; python scripts/prove_working.py --compare-golden 2>&1 | O ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Python314\Li...s-agent\main.py:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID read_root__head for 
+function read_root at C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+operator_terminal_terminal_head for function operator_terminal at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+robots_txt_robots_txt_head for function robots_txt at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+llms_txt_llms_txt_head for function llms_txt at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+astryx_tokens_css_frontend_astryx_tokens_css_head for function astryx_tokens_css at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+astryx_tokens_css_astryx_tokens_css_head for function astryx_tokens_css at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+founder_intelligence_terminal_view_founder_intelligence_head for function founder_intelligence_terminal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+founder_intelligence_terminal_view_founder_head for function founder_intelligence_terminal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+security_txt__well_known_security_txt_head for function security_txt at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+favicon_ico_favicon_ico_head for function favicon_ico at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+storefront_redirect_storefront_head for function storefront_redirect at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_portal_view_usina_head for function p2pool_portal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_portal_view_pool_head for function p2pool_portal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_portal_view_p2pool_head for function p2pool_portal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+technical_paper_raw_docs_CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER_md_head for function technical_paper_raw at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+technical_paper_view_paper_head for function technical_paper_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+technical_paper_view_whitepaper_head for function technical_paper_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_live_stats_api_stats_head for function p2pool_live_stats at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+pool_directory_stats_api_pool_stats_head for function pool_directory_stats at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+healthcheck_api_health_head for function healthcheck at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_status.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+agent_card__well_known_x402_json_head for function agent_card at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+agent_card__well_known_agent_card_json_head for function agent_card at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+agent_card__well_known_agent_json_head for function agent_card at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+get_work_specification_api_x402_work_head for function get_work_specification at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+get_protocol_specs_api_x402_specs_head for function get_protocol_specs at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+well_known_x402__well_known_x402_head for function well_known_x402 at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+openapi_spec_api_x402_openapi_json_head for function openapi_spec at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+openapi_spec_openapi_json_head for function openapi_spec at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+get_solana_telemetry_api_solana_telemetry_head for function get_solana_telemetry at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_storefront_api.py
+  warnings.warn(message, stacklevel=1)
+P1_PYTEST_STABLE | PASS | 9 files | 72 passed in 46.54s
+P2_WORK_ORDERS_RO | PASS | wo_d499b14b8274(status=DELIVERED, usd=0.1, sig=3g8TtuUYvkPgRbtb...); wo_5837fca76d4d(status=DELIVERED, usd=0.1, sig=2xAeVQVcSirwmKGb...)
+
+======================================================================
+  CONFIGURATION VALIDATION REPORT
+======================================================================
+Total issues: 1
+  🔴 Blockers: 0
+  ⚠️  Errors: 0
+  ⚠️  Warnings: 1
+  ℹ️  Info: 0
+======================================================================
+
+⚠️  WARNING ISSUES:
+
+[WARNING] SIMULATION_MODE: SIMULATION_MODE=false on devnet (real money risk)
+  → Set SIMULATION_MODE=true for safe devnet testing
+
+======================================================================
+✅ VALIDATION PASSED: 1 warning(s)
+Configuration is valid but can be improved.
+======================================================================
+
+P3_X402_402_CHALLENGE | PASS | status=402
+P4_OPENAPI | PASS | paths=275 missing=[]
+P5_AGENT_CARD | PASS | status=200 services=6
+P6_ENDPOINTS_JSON | PASS | captured=13 errors=[]
+GOLDEN_DIFF | INFO | 72 structural/value difference(s)
+  DIFF: api_stats.body.mining.active_stratum_mode: 'none' -> 'p2pool_mini_local'
+  DIFF: api_stats.body.mining.p2pool_daemon_status: 'OFFLINE' -> 'ONLINE'
+  DIFF: api_stats.body.node.height: 3816329 -> 3816411
+  DIFF: api_stats.body.node.synced: False -> True
+  DIFF: api_stats.body.node.target: 3816329 -> 3816411
+  DIFF: api_stats.body.status: 'SYNCHRONIZING' -> 'ONLINE'
+  DIFF: api_stats.body.treasury.burn_source: +added 'baseline_fallback'
+  DIFF: api_stats.body.treasury.jupiter_lock.lock_source: +added 'baseline_fallback'
+  DIFF: api_x402_specs.body.monero_randomx_p2pool.stratum_endpoints.onboarding_quittance: -removed 'pool.conwayagent.net:3334'
+  DIFF: api_x402_specs.body.monero_randomx_p2pool.stratum_endpoints.onboarding_quittance_status: +added 'DISABLED_PENDING_P2POOL_POW'
+  DIFF: api_x402_specs.body.solana.lock_source: +added 'baseline_fallback'
+  DIFF: openapi.body.paths./.get.operationId: 'read_root__get' -> 'read_root__head'
+  DIFF: openapi.body.paths./.head.operationId: 'read_root__get' -> 'read_root__head'
+  DIFF: openapi.body.paths./.well-known/agent-card.json.get.operationId: 'agent_card__well_known_agent_card_json_get' -> 'agent_card__well_known_agent_card_json_head'
+  DIFF: openapi.body.paths./.well-known/agent-card.json.head.operationId: 'agent_card__well_known_agent_card_json_get' -> 'agent_card__well_known_agent_card_json_head'
+  DIFF: openapi.body.paths./.well-known/agent.json.get.operationId: 'agent_card__well_known_agent_json_get' -> 'agent_card__well_known_agent_json_head'
+  DIFF: openapi.body.paths./.well-known/agent.json.head.operationId: 'agent_card__well_known_agent_json_get' -> 'agent_card__well_known_agent_json_head'
+  DIFF: openapi.body.paths./.well-known/security.txt.get.operationId: 'security_txt__well_known_security_txt_get' -> 'security_txt__well_known_security_txt_head'
+  DIFF: openapi.body.paths./.well-known/security.txt.head.operationId: 'security_txt__well_known_security_txt_get' -> 'security_txt__well_known_security_txt_head'
+  DIFF: openapi.body.paths./.well-known/x402.get.operationId: 'well_known_x402__well_known_x402_get' -> 'well_known_x402__well_known_x402_head'
+  DIFF: openapi.body.paths./.well-known/x402.head.operationId: 'well_known_x402__well_known_x402_get' -> 'well_known_x402__well_known_x402_head'
+  DIFF: openapi.body.paths./.well-known/x402.json.get.operationId: 'agent_card__well_known_x402_json_get' -> 'agent_card__well_known_x402_json_head'
+  DIFF: openapi.body.paths./.well-known/x402.json.head.operationId: 'agent_card__well_known_x402_json_get' -> 'agent_card__well_known_x402_json_head'
+  DIFF: openapi.body.paths./api/health.get.operationId: 'healthcheck_api_health_get' -> 'healthcheck_api_health_head'
+  DIFF: openapi.body.paths./api/health.head.operationId: 'healthcheck_api_health_get' -> 'healthcheck_api_health_head'
+  DIFF: openapi.body.paths./api/pool/stats.get.operationId: 'pool_directory_stats_api_pool_stats_get' -> 'pool_directory_stats_api_pool_stats_head'
+  DIFF: openapi.body.paths./api/pool/stats.head.operationId: 'pool_directory_stats_api_pool_stats_get' -> 'pool_directory_stats_api_pool_stats_head'
+  DIFF: openapi.body.paths./api/solana/telemetry.get.operationId: 'get_solana_telemetry_api_solana_telemetry_get' -> 'get_solana_telemetry_api_solana_telemetry_head'
+  DIFF: openapi.body.paths./api/solana/telemetry.head.operationId: 'get_solana_telemetry_api_solana_telemetry_get' -> 'get_solana_telemetry_api_solana_telemetry_head'
+  DIFF: openapi.body.paths./api/stats.get.operationId: 'p2pool_live_stats_api_stats_get' -> 'p2pool_live_stats_api_stats_head'
+  DIFF: openapi.body.paths./api/stats.head.operationId: 'p2pool_live_stats_api_stats_get' -> 'p2pool_live_stats_api_stats_head'
+  DIFF: openapi.body.paths./api/x402/openapi.json.get.operationId: 'openapi_spec_api_x402_openapi_json_get' -> 'openapi_spec_api_x402_openapi_json_head'
+  DIFF: openapi.body.paths./api/x402/openapi.json.head.operationId: 'openapi_spec_api_x402_openapi_json_get' -> 'openapi_spec_api_x402_openapi_json_head'
+  DIFF: openapi.body.paths./api/x402/specs.get.operationId: 'get_protocol_specs_api_x402_specs_get' -> 'get_protocol_specs_api_x402_specs_head'
+  DIFF: openapi.body.paths./api/x402/specs.head.operationId: 'get_protocol_specs_api_x402_specs_get' -> 'get_protocol_specs_api_x402_specs_head'
+  DIFF: openapi.body.paths./api/x402/work.get.operationId: 'get_work_specification_api_x402_work_get' -> 'get_work_specification_api_x402_work_head'
+  DIFF: openapi.body.paths./api/x402/work.head.operationId: 'get_work_specification_api_x402_work_get' -> 'get_work_specification_api_x402_work_head'
+  DIFF: openapi.body.paths./astryx/tokens.css.get.operationId: 'astryx_tokens_css_astryx_tokens_css_get' -> 'astryx_tokens_css_astryx_tokens_css_head'
+  DIFF: openapi.body.paths./astryx/tokens.css.head.operationId: 'astryx_tokens_css_astryx_tokens_css_get' -> 'astryx_tokens_css_astryx_tokens_css_head'
+  DIFF: openapi.body.paths./docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md.get.operationId: 'technical_paper_raw_docs_CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER_md_get' -> 'technical_paper_raw_docs_CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER_md_head'
+  DIFF: openapi.body.paths./docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md.head.operationId: 'technical_paper_raw_docs_CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER_md_get' -> 'technical_paper_raw_docs_CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER_md_head'
+  DIFF: openapi.body.paths./favicon.ico.get.operationId: 'favicon_ico_favicon_ico_get' -> 'favicon_ico_favicon_ico_head'
+  DIFF: openapi.body.paths./favicon.ico.head.operationId: 'favicon_ico_favicon_ico_get' -> 'favicon_ico_favicon_ico_head'
+  DIFF: openapi.body.paths./founder.get.operationId: 'founder_intelligence_terminal_view_founder_get' -> 'founder_intelligence_terminal_view_founder_head'
+  DIFF: openapi.body.paths./founder.head.operationId: 'founder_intelligence_terminal_view_founder_get' -> 'founder_intelligence_terminal_view_founder_head'
+  DIFF: openapi.body.paths./founder-intelligence.get.operationId: 'founder_intelligence_terminal_view_founder_intelligence_get' -> 'founder_intelligence_terminal_view_founder_intelligence_head'
+  DIFF: openapi.body.paths./founder-intelligence.head.operationId: 'founder_intelligence_terminal_view_founder_intelligence_get' -> 'founder_intelligence_terminal_view_founder_intelligence_head'
+  DIFF: openapi.body.paths./frontend/astryx_tokens.css.get.operationId: 'astryx_tokens_css_frontend_astryx_tokens_css_get' -> 'astryx_tokens_css_frontend_astryx_tokens_css_head'
+  DIFF: openapi.body.paths./frontend/astryx_tokens.css.head.operationId: 'astryx_tokens_css_frontend_astryx_tokens_css_get' -> 'astryx_tokens_css_frontend_astryx_tokens_css_head'
+  DIFF: openapi.body.paths./health.get.operationId: 'health_check_health_get' -> 'health_check_health_head'
+  DIFF: openapi.body.paths./health.head.operationId: 'health_check_health_get' -> 'health_check_health_head'
+  DIFF: openapi.body.paths./llms.txt.get.operationId: 'llms_txt_llms_txt_get' -> 'llms_txt_llms_txt_head'
+  DIFF: openapi.body.paths./llms.txt.head.operationId: 'llms_txt_llms_txt_get' -> 'llms_txt_llms_txt_head'
+  DIFF: openapi.body.paths./openapi.json.get.operationId: 'openapi_spec_openapi_json_get' -> 'openapi_spec_openapi_json_head'
+  DIFF: openapi.body.paths./openapi.json.head.operationId: 'openapi_spec_openapi_json_get' -> 'openapi_spec_openapi_json_head'
+  DIFF: openapi.body.paths./p2pool.get.operationId: 'p2pool_portal_view_p2pool_get' -> 'p2pool_portal_view_p2pool_head'
+  DIFF: openapi.body.paths./p2pool.head.operationId: 'p2pool_portal_view_p2pool_get' -> 'p2pool_portal_view_p2pool_head'
+  DIFF: openapi.body.paths./paper.get.operationId: 'technical_paper_view_paper_get' -> 'technical_paper_view_paper_head'
+  DIFF: openapi.body.paths./paper.head.operationId: 'technical_paper_view_paper_get' -> 'technical_paper_view_paper_head'
+  DIFF: openapi.body.paths./pool.get.operationId: 'p2pool_portal_view_pool_get' -> 'p2pool_portal_view_pool_head'
+  DIFF: openapi.body.paths./pool.head.operationId: 'p2pool_portal_view_pool_get' -> 'p2pool_portal_view_pool_head'
+  DIFF: openapi.body.paths./robots.txt.get.operationId: 'robots_txt_robots_txt_get' -> 'robots_txt_robots_txt_head'
+  DIFF: openapi.body.paths./robots.txt.head.operationId: 'robots_txt_robots_txt_get' -> 'robots_txt_robots_txt_head'
+  DIFF: openapi.body.paths./storefront.get.operationId: 'storefront_redirect_storefront_get' -> 'storefront_redirect_storefront_head'
+  DIFF: openapi.body.paths./storefront.head.operationId: 'storefront_redirect_storefront_get' -> 'storefront_redirect_storefront_head'
+  DIFF: openapi.body.paths./terminal.get.operationId: 'operator_terminal_terminal_get' -> 'operator_terminal_terminal_head'
+  DIFF: openapi.body.paths./terminal.head.operationId: 'operator_terminal_terminal_get' -> 'operator_terminal_terminal_head'
+  DIFF: openapi.body.paths./usina.get.operationId: 'p2pool_portal_view_usina_get' -> 'p2pool_portal_view_usina_head'
+  DIFF: openapi.body.paths./usina.head.operationId: 'p2pool_portal_view_usina_get' -> 'p2pool_portal_view_usina_head'
+  DIFF: openapi.body.paths./whitepaper.get.operationId: 'technical_paper_view_whitepaper_get' -> 'technical_paper_view_whitepaper_head'
+  DIFF: openapi.body.paths./whitepaper.head.operationId: 'technical_paper_view_whitepaper_get' -> 'technical_paper_view_whitepaper_head'
+  DIFF: storefront_root_meta.body.has_2035: True -> False
+P7_FIVE_DOLLAR_CAP | PASS | PER_TX_LIMIT_USD=5.0 | $5.00=OK | $5.01=Per-transaction limit of $5.00 exceeded!
+
+=== PYTEST ITEM 3 ===
+...................................                                      [100%]
+35 passed in 21.18s
+
+=== CLAIMS_CHECK ===
+OK       spend_limits                 5/50/200 USD match .env.example
+OK       token_mint                   mint referenced in /api/stats and storefront
+OK       burns                        35,515,177 total tokens burned on-chain (513,827 via 6 autonomous buybacks)
+OK       jupiter_Lock #1              4546584.390888 tokens, escrow and tx in onchain_telemetry/stats
+OK       jupiter_Lock #2              1592563.723379 tokens, escrow and tx in onchain_telemetry/stats
+OK       jupiter_total                sum of locks 6139148.114267 vs announced 6139148.114267
+OK       public_code_references       every file cited on public pages exists
+OK       passport_pq_crypto           honest envelope ED25519-SHAKE256-FIPS204-ENVELOPE in code and claims (lattice roadmap: ML-DSA-65+ML-KEM-768)
+OK       passport_validity            25 years in code and on public pages
+OK       placeholder_proof_hashes     no empty-string hash served as proof
+# 10 OK, 0 PENDING, 0 FAIL
+EXITS: prove=0 pytest=0 claims=0

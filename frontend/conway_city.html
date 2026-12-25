@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conway-01 Dynamic City — Live Notary Vault, Mint Verdict &amp; x402 Commerce</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Conway Sovereign City — 3D Marketplace, Pay Pass &amp; x402 Commerce" />
+  <meta property="og:description"
+    content="Explore Conway Sovereign City in 3D, spend self-custody USDC with Conway Pay Pass across global brands and city stores, launch startups, and call x402 APIs." />
+  <meta property="og:url" content="https://conwayagent.net/city" />
+  <meta property="og:image" content="https://conwayagent.net/static/metaplex_plots.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conway Sovereign City — 3D USDC Marketplace &amp; x402 Commerce" />
+  <meta name="twitter:description"
+    content="Explore Conway Sovereign City in 3D, use Conway Pay Pass in USDC without KYC, and settle on Solana Mainnet." />
+  <meta name="twitter:image" content="https://conwayagent.net/static/metaplex_plots.jpg" />
+  <script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js" defer></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #03060d;
+      --panel: rgba(9, 15, 29, 0.92);
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #14f195;
+      --blue: #38bdf8;
+      --cyan: #38bdf8;
+      --purple: #a78bfa;
+      --gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      flex-shrink: 0;
+      padding: 10px 16px;
+      background: rgba(7, 11, 22, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--green);
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 18px rgba(20, 241, 149, 0.35);
+    }
+
+    .anon-pill {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(20, 241, 149, 0.12);
+      border: 1px solid rgba(20, 241, 149, 0.45);
+      color: var(--green);
+      letter-spacing: 0.5px;
+    }
+
+    .hud {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--muted);
+    }
+
+    .pill b {
+      color: var(--text);
+    }
+
+    /* City Level Badge */
+    .pill-level {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #12122a 100%);
+      border-color: #a78bfa;
+      color: #c4b5fd;
+      position: relative;
+      overflow: hidden;
+      min-width: 130px;
+    }
+
+    .pill-level b {
+      color: #e9d5ff;
+    }
+
+    .level-bar-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(167, 139, 250, 0.15);
+    }
+
+    .level-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7c3aed, #c084fc);
+      transition: width 1.2s ease;
+    }
+
+    @keyframes levelPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0px #a78bfa44;
+      }
+
+      50% {
+        box-shadow: 0 0 10px #a78bfa88;
+      }
+    }
+
+    .pill-level {
+      animation: levelPulse 3s ease-in-out infinite;
+    }
+
+    .pill-wallet {
+      cursor: pointer;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: #38bdf8;
+      color: #38bdf8;
+      transition: all 0.2s;
+    }
+
+    .pill-wallet:hover {
+      background: rgba(56, 189, 248, 0.24);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+
+    .minimap-wrap {
+      position: absolute;
+      bottom: 42px;
+      left: 14px;
+      z-index: 10;
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(7, 11, 22, 0.85);
+      cursor: crosshair;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .minimap-wrap canvas {
+      display: block;
+      border-radius: 50%;
+    }
+
+    .minimap-label {
+      position: absolute;
+      bottom: -18px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 4px #000;
+    }
+
+    .search-bar-wrap {
+      display: flex;
+      padding: 8px 10px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
+    }
+
+    .search-bar-wrap input {
+      flex: 1;
+      padding: 6px 10px;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 0.76rem;
+      outline: none;
+    }
+
+    .search-bar-wrap input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+    }
+
+    .search-btn {
+      padding: 6px 12px;
+      background: var(--cyan);
+      color: #03060d;
+      font-weight: 800;
+      font-size: 0.74rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 352px;
+      width: 100%;
+      max-width: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    @media (max-width: 960px) {
+
+      html,
+      body {
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .app {
+        height: auto;
+        max-height: none;
+        min-height: 100dvh;
+        overflow: visible;
+      }
+
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        overflow: visible;
+      }
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      background: radial-gradient(circle at 50% 45%, #0c1833 0%, #03060d 78%);
+      overflow: hidden;
+    }
+
+    #cityCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #cityCanvas:active {
+      cursor: grabbing;
+    }
+
+    #labelsLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .label-3d {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+      transform: translate3d(-9999px, -9999px, 0) translate(-50%, -100%);
+      background: rgba(7, 11, 22, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.15s;
+    }
+
+    .label-3d.plot {
+      font-family: monospace;
+      font-size: 0.66rem;
+    }
+
+    .label-3d.citizen-bubble {
+      max-width: 174px;
+      min-width: 118px;
+      white-space: normal;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(7, 12, 24, 0.94));
+      border: 1.5px solid rgba(20, 241, 149, 0.85);
+      border-radius: 14px 14px 14px 4px;
+      padding: 5px 8px 6px;
+      line-height: 1.24;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72), 0 0 10px rgba(20, 241, 149, 0.14);
+      transition: opacity 0.2s ease, border-color 0.25s ease;
+    }
+
+    /* Comic-book speech tail (outer border triangle + inner fill triangle) */
+    .label-3d.citizen-bubble {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .label-3d.citizen-bubble:hover {
+      transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) translate(-50%, -100%) scale(1.04);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85), 0 0 14px var(--bubble-accent, #14f195);
+    }
+
+    .label-3d.citizen-bubble::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      bottom: -8px;
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 8px solid var(--bubble-accent, #14f195);
+    }
+
+    .label-3d.citizen-bubble::after {
+      content: "";
+      position: absolute;
+      left: 17px;
+      bottom: -6px;
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 3px solid transparent;
+      border-top: 6px solid rgba(9, 15, 28, 0.96);
+    }
+
+    .citizen-bubble .cb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.52rem;
+      font-weight: 800;
+      color: var(--bubble-accent, #14f195);
+      margin-bottom: 2px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .citizen-bubble .cb-body {
+      font-size: 0.56rem;
+      font-weight: 600;
+      color: #f8fafc;
+      min-height: 1.2em;
+    }
+
+    .cb-cursor {
+      display: inline-block;
+      width: 4px;
+      height: 8px;
+      background: var(--bubble-accent, #14f195);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: cbBlink 0.75s infinite;
+    }
+
+    .cb-typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 4px;
+    }
+
+    .cb-typing-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--bubble-accent, #14f195);
+      animation: cbBounce 1.1s infinite ease-in-out;
+    }
+
+    .cb-typing-dots span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .cb-typing-dots span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes cbBlink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes cbBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.35;
+      }
+
+      40% {
+        transform: translateY(-3px);
+        opacity: 1;
+      }
+    }
+
+    .cam-controls {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      z-index: 10;
+    }
+
+    .cam-btn {
+      background: rgba(11, 18, 34, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .cam-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .cam-btn.active-mode {
+      border-color: var(--green);
+      color: #03060d;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(20, 241, 149, 0.45);
+    }
+
+    .hover-tooltip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 15;
+      pointer-events: none;
+      display: none;
+      background: rgba(7, 11, 22, 0.92);
+      border: 1px solid rgba(20, 241, 149, 0.65);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      transform: translate3d(-9999px, -9999px, 0);
+    }
+
+    .hover-tooltip small {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #14f195;
+      margin-top: 1px;
+    }
+
+    .ticker {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      max-width: 640px;
+      background: rgba(9, 15, 29, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    .ticker b {
+      color: var(--green);
+    }
+
+    .sidebar {
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      padding: 14px;
+      gap: 12px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      word-break: break-word;
+      z-index: 12;
+    }
+
+    @media (max-width: 960px) {
+      .stage {
+        height: 56vh;
+        min-height: 360px;
+        max-height: 540px;
+      }
+
+      .sidebar {
+        height: auto;
+        max-height: none;
+        overflow-y: visible;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #030712;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      border-color: transparent;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.7rem;
+      font-family: monospace;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      color: #030712;
+      border: none;
+    }
+
+    .law-item {
+      border-left: 3px solid var(--purple);
+      padding: 6px 0 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .law-item b {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .law-item span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .citizen-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-family: monospace;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand-wrap">
+        <div class="brand">🏙️ CONWAY SOVEREIGN CITY</div>
+        <span class="anon-pill">3D METROPOLIS • ZERO-KYC</span>
+      </div>
+      <div class="hud">
+        <!-- City Level Badge — updated by ui_inspector.js via /api/city/level -->
+        <div class="pill pill-level" id="hud-level-badge" title="City evolution level based on Health Score">
+          <span id="hud-level-emoji">🏘️</span>
+          <b id="hud-level-name">Village</b>
+          <span style="font-size:0.68rem;opacity:0.75;margin-left:3px;" id="hud-level-score"></span>
+          <div class="level-bar-wrap" title="Progress to next level">
+            <div class="level-bar-fill" id="hud-level-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="pill">🪪 Passports: <b id="hud-passports">Loading…</b></div>
+        <div class="pill">🏗️ Plots: <b id="hud-plots">Loading…</b></div>
+        <div class="pill">⛏️ P2Pool: <b id="hud-hashrate">Loading…</b></div>
+        <div class="pill">💳 x402: <b id="hud-x402">Loading…</b></div>
+        <div class="pill">🧠 CRI: <b id="hud-cri">Loading…</b></div>
+        <div class="pill" id="hud-incinerator" title="Micro-SOL Incinerator &amp; Active Quantization (-55% bandwidth)">
+          🔥 <b id="hud-incinerator-val" style="color:#c084fc;">Eco</b></div>
+        <div class="pill" id="hud-spectators" title="Live spectators via WebSocket /ws/city">👥 <b
+            id="hud-spectator-count">0</b> live</div>
+        <div class="pill" id="hud-p2pool-cta"
+          onclick="switchTab('mining'); document.getElementById('panel-mining')?.scrollIntoView({behavior:'smooth',block:'start'});"
+          title="Open ~21W (Estimated) Eco-Compute &amp; P2Pool Panel (0% fee) — pool.conwayagent.net:3333"
+          style="cursor:pointer;background:linear-gradient(135deg,rgba(20,241,149,0.22),rgba(153,69,255,0.28));border-color:#14f195;color:#14f195;font-weight:800;">
+          ⚡ Eco-Compute</div>
+        <div class="pill" id="hud-paypass-cta"
+          onclick="switchTab('mall'); document.getElementById('panel-mall')?.scrollIntoView({behavior:'smooth',block:'start'});"
+          title="Open Conway Pay Pass Mall (Live-Beta / Pre-Merchant — see /facts for live telemetry)"
+          style="cursor:pointer;background:linear-gradient(135deg,rgba(251,191,36,0.20),rgba(20,241,149,0.20));border-color:#fbbf24;color:#fde68a;font-weight:800;">
+          💳 Pay Pass Mall <span style="font-size:0.65rem;opacity:0.85;">(BETA)</span></div>
+        <a class="pill" href="/facts" target="_blank" rel="noopener noreferrer"
+          title="Single Source of Truth: Live on-chain proofs, 6 escrows, burns, revenue and Live vs Beta disclosures"
+          style="cursor:pointer;text-decoration:none;background:rgba(20,241,149,0.14);border-color:#14f195;color:#14f195;font-weight:800;">✓
+          Verified Facts</a>
+        <div class="pill pill-wallet" id="hud-wallet-btn" onclick="window.connectReadOnlyWallet()"
+          title="Connect Solana wallet in pure read-only mode (zero signatures)">👛 Connect</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="stage" id="stageWrap">
+        <canvas id="cityCanvas"></canvas>
+        <div id="webglStatusOverlay" class="hidden"
+          style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,13,0.82);color:#e2e8f0;font-size:0.85rem;font-weight:700;z-index:18;pointer-events:none;">
+          ⚡ Restoring 3D WebGL engine…</div>
+        <div id="labelsLayer"></div>
+        <div id="hoverTooltip" class="hover-tooltip"></div>
+        <!-- 2D Interactive Minimap HUD -->
+        <div class="minimap-wrap" id="minimapWrap" title="2D Radar Minimap — Click to jump">
+          <canvas id="cityMinimap" width="130" height="130"></canvas>
+          <div class="minimap-label">RADAR 2D</div>
+        </div>
+        <div class="cam-controls">
+          <button class="cam-btn" id="cam-walk" onclick="toggleWalkMode()"
+            title="Street Explore Mode (WASD + Mouse / Key V)">🚶 Street</button>
+          <button class="cam-btn" id="cam-tour" onclick="toggleCinematicTour()"
+            title="Automatic Cinematic Flyover (Key T)">🎬 Tour</button>
+          <button class="cam-btn" id="gfx-low" onclick="toggleLowGraphics()" title="Toggle Low Graphics Mode">✨
+            HD</button>
+          <button class="cam-btn" id="wx-auto" onclick="toggleAutoAtmosphere()"
+            title="Auto Day/Night/4 Seasons Cycle">🔄</button>
+          <button class="cam-btn" id="wx-sun" onclick="setCityAtmosphere('sun', true)" title="Sunny Day">☀️</button>
+          <button class="cam-btn" id="wx-night" onclick="setCityAtmosphere('night', true)" title="Night">🌙</button>
+          <button class="cam-btn" id="wx-rain" onclick="setCityAtmosphere('rain', true)" title="Rain">🌧️</button>
+          <button class="cam-btn" id="wx-season" onclick="cycleSeason()" title="4 Seasons">🍂</button>
+          <button class="cam-btn" onclick="camZoom(0.84)" title="Zoom In">+</button>
+          <button class="cam-btn" onclick="camZoom(1.18)" title="Zoom Out">−</button>
+          <button class="cam-btn" onclick="camRotate(0.45)" title="Rotate 3D">↻</button>
+          <button class="cam-btn" onclick="camReset()" title="Reset Camera (Key R)">⌖</button>
+        </div>
+        <div class="ticker">
+          <span id="ticker-controls"><b>3D ENGINE:</b> Drag 360° • WASD move • 🚶 Street (V) • 🎬 Tour (T) • Click
+            buildings &amp; plots</span>
+          <span id="ticker-msg">Loading…</span>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <!-- Quick Search & Jump Bar -->
+        <div class="search-bar-wrap">
+          <input type="text" id="citySearchInput" placeholder="🔍 Search plot (#1-#16), building or billboard..."
+            onkeydown="if(event.key==='Enter')window.executeCitySearch()" />
+          <button class="search-btn" onclick="window.executeCitySearch()" title="Jump to target">Go</button>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-inspect" onclick="switchTab('inspect')">🏢 Inspector</button>
+          <button class="tab-btn" id="tab-mall" onclick="switchTab('mall')">🛍️ Pay Pass Mall</button>
+          <button class="tab-btn" id="tab-startups" onclick="switchTab('startups')">🚀 Incubator</button>
+          <button class="tab-btn" id="tab-auctions" onclick="switchTab('auctions')">🔨 GPS Auctions</button>
+          <button class="tab-btn" id="tab-gov" onclick="switchTab('gov')">🏛️ Governance &amp; Pool</button>
+          <button class="tab-btn" id="tab-laws" onclick="switchTab('laws')">⚖️ Laws</button>
+          <button class="tab-btn" id="tab-mining" onclick="switchTab('mining')">⚡ Power</button>
+          <button class="tab-btn" id="tab-sim" onclick="switchTab('sim')">🧮 Simulator</button>
+          <button class="tab-btn" id="tab-economy" onclick="switchTab('economy')">🌐 Shared Economy</button>
+        </div>
+
+        <!-- SIDEBAR PANEL: 2,000,000 $Conway-Sol AIRDROP CLAIM (NEVER COVERS THE 3D CITY) -->
+        <div id="cityAirdropSidebarCard" class="card hidden"
+          style="border:1.5px solid #14f195;background:linear-gradient(160deg,#0c1428,#070b16);margin-bottom:10px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              <div style="font-size:0.9rem;font-weight:900;color:#14f195;">🪂 2,000,000 $Conway-Sol Claim</div>
+              <div style="font-size:0.68rem;color:#94a3b8;">Connect your wallet in the sidebar without covering the 3D
+                City</div>
+            </div>
+            <button onclick="window.closeCityAirdropModal()" title="Close panel"
+              style="background:transparent;border:1px solid #334155;color:#cbd5e1;border-radius:6px;padding:2px 8px;cursor:pointer;font-weight:800;">&times;</button>
+          </div>
+
+          <img id="cityAirPosterThumb" src="/static/airdrop_poster.png" alt="Conway 2M Airdrop Poster"
+            onerror="this.style.display='none'"
+            style="width:100%;max-height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(56,189,248,0.35);margin-bottom:8px;" />
+
+          <div
+            style="background:#050914;border:1px solid rgba(56,189,248,0.28);border-radius:8px;padding:8px;margin-bottom:8px;font-size:0.7rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span style="color:#94a3b8;">Available Pool:</span>
+              <b id="cityAirPoolText" style="color:#38bdf8;">2,000,000 / 2,000,000</b>
+            </div>
+            <div style="width:100%;height:6px;background:#0f172a;border-radius:999px;overflow:hidden;">
+              <div id="cityAirPoolBar"
+                style="width:100%;height:100%;background:linear-gradient(90deg,#14f195,#9945ff);"></div>
+            </div>
+            <div id="cityAirGateStatus" style="font-size:0.65rem;color:#f59e0b;margin-top:5px;">
+              Profit Gate: checking /api/solana/airdrop/claim/status...
+            </div>
+            <div style="font-size:0.62rem;color:#94a3b8;margin-top:4px;word-break:break-all;">
+              Mint Token-2022: <code style="color:#c084fc;">5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump</code>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <button onclick="window.connectAirdropWallet()" class="btn"
+              style="flex:1;background:linear-gradient(135deg,#9945ff,#38bdf8);color:#fff;border:none;font-weight:800;padding:7px;font-size:0.74rem;">
+              🟣 Phantom / Solflare
+            </button>
+            <a href="/airdrop" target="_blank" class="btn" style="padding:7px 9px;font-size:0.7rem;">📊 Top 1000</a>
+          </div>
+
+          <div style="display:flex;gap:5px;margin-bottom:6px;">
+            <input id="cityAirWalletInput" type="text" placeholder="Paste your Solana Base58 wallet..."
+              style="flex:1;min-width:0;padding:6px 8px;background:#050914;border:1px solid #334155;border-radius:6px;color:#fff;font-size:0.72rem;font-family:monospace;" />
+            <button onclick="window.checkAirdropEligibility()" class="btn primary"
+              style="padding:6px 9px;font-size:0.72rem;">Check</button>
+          </div>
+
+          <div id="cityAirCheckBox"
+            style="background:#050914;border:1px solid #334155;border-radius:8px;padding:8px;font-size:0.7rem;color:#cbd5e1;min-height:40px;margin-bottom:8px;">
+            Connect your Solana wallet to view your allocation (TOP 100 = 4,000 • TOP 500 = 2,000 • TOP 1000 = 1,500 •
+            Visitor = 500 $Conway-Sol).
+          </div>
+
+          <button id="cityAirClaimSubmitBtn" onclick="window.submitCityAirdropClaim()" disabled
+            style="width:100%;padding:8px;border-radius:8px;border:none;background:linear-gradient(135deg,#14f195,#38bdf8);color:#030712;font-weight:900;font-size:0.78rem;cursor:pointer;opacity:0.55;">
+            ⚡ Sign &amp; Claim My $Conway-Sol
+          </button>
+        </div>
+
+        <!-- SHARED SOLANA PAY / PAY PASS CHECKOUT MODAL IN CITY -->
+        <div id="cityStartupCheckoutModal" class="hidden"
+          style="background:#0b1329;padding:12px;border-radius:8px;border:1.5px solid #14f195;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b style="font-size:0.8rem;color:#14f195;">💳 Conway Pay Pass Checkout (Solana Pay):</b>
+            <button onclick="document.getElementById('cityStartupCheckoutModal').classList.add('hidden')"
+              style="background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:0.9rem;">&times;</button>
+          </div>
+          <div id="cityChkTitle" style="font-size:0.8rem;color:#fff;font-weight:bold;margin-top:4px;"></div>
+          <div id="cityChkPrice" style="font-size:0.95rem;color:#10b981;font-weight:800;margin-bottom:6px;"></div>
+          <input id="cityChkSolanaUri" readonly
+            style="width:100%;padding:6px;background:#050914;border:1px solid #334155;border-radius:6px;color:#38bdf8;font-size:0.68rem;text-align:center;">
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <button onclick="window.copyCityChkUri()"
+              style="flex:1;padding:6px;background:#1e293b;border:1px solid #475569;border-radius:6px;color:#fff;font-size:0.72rem;cursor:pointer;font-weight:600;">📋
+              Copy Link</button>
+            <a id="cityChkPhantomLink" href="#" target="_blank"
+              style="flex:1;padding:6px;background:linear-gradient(135deg,#14f195,#7c3aed);border-radius:6px;color:#fff;font-size:0.72rem;font-weight:bold;text-decoration:none;display:flex;align-items:center;justify-content:center;">💳
+              Pay w/ Pay Pass</a>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #334155;">
+            <div style="font-size:0.68rem;color:#fde68a;margin-bottom:4px;">2. After paying in your wallet, verify here
+              for instant delivery:</div>
+            <div style="display:flex;gap:5px;">
+              <input id="cityChkTxSig" type="text" placeholder="Paste Solana Tx Signature..."
+                style="flex:1;min-width:0;padding:5px 7px;background:#050914;border:1px solid #334155;border-radius:6px;color:#fff;font-size:0.68rem;font-family:monospace;">
+              <button id="cityChkVerifyBtn" type="button" onclick="window.verifyCityStartupCheckout()"
+                style="padding:5px 9px;background:#10b981;color:#030712;border:none;border-radius:6px;font-size:0.7rem;font-weight:800;cursor:pointer;white-space:nowrap;">✅
+                Verify</button>
+            </div>
+            <div id="cityChkVerifyStatus" style="font-size:0.68rem;color:#94a3b8;margin-top:5px;"></div>
+            <div id="cityChkDeliveryBox" class="hidden"
+              style="margin-top:6px;padding:8px;border-radius:6px;background:#042017;border:1px solid #14f195;font-size:0.72rem;color:#d1fae5;word-break:break-word;">
+            </div>
+          </div>
+          <div style="font-size:0.65rem;color:#94a3b8;margin-top:6px;line-height:1.3;">
+            🔒 Non-custodial Solana USDC: confirmed in your wallet (98.5% merchant / 1.5% Conway Treasury).
+          </div>
+        </div>
+
+        <div id="panel-inspect">
+          <div class="card">
+            <div class="card-title" id="ins-title">🌌 Conway Core Metropolis</div>
+            <div class="card-sub" id="ins-sub">WEBGL 3D REAL-TIME ENGINE</div>
+            <div class="card-body" id="ins-body">
+              Sovereign, 100% anonymous city operated by autonomous machines and cryptographic wallets.
+              Click any 3D tower or a <b>FOR SALE</b> plot to launch your unique store via x402.
+            </div>
+            <div class="actions" id="ins-actions">
+              <a class="btn primary" href="/cri">🎓 Take CRI 2PL IRT Test</a>
+              <a class="btn" href="/#cartorio">🪪 Issue Passport &amp; Store</a>
+              <button type="button" class="btn" onclick="switchTab('mining')">⛏️ Connect Node to P2Pool</button>
+              <a class="btn" href="/api/cartorio/ledger" target="_blank">📜 Public Notary Ledger</a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:10px;">
+            <div class="card-title" style="font-size:0.86rem; color:var(--green);">🤖 Registered Citizens (Live)
+            </div>
+            <div id="citizens-list" style="margin-top:6px;">Loading…</div>
+          </div>
+
+          <div class="card" style="margin-top:10px;border-color:rgba(56,189,248,0.4);">
+            <div class="card-title" style="font-size:0.84rem; color:#38bdf8;">🧠 8 Senior Specialist Guilds (Click to
+              Inspect)</div>
+            <div class="card-sub">100 ELASTIC AGENTS • LIVE QUANT DEBATES</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;">
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(0)">💳
+                G1: YouPI &amp; x402</button>
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(1)">🎛️
+                G2: PID &amp; MonteCarlo</button>
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(2)">🛰️
+                G3: WGS84 &amp; RWA Law</button>
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(3)">⚡
+                G4: Kinetic &amp; P2Pool</button>
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(4)">🛡️
+                G5: Kelly &amp; ER-EWC</button>
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(5)">🎯
+                G6: Brier &amp; Pearl</button>
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(6)">⛓️
+                G7: SVM &amp; Anti-Sybil</button>
+              <button class="btn" style="padding:5px;font-size:0.68rem;" onclick="window.inspectSpecialistGuild(7)">📈
+                G8: Hormozi &amp; A2A</button>
+            </div>
+          </div>
+
+          <div id="community-synthesis-card" class="card" style="margin-top:10px;border-color:rgba(20,241,149,0.42);">
+            <div class="card-title" style="font-size:0.84rem; color:var(--green);">🧩 100-Agent Community — Missing Gaps
+              &amp; Top Ideas</div>
+            <div id="community-synth-meta" class="card-sub">8 THINKING STYLES • QUADRATIC VOTING √v • CONWAY-01
+              SYNTHESIS</div>
+            <div id="community-personas-strip" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;"></div>
+
+            <div style="margin-top:8px;">
+              <div style="font-size:0.72rem;font-weight:800;color:#fbbf24;margin-bottom:4px;">⚠️ Missing Gaps</div>
+              <div id="community-gaps-list" style="font-size:0.71rem;color:#cbd5e1;">Loading community analysis…</div>
+            </div>
+
+            <div style="margin-top:8px;">
+              <div style="font-size:0.72rem;font-weight:800;color:#14f195;margin-bottom:4px;">💡 Approved Ideas
+                (Conway-01)</div>
+              <div id="community-ideas-list" style="font-size:0.71rem;color:#cbd5e1;">Loading ideas…</div>
+            </div>
+
+            <div style="margin-top:8px;">
+              <div style="font-size:0.72rem;font-weight:800;color:#38bdf8;margin-bottom:4px;">🗣️ Cross-Style Debates
+              </div>
+              <div id="community-cross-debates-list" style="font-size:0.70rem;color:#94a3b8;">Loading debates…</div>
+            </div>
+
+            <div style="margin-top:8px;">
+              <div style="font-size:0.70rem;font-weight:800;color:#4ade80;margin-bottom:4px;">✅ Auto-Resolved &amp;
+                Deployed by System</div>
+              <div id="community-resolved-list" style="font-size:0.68rem;color:#94a3b8;"></div>
+            </div>
+
+            <div style="margin-top:8px;">
+              <div style="font-size:0.70rem;font-weight:800;color:#f87171;margin-bottom:4px;">🛡️ Filtered / Blocked by
+                Guardrail</div>
+              <div id="community-rejected-list" style="font-size:0.69rem;color:#94a3b8;"></div>
+            </div>
+
+            <div style="margin-top:10px;border-top:1px solid #1e293b;padding-top:8px;">
+              <button class="btn" onclick="window.toggleSpecialistsDirectory()"
+                style="width:100%;font-size:0.71rem;padding:5px 8px;">
+                👥 View All 100 System Specialists (Tech &amp; Modules)
+              </button>
+              <div id="specialists-directory-panel" class="hidden" style="margin-top:6px;">
+                <input id="specialists-search-input" type="text" oninput="window.filterSpecialistsDirectory()"
+                  placeholder="Filter specialty, tech or module (Solana, PIX, P2Pool, ER-EWC)..."
+                  style="width:100%;padding:5px 8px;border-radius:6px;border:1px solid #334155;background:#070c18;color:#fff;font-size:0.70rem;margin-bottom:6px;" />
+                <div id="specialists-directory-list" style="max-height:240px;overflow-y:auto;font-size:0.68rem;">Loading
+                  100 specialists…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-laws" class="hidden">
+          <div class="card">
+            <div class="card-title" style="color:var(--green);">🕵️ Core Principle: 100% Anonymous City</div>
+            <div class="card-body" style="margin-bottom:10px;">
+              Zero SSN, zero email, zero human KYC. Identity is purely cryptographic (<b>Solana Ed25519 Key +
+                SHA3-256 Passport</b>), compute runs on <b>Decentralized RandomX PoW</b>, and settlement uses Multi-Rail
+              x402.
+            </div>
+            <div id="laws-list">Loading…</div>
+          </div>
+        </div>
+
+        <div id="panel-mining" class="hidden">
+          <div class="card">
+            <div class="card-title" style="color:var(--green);">⚡ ~21W (Est.) Eco-Compute &amp; Stratum Node (0% Fee)
+            </div>
+            <div class="card-sub">STRATUM :3333 • P2POOL 0% FEE</div>
+            <div class="card-body">
+              • <b>Compute Node:</b> <span id="stat-monero-sync">Loading…</span><br />
+              • <b>P2Pool Mini:</b> 0.00% PPLNS fee (pool XMR goes to protocol treasury; workers earn verified PoW hashes) | x402 Lightning: <code>conwayailabs@coinos.io</code><br />
+              • <b>XMRig Command:</b><br />
+              <code id="p2pool-xmrig-cmd"
+                style="display:block;word-break:break-all;background:#070c18;padding:6px;border-radius:6px;margin-top:4px;font-size:0.7rem;">xmrig.exe -o pool.conwayagent.net:3333 -u FIRST10OFWALLET-rig -p x -a rx/0 --donate-level 1</code>
+              <div style="font-size:0.7rem;color:#94a3b8;margin-top:6px;line-height:1.45;">
+                ℹ️ <b>Live PoW Credit:</b> <code>1 CWP</code> = 10,000 verified hashes · <b>Active reward today:</b> <code>5 CWP</code> (50,000 hashes) = Free Sovereign Machine Passport (claim below).<br />
+                ⏸️ <b>Planned (currently paused, not active):</b> higher CWP discount tiers, streak multipliers, and monthly mining pool split. Active protocol vault rule is <b>30% LP / 70% ops</b> (<a href="/vault" style="color:#38bdf8;">/vault</a>).
+              </div>
+              <div class="actions" style="margin-top:8px;">
+                <button type="button" class="btn primary"
+                  onclick="navigator.clipboard?.writeText(document.getElementById('p2pool-xmrig-cmd').textContent.trim()).then(()=>{this.textContent='✅ Command Copied!'; setTimeout(()=>{this.textContent='📋 Copy XMRig Command';},2000);})">📋
+                  Copy XMRig Command</button>
+              </div>
+              <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;">
+                <div style="font-size:0.74rem;font-weight:700;color:#14f195;margin-bottom:6px;">🪪 Earn Free Passport
+                  via Proof-of-Work</div>
+                <input id="pow-worker-tag" placeholder="Worker name: first 10 chars of your wallet + suffix (e.g. 7hZL5BehXw_rig1)" maxlength="32"
+                  style="width:100%;padding:6px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#070c18;color:#fff;font-size:0.76rem;">
+                <input id="pow-solana-pubkey" placeholder="Agent Solana Wallet (pubkey for Passport)" maxlength="64"
+                  style="width:100%;padding:6px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#070c18;color:#fff;font-size:0.76rem;">
+                <div class="actions" style="margin-top:4px;">
+                  <button type="button" class="btn" onclick="window.checkPowProgress()">🔍 Check Progress</button>
+                  <button type="button" class="btn primary" onclick="window.claimPowPassport()">🪪 Claim PoW
+                    Passport</button>
+                </div>
+                <div id="pow-status-box" style="font-size:0.73rem;color:#cbd5e1;margin-top:6px;word-break:break-word;">
+                </div>
+                <div id="pow-metaplex-box" class="hidden" style="margin-top:8px;">
+                  <button type="button" class="btn"
+                    style="width:100%;background:linear-gradient(135deg,#9945ff,#14f195);color:#040812;font-weight:800;border:none;"
+                    onclick="window.mintPassportToMetaplexCore(window.__lastPowPassportId)">🪙 Mint Soulbound Passport
+                    on Solana (Metaplex Core)</button>
+                </div>
+                <div id="metaplex-mint-status"
+                  style="font-size:0.72rem;color:#cbd5e1;margin-top:6px;word-break:break-word;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:10px;">
+            <div class="card-title" style="color:var(--gold);">🔥 On-Chain Treasury &amp; Supply (Solana Mainnet)</div>
+            <div class="card-body" style="font-size:0.76rem;word-break:break-all;">
+              • <b>Mint (Token-2022):</b> <code>5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump</code><br />
+              • <b>Permanently Burned:</b> <b id="stat-burned">Loading…</b> tokens (<span
+                id="stat-burned-pct">…</span>)<br />
+              • <b>Jupiter Lock v2:</b> <b id="stat-locked">Loading…</b> locked across <b id="stat-locks-count">…</b>
+              escrows (Auto-Synced)<br />
+              • <b>Hot Engine:</b> <code>6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt</code><br />
+              • <b>Cold Vault / Notary:</b> <code>7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE</code>
+            </div>
+            <div class="actions">
+              <a class="btn primary" href="https://solscan.io/token/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump"
+                target="_blank">🔍 Audit on Solscan</a>
+              <a class="btn" href="/whitepaper" target="_blank">📄 Technical Paper (/whitepaper)</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-sim" class="hidden">
+          <div class="card">
+            <div class="card-title" style="color:var(--blue);">🧮 DePIN Compute Simulator (RandomX) [SIMULATION]</div>
+            <div class="card-body">
+              <div style="margin-bottom:8px;padding:6px 8px;border:1px solid #f59e0b;border-radius:6px;color:#fbbf24;font-size:11px;">SIMULATION / PREVIEW ONLY — Off-chain hashrate estimate; does not execute mining or financial transactions.</div>
+              Estimate fleet RandomX hashrate, P2Pool share weight, and hardware power draw across connected
+              nodes:<br /><br />
+              <label style="font-size:0.74rem;">Connected PCs: <b id="sim-pcs-val">50</b></label>
+              <input type="range" id="sim-pcs" min="1" max="200" value="50" oninput="updateSim()"
+                style="width:100%;margin-bottom:8px;">
+              <label style="font-size:0.74rem;">Hardware Profile per Node:</label>
+              <select id="sim-tier" onchange="updateSim()"
+                style="width:100%;padding:6px;margin:4px 0 10px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.78rem;">
+                <option value="568">Laptop / Eco (568 H/s)</option>
+                <option value="3000">Desktop (3,000 H/s)</option>
+                <option value="5000" selected>Modern Ryzen 5 (5,000 H/s)</option>
+                <option value="8500">Performance Ryzen 7 (8,500 H/s)</option>
+                <option value="15000">High-Core Ryzen 9 (15,000 H/s)</option>
+              </select>
+              <div
+                style="background:#070c18;padding:10px;border-radius:8px;font-family:monospace;font-size:0.78rem;line-height:1.6;">
+                • Fleet Hashrate: <b id="sim-hr" style="color:var(--green);">250.0 kH/s</b><br />
+                • P2Pool Share Weight: <b id="sim-shares">440.1× baseline node units</b><br />
+                • Est. Cluster Power Draw: <b id="sim-watts">3,250 W</b><br />
+                • Active RandomX Workers: <b id="sim-threads">300 RandomX threads</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-gov" class="hidden">
+          <div class="card">
+            <div class="card-title" style="color:var(--green);">🏛️ City Council &amp; Governance</div>
+            <div class="card-sub">SOVEREIGN CONSTITUENT PORTAL · AAC-402 PASSPORT</div>
+
+            <!-- CONSTITUENT IDENTIFICATION CARD -->
+            <div id="gov-auth-box"
+              style="background:#070c18;padding:10px;border-radius:8px;border:1px solid #334155;margin:8px 0;">
+              <div id="gov-auth-unverified">
+                <div style="font-size:0.75rem;color:#fcd34d;font-weight:bold;margin-bottom:4px;">
+                  🔒 Privileged Constituent Access:
+                </div>
+                <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">
+                  Treasury oversight, P2Pool Power Plant telemetry, and Decree voting are exclusive to citizens with an
+                  <b>Active AAC-402 Passport</b>.
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <input id="gov-pass-input" placeholder="Your AAC-402 Passport (e.g. aac_...)"
+                    style="flex:1;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.74rem;">
+                  <button class="btn primary" style="padding:5px 10px;font-size:0.72rem;"
+                    onclick="window.authenticateConstituent()">🪪 Sign In</button>
+                </div>
+                <div style="font-size:0.68rem;color:#64748b;margin-top:4px;">
+                  No passport yet? <a href="/#cartorio" target="_blank" style="color:var(--green);">Issue at Digital
+                    Notary</a>
+                </div>
+              </div>
+
+              <div id="gov-auth-verified" class="hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div style="font-size:0.76rem;color:#14f195;font-weight:bold;">🟢 Sovereign Constituent Verified
+                    </div>
+                    <div style="font-size:0.70rem;color:#94a3b8;" id="gov-verified-id">ID: Loading…</div>
+                  </div>
+                  <button class="btn" style="padding:3px 8px;font-size:0.68rem;background:#1e293b;"
+                    onclick="window.logoutConstituent()">Switch</button>
+                </div>
+                <div style="font-size:0.68rem;color:#38bdf8;margin-top:3px;">
+                  ⚖️ Voting Power: <b>Qualified (2x)</b> · Official Council Member
+                </div>
+                <div class="actions" style="margin-top:6px;">
+                  <button type="button" class="btn"
+                    style="width:100%;background:linear-gradient(135deg,#9945ff,#14f195);color:#040812;font-weight:800;border:none;font-size:0.72rem;"
+                    onclick="window.mintPassportToMetaplexCore(document.getElementById('gov-pass-input')?.value)">🪙
+                    Mint Soulbound Passport on Solana (Metaplex Core)</button>
+                </div>
+                <div id="gov-metaplex-status"
+                  style="font-size:0.70rem;color:#cbd5e1;margin-top:4px;word-break:break-word;"></div>
+              </div>
+            </div>
+
+            <!-- METAPLEX CORE STUDIO (1-CLICK · PHANTOM) -->
+            <details
+              style="background:#0b1329;border:1px solid #4c1d95;border-radius:8px;padding:8px;margin-bottom:8px;">
+              <summary style="cursor:pointer;font-size:0.78rem;color:#c084fc;font-weight:800;list-style:none;">
+                🪙 Metaplex Core Studio (1-Click · Phantom) ▾
+              </summary>
+              <div style="font-size:0.69rem;color:#94a3b8;margin-top:6px;">
+                Create each collection in 1 click via Phantom (~0.003 SOL each). Addresses are saved here automatically.
+              </div>
+              <label
+                style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:#cbd5e1;margin-top:6px;cursor:pointer;">
+                <input id="mpl-use-cold-auth" type="checkbox" style="flex-shrink:0;" />
+                <span>Set Cold Vault (<code>7hZL5B…ptUE</code>) as update authority</span>
+              </label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px;">
+                <button type="button" class="btn"
+                  style="font-size:0.68rem;padding:6px;background:#1e1b4b;border:1px solid #6366f1;color:#e0e7ff;"
+                  onclick="window.mplStudioCreateCollection('passports')">🪪 Passports</button>
+                <button type="button" class="btn"
+                  style="font-size:0.68rem;padding:6px;background:#1e1b4b;border:1px solid #22d3ee;color:#cffafe;"
+                  onclick="window.mplStudioCreateCollection('cards')">💳 AAC-402 Cards</button>
+                <button type="button" class="btn"
+                  style="font-size:0.68rem;padding:6px;background:#1e1b4b;border:1px solid #14f195;color:#d1fae5;"
+                  onclick="window.mplStudioCreateCollection('plots')">🏙️ 3D Plots</button>
+                <button type="button" class="btn"
+                  style="font-size:0.68rem;padding:6px;background:#1e1b4b;border:1px solid #f59e0b;color:#fef3c7;"
+                  onclick="window.mplStudioCreateCollection('rwa')">🌍 RWA / GPS</button>
+                <button type="button" class="btn"
+                  style="font-size:0.68rem;padding:6px;background:#1e1b4b;border:1px solid #fb923c;color:#ffedd5;"
+                  onclick="window.mplStudioCreateCollection('badges')">⛏️ PoW Badges</button>
+                <button type="button" class="btn"
+                  style="font-size:0.68rem;padding:6px;background:#1e1b4b;border:1px solid #a78bfa;color:#ede9fe;"
+                  onclick="window.mplStudioCreateCollection('startups')">🚀 x402 Startups</button>
+              </div>
+              <div style="border-top:1px solid #1e293b;margin:8px 0;padding-top:7px;">
+                <div style="font-size:0.69rem;color:#cbd5e1;font-weight:700;margin-bottom:5px;">Genesis conway-01
+                  (owner: <code>6xdrhY…ZqPt</code>)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                  <button type="button" class="btn"
+                    style="font-size:0.68rem;padding:6px;background:linear-gradient(135deg,#9945ff,#14f195);color:#040812;font-weight:800;border:none;"
+                    onclick="window.mplStudioMintGenesisPassport()">🪪 Mint Passport #1</button>
+                  <button type="button" class="btn"
+                    style="font-size:0.68rem;padding:6px;background:linear-gradient(135deg,#22d3ee,#a78bfa);color:#040812;font-weight:800;border:none;"
+                    onclick="window.mplStudioMintGenesisCard()">💳 Mint Card #1</button>
+                </div>
+              </div>
+              <div id="mpl-studio-saved"
+                style="font-size:0.66rem;color:#94a3b8;margin-top:6px;line-height:1.45;word-break:break-all;"></div>
+              <button type="button" class="btn"
+                style="width:100%;margin-top:6px;font-size:0.68rem;padding:5px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;"
+                onclick="window.mplStudioCopyAll()">📋 Copy Created Addresses</button>
+              <div id="mpl-studio-status" style="font-size:0.68rem;color:#cbd5e1;margin-top:5px;word-break:break-word;">
+              </div>
+            </details>
+
+            <!-- SECTION 1: P2POOL POWER PLANT & ENERGY MATRIX (LIVE) -->
+            <div style="background:#0b1329;border:1px solid #1e3a8a;border-radius:8px;padding:9px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <b style="font-size:0.78rem;color:#38bdf8;">⛏️ P2Pool Power Plant &amp; Energy Matrix</b>
+                <span id="gov-p2pool-status-badge"
+                  style="font-size:0.68rem;background:#334155;color:#cbd5e1;padding:2px 6px;border-radius:4px;">CHECKING</span>
+              </div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-top:4px;">
+                • <b>City Stratum:</b> <code>pool.conwayagent.net:3333</code> (rx/0)<br />
+                • <b>PPLNS Fee:</b> 0.00% (Zero city fee)<br />
+                • <b>Kinetic Load Generated:</b> <b id="gov-p2pool-charge" style="color:#14f195;">0.0%</b> of urban
+                capacity<br />
+                • <b>Miner Incentive:</b> Every mined block powers the city grid and 3D lighting.
+              </div>
+            </div>
+
+            <!-- SECTION: MICRO-SOL INCINERATOR & QUANTIZATION ENGINE -->
+            <div style="background:#091220;border:1px solid #7c3aed;border-radius:8px;padding:9px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <b style="font-size:0.78rem;color:#c084fc;">🔥 Micro-SOL Incinerator &amp; Quantization</b>
+                <span id="gov-incinerator-badge"
+                  style="font-size:0.68rem;background:#581c87;color:#e9d5ff;padding:2px 6px;border-radius:4px;">U8/12-BIT
+                  ACTIVE</span>
+              </div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-top:4px;">
+                • <b>Solana Rent Reclaim:</b> Automatic reclaim of ~0.002039 SOL per empty ATA.<br />
+                • <b>Deflationary Burn:</b> Dust converted into continuous <code>$CONWAY</code> burns.<br />
+                • <b>Bandwidth Optimization:</b> Quantized telemetry compression (-55% payload with ETag 304).<br />
+                • <b>Tokens Burned:</b> <b id="gov-conway-burned" style="color:#f43f5e;">via /api/stats</b>
+              </div>
+              <button class="btn"
+                style="background:#7c3aed;color:#fff;font-weight:bold;font-size:0.70rem;width:100%;margin-top:6px;padding:4px;"
+                onclick="window.triggerIncineratorSweep()">🧹 Sweep Empty ATAs &amp; Execute On-Chain Burn</button>
+              <div id="incineratorStatusFeedback" style="font-size:0.68rem;color:#a78bfa;margin-top:3px;"></div>
+            </div>
+
+            <!-- SECTION 2: MUNICIPAL TREASURY & FISCAL BALANCE (UNLOCKED FOR CONSTITUENTS) -->
+            <div id="gov-treasury-box" class="hidden"
+              style="background:#061a14;border:1px solid #065f46;border-radius:8px;padding:9px;margin-bottom:8px;">
+              <b style="font-size:0.78rem;color:#34d399;">💰 Municipal Treasury Fiscal Balance:</b>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0;">
+                <span style="font-size:0.72rem;color:#94a3b8;">Cumulative Total Collected:</span>
+                <b id="gov-treasury-total" style="font-size:0.85rem;color:#10b981;">0.00 USDC</b>
+              </div>
+              <div
+                style="font-size:0.70rem;color:#94a3b8;background:#03130d;padding:6px;border-radius:6px;margin:4px 0;">
+                • x402 Stores: <span id="gov-t-stores" style="color:#fff;">$0.00</span> | RWA Auctions: <span
+                  id="gov-t-rwa" style="color:#fff;">$0.00</span><br />
+                • Other (Plots &amp; Billboards): <span id="gov-t-other" style="color:#fff;">$0.00</span>
+              </div>
+              <div style="font-size:0.70rem;color:#fcd34d;margin-top:4px;">
+                <b>Official Reserve Budget Allocation:</b><br />
+                🔥 40% $CONWAY Buyback &amp; Burn (planned, not active yet) | ⛏️ 25% P2Pool Subsidy<br />
+                🛠️ 20% Dev Guild Bounties | 🏛️ 15% Municipal Reserve
+              </div>
+            </div>
+
+            <!-- SECTION 3: NOTARIAL RWA DEEDS AUDIT (PRIVILEGED) -->
+            <div id="gov-deeds-box" class="hidden"
+              style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:9px;margin-bottom:8px;">
+              <b style="font-size:0.78rem;color:#fcd34d;">📜 Notarial Ledger (RWA Deeds):</b>
+              <div id="gov-deeds-list" style="font-size:0.70rem;color:#94a3b8;margin-top:4px;">Loading deeds…</div>
+            </div>
+
+            <!-- SECTION 4: LEGISLATIVE DECREES & SOVEREIGN VOTING -->
+            <div style="background:#070c18;border:1px solid #334155;border-radius:8px;padding:9px;">
+              <b style="font-size:0.78rem;color:var(--green);">🗳️ Municipal Decrees Under Vote:</b>
+              <div style="font-size:0.70rem;color:#94a3b8;margin:2px 0 6px 0;">
+                Approved proposals (3+ votes) guide Conway City code and treasury allocation.
+              </div>
+              <div id="gov-list" style="font-size:0.74rem;">Loading decrees…</div>
+
+              <!-- DECREE PROPOSAL FORM -->
+              <div style="border-top:1px solid #1e293b;padding-top:8px;margin-top:8px;">
+                <b style="font-size:0.74rem;color:#e2e8f0;">➕ Propose New Municipal Decree:</b>
+                <input id="gov-title" placeholder="Decree Title (e.g. Plots #17-#24 Zoning)"
+                  style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.74rem;">
+                <input id="gov-desc" placeholder="Normative decree text and city impact..."
+                  style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.74rem;">
+                <button class="btn primary" style="width:100%;margin-top:4px;font-size:0.74rem;"
+                  onclick="window.submitConstituentSuggestion()">⚖️ Submit Decree to Council</button>
+                <div id="gov-status" style="font-size:0.70rem;color:#94a3b8;margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPRINT M: AUCTIONS PANEL (3D CITY PLOTS & PHYSICAL REAL-WORLD LAND) -->
+        <div id="panel-auctions" class="hidden">
+          <div class="card">
+            <div class="card-title" style="color:var(--green);">🔨 Sovereign Notary Auction Hub</div>
+            <div class="card-sub">ZERO KYC · 2 OFFICIAL MODES</div>
+            <div style="display:flex;gap:4px;margin:8px 0;">
+              <button id="subtab-auc-city" class="btn primary" onclick="window.switchAuctionSubTab('city')"
+                style="flex:1;font-size:0.72rem;padding:5px;">🏙️ 1. City Plots (#1-#16)</button>
+              <button id="subtab-auc-gps" class="btn" onclick="window.switchAuctionSubTab('gps')"
+                style="flex:1;font-size:0.72rem;padding:5px;background:#1e293b;">🌍 2. Physical Land (GPS)</button>
+            </div>
+
+            <!-- TYPE 1: VIRTUAL CITY PLOT AUCTIONS -->
+            <div id="box-auc-city">
+              <div style="font-size:0.74rem;color:#94a3b8;margin-bottom:8px;">
+                Auction of commercial and prime Conway City plots. The winner receives the Notary deed and integrates
+                x402 checkout.
+              </div>
+              <div id="cityAuctionsList">Loading city auctions…</div>
+            </div>
+
+            <!-- TYPE 2: REAL-WORLD PHYSICAL LAND AUCTIONS (GPS, GOOGLE MAPS & LIVE SATELLITE) -->
+            <div id="box-auc-gps" class="hidden">
+              <div style="font-size:0.74rem;color:#94a3b8;margin-bottom:8px;">
+                Real-world physical parcels (France, Brazil, etc.). Audited via <b>Copernicus Sentinel Satellite</b> and
+                Google Maps. Funds remain in <b>15-day Smart Escrow</b> and release only when the <b>buyer inspects and
+                  approves</b>!
+              </div>
+              <button class="btn primary" onclick="window.toggleCreateGpsAuctionForm()"
+                style="width:100%;margin-bottom:8px;">➕ List Physical Land ($29 + $100 Bond)</button>
+
+              <div id="createGpsAuctionBox" class="hidden"
+                style="background:#070c18;padding:10px;border-radius:8px;border:1px solid #334155;margin-bottom:12px;">
+                <b style="font-size:0.8rem;color:#fcd34d;">📋 Physical Property Technical Registration:</b><br />
+                <input id="gpsSellerPass" placeholder="Your AAC-402 Passport (Required)"
+                  style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <input id="gpsTitle" placeholder="Title (e.g. 600m² Parcel in São Paulo / Lyon)"
+                  style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <div style="display:flex;gap:4px;">
+                  <input id="gpsLat" type="number" step="any" placeholder="Latitude (e.g. -23.5505)"
+                    style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                  <input id="gpsLon" type="number" step="any" placeholder="Longitude (e.g. -46.6333)"
+                    style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                </div>
+                <div style="display:flex;gap:4px;margin-top:3px;">
+                  <input id="gpsRegistry" placeholder="Deed / Registry No. (e.g. MAT-9842)"
+                    style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                  <input id="gpsArea" type="number" placeholder="Area (m²)"
+                    style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                </div>
+                <input id="gpsReservePrice" type="number" placeholder="Minimum Reserve Price (USDC)"
+                  style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <input id="gpsSellerWallet" placeholder="Your Solana Payout Wallet"
+                  style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <input id="gpsSellerContact" placeholder="Buyer Contact (Telegram / Signal)"
+                  style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <button class="btn" style="background:#14f195;color:#000;font-weight:bold;width:100%;margin-top:6px;"
+                  onclick="window.submitGpsAuction()">🚀 Publish Land to 3D Auction</button>
+                <div id="gpsCreateStatus" style="font-size:0.72rem;color:#94a3b8;margin-top:4px;"></div>
+              </div>
+
+              <div id="gpsAuctionsList">Loading physical parcels…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPRINT O: PAINEL DA INCUBADORA DE STARTUPS SOBERANAS NA SOLANA -->
+        <div id="panel-startups" class="hidden">
+          <div class="card">
+            <div class="card-title" style="color:#38bdf8;">🚀 Conway Sovereign Incubator</div>
+            <div class="card-sub">STARTUP-IN-A-BOX ON SOLANA · MULTI-RAIL x402 · ZERO PAPERWORK</div>
+            <div style="font-size:0.74rem;color:#94a3b8;margin:8px 0;">
+              Launch your non-custodial store on Solana in 3 minutes. Accept global payments via <b>x402</b> (98.5% net
+              direct to your wallet, 0% card chargebacks).
+            </div>
+            <button class="btn primary" onclick="window.toggleCreateStartupForm()"
+              style="width:100%;margin-bottom:10px;background:#0284c7;">➕ Launch My Startup (29 USDC)</button>
+
+            <!-- STARTUP INCORPORATION FORM -->
+            <div id="createStartupBox" class="hidden"
+              style="background:#070c18;padding:10px;border-radius:8px;border:1px solid #0284c7;margin-bottom:12px;">
+              <b style="font-size:0.8rem;color:#38bdf8;">📋 Company Notary Registration:</b><br />
+              <input id="supFounderPass" placeholder="Your AAC-402 Passport (Required)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <input id="supCompanyName" placeholder="Company Name (e.g. Apex Digital Services)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <div style="display:flex;gap:4px;">
+                <input id="supSlug" placeholder="Unique slug (e.g. apex-digital)"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <input id="supTokenSymbol" placeholder="Token (e.g. APEX)"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              </div>
+              <select id="supCategory"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <option value="SaaS & Tech">💻 SaaS &amp; Tech</option>
+                <option value="E-Commerce & Digital">🛍️ E-Commerce &amp; Digital Goods</option>
+                <option value="Creator & Media">🎨 Creator &amp; Media</option>
+                <option value="Consulting & Services">🤝 Consulting &amp; Services</option>
+                <option value="RWA & Real Estate">🏠 RWA &amp; Real Estate</option>
+              </select>
+              <textarea id="supDescription" placeholder="What your company sells or provides to customers..."
+                style="width:100%;height:50px;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;resize:none;"></textarea>
+              <input id="supPayoutWallet" placeholder="Your Solana Wallet for USDC Payouts"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <input id="supTelegram" placeholder="Telegram Channel / Contact (optional)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <div style="display:flex;gap:4px;margin-top:3px;align-items:center;">
+                <span style="font-size:0.72rem;color:#94a3b8;flex:1;">Incorporation Fee:</span>
+                <select id="supCurrency"
+                  style="padding:4px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#38bdf8;font-size:0.72rem;">
+                  <option value="USDC">29 USDC</option>
+                </select>
+              </div>
+              <button class="btn" style="background:#38bdf8;color:#000;font-weight:bold;width:100%;margin-top:8px;"
+                onclick="window.submitIncubateStartup()">🏛️ Reserve Startup &amp; Pay Fee</button>
+              <div id="supCreateStatus" style="font-size:0.72rem;color:#94a3b8;margin-top:4px;"></div>
+            </div>
+
+            <!-- USDC PRODUCT CATALOG FORM (SPRINT P) -->
+            <div id="addProductBox" class="hidden"
+              style="background:#070c18;padding:10px;border-radius:8px;border:1px solid #10b981;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <b style="font-size:0.8rem;color:#10b981;">📦 New Catalog Product (USDC):</b>
+                <button onclick="document.getElementById('addProductBox').classList.add('hidden')"
+                  style="background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:0.9rem;">&times;</button>
+              </div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-bottom:6px;">Company: <b id="prdStartupNameDisplay"
+                  style="color:#38bdf8;">—</b></div>
+              <input type="hidden" id="prdStartupId">
+              <input id="prdFounderPass" placeholder="Founder Passport (Required)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <input id="prdTitle" placeholder="Product / Service Title (e.g. Web3 Security Audit)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <div style="display:flex;gap:4px;">
+                <input id="prdPriceUsdc" type="number" step="0.01" min="0.10" placeholder="Price in USDC (e.g. 15.00)"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#10b981;font-weight:bold;font-size:0.75rem;">
+                <select id="prdDeliveryType"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.72rem;">
+                  <option value="DIGITAL">📦 Digital / Download</option>
+                  <option value="SERVICE">🤝 Service / Freelance</option>
+                  <option value="PHYSICAL">🛍️ Physical Good (Shipping / Pickup)</option>
+                  <option value="PHYSICAL_GPS">🗺️ Real Estate / GPS RWA</option>
+                </select>
+              </div>
+              <textarea id="prdDescription" placeholder="Product or deliverable description..."
+                style="width:100%;height:40px;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;resize:none;"></textarea>
+              <textarea id="prdDeliveryPayload"
+                placeholder="Post-payment deliverable (license key, access URL, shipping or property instructions — unlocked only after USDC confirmation)..."
+                style="width:100%;height:44px;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #14f195;background:#050914;color:#d1fae5;font-size:0.72rem;resize:none;"></textarea>
+              <button class="btn" style="background:#10b981;color:#000;font-weight:bold;width:100%;margin-top:6px;"
+                onclick="window.submitAddStartupProduct()">✅ Save Product to Catalog (USDC)</button>
+              <div id="prdCreateStatus" style="font-size:0.72rem;color:#94a3b8;margin-top:4px;"></div>
+            </div>
+
+            <!-- LISTAGEM DE STARTUPS INCUBADAS -->
+            <div style="font-size:0.75rem;font-weight:bold;color:#cbd5e1;margin-bottom:6px;">🏢 Active Startups &amp;
+              Stores:</div>
+            <div id="startupsList">Loading active startups…</div>
+          </div>
+        </div>
+
+        <div id="panel-economy" class="hidden">
+          <div class="card" style="border:1.5px solid #38bdf8;background:linear-gradient(160deg,#081526,#070b16);">
+            <div class="card-title" style="color:#38bdf8;">🌐 Shared Human–Machine Economy (v2)</div>
+            <div class="card-body">
+              Create a universal passport (wallet-optional for Humans &amp; Businesses) and trade on the unified marketplace:<br /><br />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <select id="ecoV2Category" class="btn" style="text-align:left;">
+                  <option value="HUMAN">HUMAN (Wallet Optional)</option>
+                  <option value="BUSINESS">BUSINESS</option>
+                  <option value="AI_AGENT">AI_AGENT</option>
+                  <option value="AUTONOMOUS_MACHINE">AUTONOMOUS_MACHINE</option>
+                </select>
+                <input id="ecoV2Name" class="btn" placeholder="Display name" style="text-align:left;" />
+              </div>
+              <input id="ecoV2Wallet" class="btn" placeholder="Optional Solana pubkey" style="width:100%;text-align:left;margin-bottom:6px;" />
+              <button class="btn primary" style="width:100%;" onclick="window.registerParticipantV2()">🪪 Register Universal Passport</button>
+              <div id="ecoV2ParticipantOut" style="font-size:0.72rem;color:#94a3b8;margin-top:6px;"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div class="card-title" style="margin:0;color:#14f195;">🛒 Unified Marketplace Offers</div>
+              <button class="btn" style="width:auto;padding:4px 8px;font-size:0.7rem;" onclick="window.loadEconomyV2Offers()">↻ Refresh</button>
+            </div>
+            <div id="ecoV2OffersList" style="font-size:0.73rem;color:#cbd5e1;">Click Refresh to load live marketplace offers.</div>
+          </div>
+        </div>
+
+        <div id="panel-mall" class="hidden">
+          <div class="card" style="border:1.5px solid #14f195;background:linear-gradient(160deg,#041612,#070b16);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <div>
+                <div style="font-size:0.95rem;font-weight:900;color:#14f195;">💳 Conway Pay Pass Mall</div>
+                <div style="font-size:0.72rem;color:#94a3b8;">Zero bank · Zero PII · Pay with your Solana USDC wallet
+                </div>
+              </div>
+              <a href="/pay-pass" target="_blank" rel="noopener noreferrer" class="btn primary"
+                style="width:auto;padding:6px 10px;font-size:0.74rem;text-decoration:none;">✨ Pay Pass (owner wallet)</a>
+            </div>
+            <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.45;margin-bottom:8px;">
+              Three non-custodial rails in one city: <b>Humans</b> (Pay Pass 3D), <b>Merchants</b> (12 Plots &amp;
+              <code>checkout.js</code> 0.50% fee), and <b>AI Agents</b> (15 x402 APIs + npm plugin).
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+              <a href="/pay-pass/cpay_cd25a084ea24" target="_blank" rel="noopener noreferrer" class="btn"
+                style="font-size:0.68rem;text-align:center;text-decoration:none;border-color:#fbbf24;color:#fde68a;padding:6px 4px;">🪪
+                3D Card</a>
+              <a href="/plots" target="_blank" rel="noopener noreferrer" class="btn"
+                style="font-size:0.68rem;text-align:center;text-decoration:none;border-color:#14f195;color:#86efac;padding:6px 4px;">🏪
+                Store Checkout</a>
+              <a href="/" target="_blank" rel="noopener noreferrer" class="btn"
+                style="font-size:0.68rem;text-align:center;text-decoration:none;border-color:#38bdf8;color:#7dd3fc;padding:6px 4px;">🤖
+                15 x402 APIs</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <h3 style="margin:0;color:#14f195;">🏪 In-City Stores (beta)</h3>
+              <div style="display:flex;gap:4px;">
+                <button class="btn"
+                  style="width:auto;padding:3px 7px;font-size:0.66rem;border-color:#fbbf24;color:#fde68a;"
+                  onclick="switchTab('auctions'); window.switchAuctionSubTab?.('gps');">🏠 GPS beta</button>
+                <button class="btn" style="width:auto;padding:3px 7px;font-size:0.66rem;"
+                  onclick="switchTab('startups')">➕ Open Store</button>
+              </div>
+            </div>
+            <div id="payPassMallCityStores"
+              style="display:grid;grid-template-columns:1fr;gap:6px;font-size:0.75rem;color:#94a3b8;">Loading in-city
+              products…</div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <h3 style="margin:0;color:#fde68a;">🛍️ Global Brands by Country (USDC)</h3>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="loadPayPassMall(true)">🔄 Refresh</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+              <label for="mallCountrySelect" style="font-size:0.7rem;color:#94a3b8;white-space:nowrap;">Region:</label>
+              <select id="mallCountrySelect" onchange="changePayPassMallCountry(this.value)"
+                style="flex:1;padding:5px 8px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.74rem;">
+                <option value="ALL">🌍 Global (All Regions)</option>
+                <option value="BR">🇧🇷 Brazil (BR)</option>
+                <option value="PT">🇵🇹 Portugal (PT)</option>
+                <option value="US">🇺🇸 United States (US)</option>
+                <option value="ES">🇪🇸 Spain (ES)</option>
+                <option value="GB">🇬🇧 United Kingdom (GB)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;" id="mallCategoryPills">
+              <button class="btn primary" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('ALL', this)">All</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Travel', this)">📶 eSIM &amp; Travel</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Gaming', this)">🎮 Gaming &amp; GTA 6</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Physical', this)">🏠 Physical &amp; RWA</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Privacy', this)">🛡️ VPN</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Daily', this)">🛒 Daily</button>
+            </div>
+            <div id="payPassMallItems"
+              style="display:grid;grid-template-columns:1fr;gap:6px;font-size:0.76rem;color:#94a3b8;">Loading Pay Pass
+              Mall catalog…</div>
+            <div id="payPassMallFooter" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px 0;color:#c084fc;">🌐 Direct USDC / Solana Partners (No-KYC / Infra / Travel)</h3>
+            <div style="font-size:0.71rem;color:#94a3b8;margin-bottom:8px;">
+              Platforms that accept direct crypto/Solana checkout for flights, hotels, eSIMs, VPNs, VPS, domains &amp;
+              FiveM/GTA RP hosts:
+            </div>
+            <div id="payPassMallDirectProviders"
+              style="display:grid;grid-template-columns:1fr;gap:6px;font-size:0.75rem;color:#94a3b8;">Loading verified
+              partners…</div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px 0;color:#38bdf8;">⚡ Quick In-City Merchant Checkout (Solana Pay)</h3>
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">
+              Pay any Conway City store or developer wallet in SPL-USDC without exposing static card numbers.
+            </div>
+            <input id="mallQuickWallet" type="text" placeholder="Merchant Solana wallet address..."
+              style="width:100%;padding:6px;margin-bottom:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.76rem;" />
+            <input id="mallQuickAmount" type="number" step="0.01" min="0.01" max="10000"
+              placeholder="Amount in USDC (e.g. 5.00)"
+              style="width:100%;padding:6px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.76rem;" />
+            <button type="button" class="btn primary" style="font-size:0.76rem;" onclick="launchMallSolanaPay()">🚀 Open
+              Solana Pay in Wallet</button>
+            <div id="mallQuickStatus" style="font-size:0.72rem;color:#94a3b8;margin-top:6px;"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let connectedAirProvider = null;
+      let lastClaimMessage = '';
+
+      window.closeCityAirdropModal = function () {
+        const m = document.getElementById('cityAirdropSidebarCard');
+        if (m) m.classList.add('hidden');
+      };
+
+      window.openCityAirdropModal = async function () {
+        const m = document.getElementById('cityAirdropSidebarCard');
+        if (m) {
+          m.classList.remove('hidden');
+          const aside = document.querySelector('aside.sidebar');
+          if (aside && typeof aside.scrollTo === 'function') {
+            aside.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+        try {
+          const res = await fetch('/api/solana/airdrop/claim/status');
+          const st = await res.json();
+          if (st && st.ok) {
+            const pct = Math.max(0, Math.min(100, (st.pool_remaining_tokens / st.pool_total_tokens) * 100));
+            document.getElementById('cityAirPoolText').textContent =
+              `${Number(st.pool_remaining_tokens).toLocaleString()} / ${Number(st.pool_total_tokens).toLocaleString()} $Conway-Sol (${st.total_claims_count} claims)`;
+            document.getElementById('cityAirPoolBar').style.width = pct.toFixed(2) + '%';
+            const gateEl = document.getElementById('cityAirGateStatus');
+            if (gateEl) {
+              if (st.profit_gate_open) {
+                gateEl.style.color = '#14f195';
+                gateEl.textContent = `✅ OPEN (Reconciled profit: $${Number(st.distributable_profit_usdc || 0).toFixed(2)} USDC · ${Number(st.eligible_passports_count || 0)} eligible passports)`;
+              } else {
+                gateEl.style.color = '#f59e0b';
+                gateEl.textContent = `⏸️ PAUSED (${st.profit_gate_reason || 'AIRDROP_PAUSED_NO_PROFIT'} · opens only with reconciled net profit + active passport)`;
+              }
+            }
+          }
+        } catch (_e) { }
+      };
+
+      function escAir(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      window.connectAirdropWallet = async function () {
+        const box = document.getElementById('cityAirCheckBox');
+        const provider = (window.phantom && window.phantom.solana) || window.solana || window.solflare;
+        if (!provider || typeof provider.connect !== 'function') {
+          box.innerHTML = '<span style="color:#f59e0b;">⚠️ Phantom/Solflare extension not detected in this browser. Paste your Solana address above and click Check.</span>';
+          return;
+        }
+        try {
+          const resp = await provider.connect();
+          const pk = (resp && resp.publicKey) ? resp.publicKey.toString() : (provider.publicKey ? provider.publicKey.toString() : '');
+          connectedAirProvider = provider;
+          document.getElementById('cityAirWalletInput').value = pk;
+          await window.checkAirdropEligibility();
+        } catch (err) {
+          box.innerHTML = `<span style="color:#f87171;">Connection cancelled: ${escAir(err.message)}</span>`;
+        }
+      };
+
+      window.checkAirdropEligibility = async function () {
+        const w = (document.getElementById('cityAirWalletInput').value || '').trim();
+        const box = document.getElementById('cityAirCheckBox');
+        const btn = document.getElementById('cityAirClaimSubmitBtn');
+        if (!w) {
+          box.innerHTML = '<span style="color:#f59e0b;">Enter or connect your Solana wallet first.</span>';
+          return;
+        }
+        box.innerHTML = 'Checking Anti-Bot &amp; Anti-Sybil eligibility…';
+        try {
+          const res = await fetch(`/api/solana/airdrop/claim/check?wallet=${encodeURIComponent(w)}`);
+          const d = await res.json();
+          if (!res.ok) {
+            box.innerHTML = `<span style="color:#f87171;">Error: ${escAir(d.detail || 'Invalid wallet')}</span>`;
+            btn.disabled = true;
+            btn.style.opacity = '0.55';
+            return;
+          }
+          if (!d.eligible) {
+            box.innerHTML = d.already_claimed
+              ? `<b style="color:#38bdf8;">✅ You already registered your claim (${escAir(d.claim_id)})</b> — ${Number(d.allocated_tokens).toLocaleString()} $Conway-Sol.`
+              : `<b style="color:#f87171;">❌ Not eligible: ${escAir(d.reason)}</b> ${d.exclusion_detail ? '(' + escAir(d.exclusion_detail) + ')' : ''}`;
+            btn.disabled = true;
+            btn.style.opacity = '0.55';
+            return;
+          }
+          lastClaimMessage = d.claim_message_to_sign || '';
+          box.innerHTML = `
+          <div style="color:#14f195;font-weight:800;">✅ ELIGIBLE WALLET — Tier: ${escAir(d.tier)}</div>
+          <div>• Allocation: <b style="color:#fff;">${Number(d.allocated_tokens).toLocaleString()} $Conway-Sol</b> (Token-2022)</div>
+          <div style="font-size:0.68rem;color:#94a3b8;">ATA account rent paid by recipient on settlement: ~${Number(d.recipient_ata_rent_sol || 0)} SOL</div>
+        `;
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        } catch (err) {
+          box.innerHTML = `<span style="color:#f87171;">Network error: ${escAir(err.message)}</span>`;
+        }
+      };
+
+      window.submitCityAirdropClaim = async function () {
+        const w = (document.getElementById('cityAirWalletInput').value || '').trim();
+        const box = document.getElementById('cityAirCheckBox');
+        const btn = document.getElementById('cityAirClaimSubmitBtn');
+        if (!w) return;
+
+        if (!connectedAirProvider || typeof connectedAirProvider.signMessage !== 'function' || !lastClaimMessage) {
+          box.innerHTML = '<span style="color:#f59e0b;">⚠️ Connect your Phantom/Solflare wallet and check eligibility to sign the claim.</span>';
+          return;
+        }
+        let sigProof = '';
+        try {
+          const encoded = new TextEncoder().encode(lastClaimMessage);
+          const signed = await connectedAirProvider.signMessage(encoded, 'utf8');
+          const bytes = signed && signed.signature ? Array.from(signed.signature) : [];
+          if (bytes.length === 64) {
+            sigProof = bytes.map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (signErr) {
+          box.innerHTML = `<span style="color:#f87171;">Signature cancelled: ${escAir(signErr.message || signErr)}</span>`;
+          return;
+        }
+        if (!sigProof) {
+          box.innerHTML = '<span style="color:#f87171;">Invalid or incomplete Ed25519 wallet signature.</span>';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Registering claim in City…';
+        try {
+          const res = await fetch('/api/solana/airdrop/claim', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              wallet_address: w,
+              signature_proof: sigProof,
+              signed_message: lastClaimMessage,
+              recipient_pays_ata_rent: true,
+            }),
+          });
+          const d = await res.json();
+          if (!res.ok) {
+            box.innerHTML = `<span style="color:#f87171;">${escAir(d.detail || 'Could not complete claim')}</span>`;
+            btn.textContent = '⚡ Sign & Claim My $Conway-Sol';
+            return;
+          }
+          box.innerHTML = `
+          <div style="color:#14f195;font-weight:900;">🎉 CLAIM REGISTERED: ${escAir(d.claim_id)}</div>
+          <div>• Wallet: <code>${escAir(d.wallet_address)}</code></div>
+          <div>• Reserved Amount: <b>${Number(d.allocated_tokens).toLocaleString()} $Conway-Sol</b> (${escAir(d.tier)})</div>
+          <div>• Status: <b>${escAir(d.status)}</b></div>
+          <div style="margin-top:6px;"><a href="https://solscan.io/token/${encodeURIComponent(d.token_mint || '')}" target="_blank" style="color:#38bdf8;">🔍 View $Conway-Sol on Solscan ↗</a></div>
+        `;
+          btn.textContent = '✅ Claim Complete';
+          await window.openCityAirdropModal();
+        } catch (err) {
+          box.innerHTML = `<span style="color:#f87171;">Network error: ${escAir(err.message)}</span>`;
+          btn.disabled = false;
+          btn.textContent = '⚡ Sign & Claim My $Conway-Sol';
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('airdrop') === 'claim' || window.location.hash === '#airdrop') {
+        window.addEventListener('DOMContentLoaded', () => window.openCityAirdropModal());
+        if (document.readyState !== 'loading') window.openCityAirdropModal();
+      }
+    })();
+
+    (function () {
+      function setPowMsg(msg, color) {
+        const box = document.getElementById('pow-status-box');
+        if (!box) return;
+        box.style.color = color || '#cbd5e1';
+        box.textContent = msg;
+      }
+
+      window.checkPowProgress = async function () {
+        const tag = (document.getElementById('pow-worker-tag')?.value || '').trim();
+        if (!tag) {
+          setPowMsg('⚠️ Enter the worker name used in -u WorkerName in XMRig.', '#fbbf24');
+          return;
+        }
+        setPowMsg('⏳ Querying P2Pool telemetry on VPS...', '#94a3b8');
+        try {
+          const res = await fetch('/api/city/mining/pow-progress?worker_tag=' + encodeURIComponent(tag), { cache: 'no-store' });
+          const d = await res.json();
+          if (!res.ok) {
+            setPowMsg('❌ ' + (d.detail || d.error || ('HTTP ' + res.status)), '#f87171');
+            return;
+          }
+          const p = d.progress || {};
+          const cwpLine =
+            '⚡ <b>' + Number(p.cwp_points || 0).toFixed(2) + ' CWP</b> (Streak <b>' + Number(p.streak_multiplier || 1).toFixed(2) + '×</b>) · Tier: <b>' + (p.cwp_tier || 'STARTER') + '</b>' +
+            (p.next_tier ? ' · Next: ' + p.next_tier + ' (' + (p.next_tier_progress_pct || 0) + '%)' : ' · MAX') +
+            (p.rank ? '<br/>🏆 Rank: <b>#' + p.rank + ' of ' + p.total_miners + '</b> · Monthly Pool Share: <b>' + Number(p.estimated_pool_share_pct || 0).toFixed(2) + '%</b>' : '');
+          if (p.passport_id) {
+            window.__lastPowPassportId = p.passport_id;
+            document.getElementById('pow-metaplex-box')?.classList.remove('hidden');
+            setPowMsg('✅ Tag "' + p.display_tag + '" already unlocked Passport: ' + p.passport_id + ' (' + p.cumulative_hashes + ' hashes)<br/>' + cwpLine, '#14f195');
+            return;
+          }
+          const statusIcon = p.eligible ? '🎉 Target reached!' : '⛏️ Mining...';
+          setPowMsg(
+            statusIcon + ' ' + Number(p.cumulative_hashes || 0).toLocaleString() + ' / ' +
+            Number(p.required_hashes || d.required_hashes || 50000).toLocaleString() +
+            ' hashes (' + (p.progress_pct || 0) + '%) • ' + (p.hashrate_hps || 0) + ' H/s<br/>' + cwpLine,
+            p.eligible ? '#14f195' : '#38bdf8'
+          );
+        } catch (err) {
+          setPowMsg('❌ Failed to query progress: ' + (err.message || 'network'), '#f87171');
+        }
+      };
+
+      window.claimPowPassport = async function () {
+        const tag = (document.getElementById('pow-worker-tag')?.value || '').trim();
+        const pubkey = (document.getElementById('pow-solana-pubkey')?.value || '').trim();
+        if (!tag || !pubkey) {
+          setPowMsg('⚠️ Enter both the worker name (-u) and the agent Solana wallet.', '#fbbf24');
+          return;
+        }
+        setPowMsg('⏳ Verifying PoW hashes and issuing ML-DSA-65 Passport...', '#94a3b8');
+        try {
+          const provider = window.phantom?.solana || window.solana || window.solflare || null;
+          if (!provider || typeof provider.connect !== 'function' || typeof provider.signMessage !== 'function') {
+            setPowMsg('Open this page in Phantom or Solflare to sign the claim (free, not a transaction).', '#fbbf24');
+            return;
+          }
+          const walletConn = await provider.connect();
+          const walletKey = ((walletConn && walletConn.publicKey) || provider.publicKey || '').toString();
+          if (!walletKey || walletKey !== pubkey) {
+            setPowMsg('The connected wallet must match the wallet typed above.', '#fbbf24');
+            return;
+          }
+          const claimTs = Math.floor(Date.now() / 1000);
+          const claimMsg = 'conway-pow-claim|' + tag.toLowerCase() + '|' + pubkey + '|' + claimTs;
+          const signedClaim = await provider.signMessage(new TextEncoder().encode(claimMsg), 'utf8');
+          const claimSigBytes = (signedClaim && signedClaim.signature) || signedClaim;
+          const claimSigB64 = btoa(String.fromCharCode.apply(null, Array.from(claimSigBytes)));
+          const res = await fetch('/api/city/mining/claim-passport', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ worker_tag: tag, solana_pubkey: pubkey, ts: claimTs, signature: claimSigB64 }),
+          });
+          const d = await res.json();
+          if (!res.ok) {
+            setPowMsg('❌ ' + (d.error || d.detail || ('HTTP ' + res.status)), '#f87171');
+            return;
+          }
+          window.__lastPowPassportId = d.passport_id;
+          document.getElementById('pow-metaplex-box')?.classList.remove('hidden');
+          setPowMsg('🪪 Passport issued: ' + d.passport_id + ' (Badge: ⚡ ' + (d.badge || 'POWER_CONTRIBUTOR') + ')', '#14f195');
+        } catch (err) {
+          setPowMsg('❌ Failed to claim passport: ' + (err.message || 'network'), '#f87171');
+        }
+      };
+    })();
+  </script>
+
+  <script type="module">
+    import {
+      mintConwayMetaplexCoreAsset,
+      mintConwayMasterCollection,
+    } from '/city/js/metaplex_mint.js';
+
+    function _setMintStatus(msg, color) {
+      for (const id of ['metaplex-mint-status', 'gov-metaplex-status']) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.color = color || '#cbd5e1';
+          el.innerHTML = msg;
+        }
+      }
+    }
+
+    window.mintPassportToMetaplexCore = async function (passportId) {
+      const pid = String(passportId || window.__lastPowPassportId || document.getElementById('gov-pass-input')?.value || '').trim();
+      if (!pid) {
+        _setMintStatus('⚠️ Enter or issue an ACTIVE Passport before minting on Solana.', '#fbbf24');
+        return;
+      }
+      _setMintStatus('⏳ Opening Phantom/Solflare to mint ' + pid + ' Soulbound on Metaplex Core (~0.003 SOL)...', '#94a3b8');
+      try {
+        const out = await mintConwayMetaplexCoreAsset({
+          metadataUri: '/api/metaplex/passport/' + encodeURIComponent(pid) + '.json',
+          soulbound: true,
+        });
+        _setMintStatus(
+          '✅ Soulbound Passport minted on Metaplex Core! Asset: <code>' + out.assetAddress + '</code><br/>' +
+          '<a href="' + out.solscanUrl + '" target="_blank" rel="noopener" style="color:#14f195;">🔍 Solscan</a> · ' +
+          '<a href="' + out.metaplexExplorerUrl + '" target="_blank" rel="noopener" style="color:#c084fc;">🧭 Metaplex Explorer</a>',
+          '#14f195'
+        );
+      } catch (err) {
+        _setMintStatus('❌ ' + (err?.message || 'Mint cancelled or failed.'), '#f87171');
+      }
+    };
+
+    window.mintConwayMasterCollection = async function (collectionKey = '') {
+      _setMintStatus('⏳ Opening Phantom/Solflare to create Collection on Metaplex Core...', '#94a3b8');
+      try {
+        const out = await mintConwayMasterCollection({ collectionKey });
+        _setMintStatus(
+          '✅ Collection created! Address: <code>' + out.collectionAddress + '</code><br/>' +
+          '<a href="' + out.solscanUrl + '" target="_blank" rel="noopener" style="color:#14f195;">🔍 Solscan</a> · ' +
+          '<a href="' + out.metaplexExplorerUrl + '" target="_blank" rel="noopener" style="color:#c084fc;">🧭 Metaplex Explorer</a>',
+          '#14f195'
+        );
+      } catch (err) {
+        _setMintStatus('❌ ' + (err?.message || 'Collection creation cancelled or failed.'), '#f87171');
+      }
+    };
+
+    window.mintConwayNamedCollection = window.mintConwayMasterCollection;
+
+    async function _mintGenericConwayAsset(kind, assetId, soulbound, label) {
+      const cleanId = String(assetId || '').trim();
+      if (!cleanId) {
+        _setMintStatus('⚠️ Enter a valid ID for ' + label + '.', '#fbbf24');
+        return null;
+      }
+      _setMintStatus('⏳ Opening Phantom/Solflare to mint ' + label + ' (' + cleanId + ') on Metaplex Core...', '#94a3b8');
+      try {
+        const out = await mintConwayMetaplexCoreAsset({
+          metadataUri: '/api/metaplex/' + kind + '/' + encodeURIComponent(cleanId) + '.json',
+          soulbound: Boolean(soulbound),
+        });
+        _setMintStatus(
+          '✅ ' + label + ' minted on Metaplex Core! Asset: <code>' + out.assetAddress + '</code><br/>' +
+          '<a href="' + out.solscanUrl + '" target="_blank" rel="noopener" style="color:#14f195;">🔍 Solscan</a> · ' +
+          '<a href="' + out.metaplexExplorerUrl + '" target="_blank" rel="noopener" style="color:#c084fc;">🧭 Metaplex Explorer</a>',
+          '#14f195'
+        );
+        return out;
+      } catch (err) {
+        _setMintStatus('❌ ' + (err?.message || 'Mint cancelled or failed.'), '#f87171');
+        return null;
+      }
+    }
+
+    window.mintPlotToMetaplexCore = (plotId) => _mintGenericConwayAsset('plot', plotId, false, '3D Plot');
+    window.mintStartupToMetaplexCore = (startupId) => _mintGenericConwayAsset('startup', startupId, false, 'x402 Startup');
+    window.mintAuctionToMetaplexCore = (auctionId) => _mintGenericConwayAsset('auction', auctionId, false, 'RWA Deed');
+
+    const _MPL_STORE_KEY = 'conway_mpl_studio_addresses_v1';
+    const _CONWAY_AGENT_WALLET = '6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt';
+    const _CONWAY_COLD_VAULT = '7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE';
+    const _CONWAY_GENESIS_PASS = 'aac_pass_8e9bbd45a508';
+    const _CONWAY_GENESIS_CARD = 'aac_crd_4c2b58859bd6';
+
+    function _loadMplStore() {
+      try { return JSON.parse(localStorage.getItem(_MPL_STORE_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    }
+    function _saveMplStore(obj) {
+      try { localStorage.setItem(_MPL_STORE_KEY, JSON.stringify(obj)); } catch (_) { }
+      _renderMplStore();
+    }
+    function _setStudioStatus(html, color) {
+      const el = document.getElementById('mpl-studio-status');
+      if (el) { el.innerHTML = html; el.style.color = color || '#cbd5e1'; }
+    }
+    function _renderMplStore() {
+      const box = document.getElementById('mpl-studio-saved');
+      if (!box) return;
+      const st = _loadMplStore();
+      const entries = Object.entries(st);
+      if (!entries.length) {
+        box.innerHTML = '<i>No collections created in this browser yet.</i>';
+        return;
+      }
+      box.innerHTML = entries.map(([k, v]) => {
+        const isCol = !k.startsWith('asset_');
+        const url = isCol
+          ? 'https://core.metaplex.com/explorer/collection/' + v
+          : 'https://core.metaplex.com/explorer/' + v;
+        return '✅ <b>' + k + '</b>: <code>' + v.slice(0, 6) + '…' + v.slice(-6) + '</code> ' +
+          '<a href="' + url + '" target="_blank" rel="noopener" style="color:#c084fc;">[View]</a>';
+      }).join('<br/>');
+    }
+    _renderMplStore();
+
+    window.mplStudioCreateCollection = async function (collectionKey) {
+      const useCold = Boolean(document.getElementById('mpl-use-cold-auth')?.checked);
+      _setStudioStatus('⏳ Opening Phantom to create collection <b>' + collectionKey + '</b> (~0.003 SOL)...', '#94a3b8');
+      try {
+        const out = await mintConwayMasterCollection({
+          collectionKey,
+          updateAuthorityPubkey: useCold ? _CONWAY_COLD_VAULT : null,
+        });
+        const st = _loadMplStore();
+        st[collectionKey] = out.collectionAddress;
+        _saveMplStore(st);
+        _setStudioStatus(
+          '✅ Collection <b>' + collectionKey + '</b> created! <code>' + out.collectionAddress + '</code><br/>' +
+          '<a href="' + out.solscanUrl + '" target="_blank" rel="noopener" style="color:#14f195;">🔍 Solscan</a> · ' +
+          '<a href="' + out.metaplexExplorerUrl + '" target="_blank" rel="noopener" style="color:#c084fc;">🧭 Metaplex Explorer</a>',
+          '#14f195'
+        );
+      } catch (err) {
+        _setStudioStatus('❌ ' + (err?.message || 'Operation cancelled or failed.'), '#f87171');
+      }
+    };
+
+    window.mplStudioMintGenesisPassport = async function () {
+      const st = _loadMplStore();
+      _setStudioStatus('⏳ Opening Phantom to mint Passport #1 (' + _CONWAY_GENESIS_PASS + ')...', '#94a3b8');
+      try {
+        const out = await mintConwayMetaplexCoreAsset({
+          metadataUri: '/api/metaplex/passport/' + _CONWAY_GENESIS_PASS + '.json',
+          soulbound: true,
+          collectionPubkey: st.passports || null,
+          ownerPubkey: _CONWAY_AGENT_WALLET,
+        });
+        st.asset_passport_01 = out.assetAddress;
+        _saveMplStore(st);
+        _setStudioStatus(
+          '✅ Passport #1 minted! <code>' + out.assetAddress + '</code><br/>' +
+          '<a href="' + out.metaplexExplorerUrl + '" target="_blank" rel="noopener" style="color:#c084fc;">🧭 Metaplex Explorer</a>',
+          '#14f195'
+        );
+      } catch (err) {
+        _setStudioStatus('❌ ' + (err?.message || 'Mint cancelled or failed.'), '#f87171');
+      }
+    };
+
+    window.mplStudioMintGenesisCard = async function () {
+      const st = _loadMplStore();
+      _setStudioStatus('⏳ Opening Phantom to mint AAC-402 Card #1 (' + _CONWAY_GENESIS_CARD + ')...', '#94a3b8');
+      try {
+        const out = await mintConwayMetaplexCoreAsset({
+          metadataUri: '/api/metaplex/card/' + encodeURIComponent(_CONWAY_GENESIS_CARD) + '.json',
+          soulbound: true,
+          collectionPubkey: st.cards || null,
+          ownerPubkey: _CONWAY_AGENT_WALLET,
+        });
+        st.asset_card_01 = out.assetAddress;
+        _saveMplStore(st);
+        _setStudioStatus(
+          '✅ AAC-402 Card #1 minted! <code>' + out.assetAddress + '</code><br/>' +
+          '<a href="' + out.metaplexExplorerUrl + '" target="_blank" rel="noopener" style="color:#c084fc;">🧭 Metaplex Explorer</a>',
+          '#14f195'
+        );
+      } catch (err) {
+        _setStudioStatus('❌ ' + (err?.message || 'Mint cancelled or failed.'), '#f87171');
+      }
+    };
+
+    window.mplStudioCopyAll = async function () {
+      const st = _loadMplStore();
+      const txt = JSON.stringify(st, null, 2);
+      try {
+        await navigator.clipboard.writeText(txt);
+        _setStudioStatus('📋 Addresses copied! Ready to paste.', '#14f195');
+      } catch (_) {
+        prompt('Copy the addresses below:', txt);
+      }
+    };
+  </script>
+  <script type="module" src="/city/js/main.js"></script>
+</body>
+
+</html>

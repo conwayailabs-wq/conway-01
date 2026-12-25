@@ -5,7 +5,7 @@ Phase 13P — Controlled Production Agent Runner
 
 Executes the promoted Agent Core in production under strict guardrails:
   - Non-destructive idempotent schema initialization.
-  - Strict cognitive budget enforcement ($0.05 default).
+  - Strict cognitive budget enforcement (0.05 USDC default).
   - Exact token and cost reconciliation.
   - Inter-turn memory & SOUL evolution with immutable constitution protection.
   - Zero private key, wallet, or Solana broadcast capabilities.

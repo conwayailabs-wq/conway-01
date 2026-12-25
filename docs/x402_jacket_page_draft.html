@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONWAYAI X402 Universe Jacket — Numbered Edition (Concept)</title>
+<style>
+  :root {
+    --bg: #05060d;
+    --card: #0c1020;
+    --card2: #11162b;
+    --border: rgba(139, 92, 246, 0.32);
+    --cyan: #38bdf8;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 75% 18%, rgba(168, 85, 247, 0.22), transparent 42%),
+                radial-gradient(circle at 20% 75%, rgba(56, 189, 248, 0.16), transparent 45%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    flex-wrap: wrap; gap: 14px;
+  }
+  .brand { font-weight: 900; letter-spacing: 0.08em; font-size: 1rem; color: #fff; }
+  .brand span { color: var(--cyan); }
+  nav { display: flex; gap: 20px; font-size: 0.84rem; color: var(--muted); }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  nav a:hover { color: #fff; }
+  .btn-cta {
+    display: inline-block; padding: 10px 18px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    color: #030712; font-weight: 800; font-size: 0.85rem; text-decoration: none;
+  }
+  .hero {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px;
+    padding: 44px 0 36px; align-items: center;
+  }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  .eyebrow {
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.16em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.05;
+    margin: 0 0 8px; font-weight: 900; letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-size: 1.15rem; color: #e2e8f0; font-style: italic; margin: 0 0 14px;
+  }
+  .lead { color: #cbd5e1; font-size: 0.96rem; margin: 0 0 18px; }
+  .status-pill {
+    display: inline-block; background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a;
+    padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 18px;
+  }
+  .checks {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px;
+    margin: 18px 0; font-size: 0.86rem; color: #e2e8f0;
+  }
+  .edition-box {
+    display: inline-block; border: 1px solid var(--border); background: var(--card);
+    border-radius: 10px; padding: 10px 16px; font-size: 0.82rem; color: var(--cyan);
+    font-weight: 700; letter-spacing: 0.06em;
+  }
+  .hero-media {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 14px; text-align: center;
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.18);
+  }
+  .hero-media img {
+    width: 100%; max-height: 520px; object-fit: cover; border-radius: 12px; display: block;
+  }
+  .caption { font-size: 0.76rem; color: var(--muted); margin-top: 8px; }
+  .pillars {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    padding: 22px 0; border-top: 1px solid rgba(148,163,184,0.14);
+    border-bottom: 1px solid rgba(148,163,184,0.14);
+  }
+  @media (max-width: 820px) { .pillars { grid-template-columns: 1fr 1fr; } }
+  .pillar { background: var(--card); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; padding: 14px; }
+  .pillar h3 { margin: 0 0 6px; font-size: 0.86rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.06em; }
+  .pillar p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; padding: 34px 0; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.15rem; color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  td { padding: 8px 6px; border-bottom: 1px solid rgba(148,163,184,0.15); }
+  td:first-child { color: var(--muted); font-weight: 700; width: 42%; }
+  .faq-item { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(148,163,184,0.14); }
+  .faq-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .faq-q { font-weight: 700; color: var(--cyan); font-size: 0.9rem; margin-bottom: 4px; }
+  .faq-a { color: #cbd5e1; font-size: 0.86rem; margin: 0; }
+  .waitlist-banner {
+    margin: 12px 0 36px; padding: 28px; border-radius: 18px; text-align: center;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(56, 189, 248, 0.14));
+    border: 1px solid var(--border);
+  }
+  footer {
+    padding: 20px 0 36px; border-top: 1px solid rgba(148,163,184,0.14);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  footer a { color: var(--cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">CONWAYAI &middot; <span>X402</span> UNIVERSE DIVISION</div>
+    <nav>
+      <a href="#jacket">The Jacket</a>
+      <a href="#technology">NFC + NFT</a>
+      <a href="#specs">Specs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn-cta" href="https://conway-01-shop.fourthwall.com/password" target="_blank" rel="noopener">Join the Waitlist &rarr;</a>
+  </header>
+
+  <section class="hero" id="jacket">
+    <div>
+      <div class="eyebrow">Conway-01 &middot; Concept Draft &middot; Not Yet For Sale</div>
+      <h1>X402 UNIVERSE JACKET</h1>
+      <p class="subtitle">More than a jacket. A piece with an owner.</p>
+      <p class="lead">
+        The CONWAYAI X402 Universe Jacket is a numbered, limited cut-and-sew piece from the Conway-01 city:
+        quantum physics, calculation numbers, DNA and galaxy printed into black, purple and cyan fabric,
+        <strong>X402</strong> in relief, diagonal zip, reflective hood piping, and an integrated balaclava.
+      </p>
+      <div class="status-pill">
+        <strong>Status: Concept Shown.</strong> Physical prototype in preparation. No sale, no price, and no delivery date until the physical prototype is approved and costs are closed.
+      </div>
+      <div>
+        <a class="btn-cta" href="https://conway-01-shop.fourthwall.com/password" target="_blank" rel="noopener">Join the Waitlist — Conway-01 X402 Jacket &rarr;</a>
+      </div>
+      <div class="checks">
+        <div>&#10003; Cut-and-Sew Heavyweight</div>
+        <div>&#10003; X402 Raised Relief + C01 Hood</div>
+        <div>&#10003; Reflective Hood Piping</div>
+        <div>&#10003; NTAG 424 DNA NFC + Wallet NFT</div>
+      </div>
+      <div class="edition-box">EDITION: NUMBERED SERIES (CONCEPT — PROTOTYPE FIRST)</div>
+    </div>
+
+    <div class="hero-media">
+      <img src="assets/jacket_concept/jacket_front_concept.jpg" alt="CONWAYAI X402 Universe Jacket Concept">
+      <div class="caption">Concept artwork shown for design reference. Real physical prototype photos will replace concept art before any sale opens.</div>
+    </div>
+  </section>
+
+  <section class="pillars" id="technology">
+    <div class="pillar">
+      <h3>Cut-and-Sew Fabric</h3>
+      <p>Black, purple, and neon cyan fabric with quantum physics, calculation numbers, DNA, and galaxy print (not POD).</p>
+    </div>
+    <div class="pillar">
+      <h3>X402 + C01 Relief</h3>
+      <p>Raised X402 front emblem, C01 hood emblem, diagonal zip to galaxy tip, and reflective hood piping.</p>
+    </div>
+    <div class="pillar">
+      <h3>NFC Behind Chest Galaxy</h3>
+      <p>Washable textile NTAG 424 DNA chip sewn behind the chest galaxy symbol proves the physical piece.</p>
+    </div>
+    <div class="pillar">
+      <h3>NFT In Your Wallet</h3>
+      <p>Owner wallet signs alongside NFC tap to verify piece number, edition, and ownership. The NFT stays with the buyer.</p>
+    </div>
+  </section>
+
+  <section class="grid-2" id="specs">
+    <div class="card" id="faq">
+      <h2>Contribution Rule &amp; Honest FAQ</h2>
+      <p style="font-size:0.88rem;color:#cbd5e1;margin-top:0;">
+        <strong>Contribution:</strong> Part of the margin of every sale enters the Conway Cofre publicly for CONWAY/USDC liquidity —
+        <strong>30% of net margin</strong> after production, shipping, taxes, and fees (with on-chain proof), and <strong>70% operational</strong>.
+        The NFT certificate stays with the buyer.
+      </p>
+      <div class="faq-item">
+        <div class="faq-q">Q: Is it for sale now?</div>
+        <p class="faq-a">A: No. The physical prototype comes first. Join the waitlist to be notified when real prototype photos and final pricing are published.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q: What does the NFT do?</div>
+        <p class="faq-a">A: It is the certificate of your numbered piece, held in your own wallet. Together with the NFC chip in the jacket, it proves the physical piece and its owner.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q: Does the NFT contain money?</div>
+        <p class="faq-a">A: No. The NFT is a certificate. Separately, 30% of the net margin of each sale goes to the Cofre for CONWAY/USDC liquidity, verifiable on-chain.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q: Is this an investment?</div>
+        <p class="faq-a">A: No. It is a numbered physical piece with a digital certificate. Zero profit or return is promised.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Planned Construction Specs</h2>
+      <table>
+        <tr><td>BRANDING</td><td>CONWAYAI / X402 / C01 / Galaxy</td></tr>
+        <tr><td>SLEEVES</td><td>2 Long Sleeves + Integrated Balaclava</td></tr>
+        <tr><td>FRONT</td><td>Diagonal Zip, Galaxy Chest Symbol, Raised X402</td></tr>
+        <tr><td>HOOD</td><td>C01 Emblem, Reflective Piping, Calculus Cords</td></tr>
+        <tr><td>BACK</td><td>Atom / X402 Design (per final tech pack)</td></tr>
+        <tr><td>AUTHENTICATION</td><td>Sewn NFC Chip + Buyer-Held NFT Certificate</td></tr>
+        <tr><td>PRICE / STOCK</td><td>TBD after physical prototype &amp; cost close</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="waitlist-banner">
+    <h2 style="margin:0 0 8px;">THE FUTURE IS LIMITED — CONCEPT STAGE</h2>
+    <p style="color:#cbd5e1;margin:0 0 16px;font-size:0.92rem;">
+      No fake countdowns, no fake waitlist counters, and no pre-sale before the physical prototype is tested.
+    </p>
+    <a class="btn-cta" href="https://conway-01-shop.fourthwall.com/password" target="_blank" rel="noopener">Join the Fourthwall Waitlist &rarr;</a>
+  </section>
+
+  <footer>
+    <div>Conway-01 &middot; Concept Product Page Draft (No sale active)</div>
+    <div>
+      <a href="https://conwayagent.net/city" target="_blank" rel="noopener">3D City</a> &middot;
+      <a href="https://conwayagent.net/api/facts" target="_blank" rel="noopener">Raw Facts (/api/facts)</a> &middot;
+      <a href="https://conway-01-shop.fourthwall.com/" target="_blank" rel="noopener">Fourthwall Waitlist</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "ts_executor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx tsc --noEmit && npx ts-node test_dlmm_cli.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@meteora-ag/dlmm": "^1.9.14",
+    "@raydium-io/raydium-sdk-v2": "^0.2.85-alpha",
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^26.6.1",
+    "bs58": "^6.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,2231 @@
+{
+  "confirmed_batches": {
+    "1": {
+      "batch_number": 1,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "2cjxLEJzPZvycCqKcmtLnffN4Vr2YyREjqAMhsgvaxiMYentjs7pU5j3sEX2Hq2zDmZYQapuek2eisPMwyrgKE2S",
+      "solscan_url": "https://solscan.io/tx/2cjxLEJzPZvycCqKcmtLnffN4Vr2YyREjqAMhsgvaxiMYentjs7pU5j3sEX2Hq2zDmZYQapuek2eisPMwyrgKE2S",
+      "confirmed_at": 1795453838.6195195
+    },
+    "2": {
+      "batch_number": 2,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "5THLkzAHcjLNxqCoQWDedPYtcKqKa3Fmu5wG2cBs8XBiK8aUX9Hibnd5yD8GcnvbEqXmkdX5UD2BmsL8gWbAqRet",
+      "solscan_url": "https://solscan.io/tx/5THLkzAHcjLNxqCoQWDedPYtcKqKa3Fmu5wG2cBs8XBiK8aUX9Hibnd5yD8GcnvbEqXmkdX5UD2BmsL8gWbAqRet",
+      "confirmed_at": 1795453844.6356153
+    },
+    "3": {
+      "batch_number": 3,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "3iTRqzpCt5uwqL7PSxtozWmh5k7SL1YMetEVX4UqeNVMEEuDA52j6uoxaJPVoC1bZfztQGXcPRRQ6nH1iKhCwprq",
+      "solscan_url": "https://solscan.io/tx/3iTRqzpCt5uwqL7PSxtozWmh5k7SL1YMetEVX4UqeNVMEEuDA52j6uoxaJPVoC1bZfztQGXcPRRQ6nH1iKhCwprq",
+      "confirmed_at": 1795453851.141456
+    },
+    "4": {
+      "batch_number": 4,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "ZsHNmxXKtL2osLsKZ3pLU5vrVZRb2gD9WtsWZNgwoWkzkp9dar974USXD1brh4ybp9cyLWfyHQDMVDcWH9GQCG8",
+      "solscan_url": "https://solscan.io/tx/ZsHNmxXKtL2osLsKZ3pLU5vrVZRb2gD9WtsWZNgwoWkzkp9dar974USXD1brh4ybp9cyLWfyHQDMVDcWH9GQCG8",
+      "confirmed_at": 1795453857.102837
+    },
+    "5": {
+      "batch_number": 5,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "3EcRZ7CwuUWgwqenmqFtsi1NJ7VDgDmgemSenmKgmjTJku5x2XQTsBqswmYWiKrvGLB726CGEEKspvLPKxqMHSgk",
+      "solscan_url": "https://solscan.io/tx/3EcRZ7CwuUWgwqenmqFtsi1NJ7VDgDmgemSenmKgmjTJku5x2XQTsBqswmYWiKrvGLB726CGEEKspvLPKxqMHSgk",
+      "confirmed_at": 1795453863.6626558
+    },
+    "6": {
+      "batch_number": 6,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "22KDm9bWov9nGmmxNGYEqUdsCcGFgKzMv9BsmWyEqR8VQaDjfsaznf5V7d2FaAnTavwypf5vM4Lsywz98xRqNK9a",
+      "solscan_url": "https://solscan.io/tx/22KDm9bWov9nGmmxNGYEqUdsCcGFgKzMv9BsmWyEqR8VQaDjfsaznf5V7d2FaAnTavwypf5vM4Lsywz98xRqNK9a",
+      "confirmed_at": 1795453869.5935678
+    },
+    "7": {
+      "batch_number": 7,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "5PXvGPxgQiBQhpU1ZwiAaHhLQCcHR1yCKDu9nwNKTmcGTLCLhn6GCKtxmiqUDF2URRkKnbpYG6i9BrWqminH8CcW",
+      "solscan_url": "https://solscan.io/tx/5PXvGPxgQiBQhpU1ZwiAaHhLQCcHR1yCKDu9nwNKTmcGTLCLhn6GCKtxmiqUDF2URRkKnbpYG6i9BrWqminH8CcW",
+      "confirmed_at": 1795453875.5033705
+    },
+    "8": {
+      "batch_number": 8,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "661gADZN8ctomcYgUULKRGUs14F82SWUfw8e7T7SiYGASXNA71khriaxiyfQUCSyKm6dAbba52qqLobH9xWaZo89",
+      "solscan_url": "https://solscan.io/tx/661gADZN8ctomcYgUULKRGUs14F82SWUfw8e7T7SiYGASXNA71khriaxiyfQUCSyKm6dAbba52qqLobH9xWaZo89",
+      "confirmed_at": 1795453881.4502633
+    },
+    "9": {
+      "batch_number": 9,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "awV5i2BF4p4AtCM9CgN6YAnoK8K9z95sj1zbEhdVhv4zN5hPcC238J57mG8L4HXw1ZyEiGrR7f7F4t17MWJbRYb",
+      "solscan_url": "https://solscan.io/tx/awV5i2BF4p4AtCM9CgN6YAnoK8K9z95sj1zbEhdVhv4zN5hPcC238J57mG8L4HXw1ZyEiGrR7f7F4t17MWJbRYb",
+      "confirmed_at": 1795453887.989479
+    },
+    "10": {
+      "batch_number": 10,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "3xAo7LqQFzNiFvy3uRRHf3LUwcRGvHJx4dYpa1hHFAqcaJVeZgYnofCsYRGC9ncL8DV9dJNec7EnBAzh5g4SxY9D",
+      "solscan_url": "https://solscan.io/tx/3xAo7LqQFzNiFvy3uRRHf3LUwcRGvHJx4dYpa1hHFAqcaJVeZgYnofCsYRGC9ncL8DV9dJNec7EnBAzh5g4SxY9D",
+      "confirmed_at": 1795453894.4320183
+    },
+    "11": {
+      "batch_number": 11,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "43qQh2SF6ReTF2gVtA6ed1A87Z6bXbSAjed7TEBFsxxjJPgDSneQTSKxU2Ws4hhnnaHkgnmVuVpb8Buxarm6YK5h",
+      "solscan_url": "https://solscan.io/tx/43qQh2SF6ReTF2gVtA6ed1A87Z6bXbSAjed7TEBFsxxjJPgDSneQTSKxU2Ws4hhnnaHkgnmVuVpb8Buxarm6YK5h",
+      "confirmed_at": 1795453902.5868301
+    },
+    "12": {
+      "batch_number": 12,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "xJrKhz3HoxRmNjQPmD8oMnaLAtLfR8EZgjWYZrik7XtKmXn6xs1Azu2gxLYHTRpbhN3X5h8FwoXdhC2Ahj6WnhE",
+      "solscan_url": "https://solscan.io/tx/xJrKhz3HoxRmNjQPmD8oMnaLAtLfR8EZgjWYZrik7XtKmXn6xs1Azu2gxLYHTRpbhN3X5h8FwoXdhC2Ahj6WnhE",
+      "confirmed_at": 1795453909.7645473
+    },
+    "13": {
+      "batch_number": 13,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "4wA1cUAZeh9Fmov138XiRs4fmneDF3eKEGvcfeX2DeL2ztuAwyqFWpngucotmZsUKo8yc42GLvfhk4hwPzo3BnY3",
+      "solscan_url": "https://solscan.io/tx/4wA1cUAZeh9Fmov138XiRs4fmneDF3eKEGvcfeX2DeL2ztuAwyqFWpngucotmZsUKo8yc42GLvfhk4hwPzo3BnY3",
+      "confirmed_at": 1795453917.4299178
+    },
+    "14": {
+      "batch_number": 14,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "4GC1kxrqrqrm3rVSK7zzTp9yYcJ3XLC4GVRV4QrASA7yUck5d6LS2s8eU2yqNU36asc3oRg5oRmH235Dh998rG4a",
+      "solscan_url": "https://solscan.io/tx/4GC1kxrqrqrm3rVSK7zzTp9yYcJ3XLC4GVRV4QrASA7yUck5d6LS2s8eU2yqNU36asc3oRg5oRmH235Dh998rG4a",
+      "confirmed_at": 1795453924.383626
+    },
+    "15": {
+      "batch_number": 15,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "25McsbhcTqQMWREDAFt5ADyUEhWzcJnBUum1hHfkM27GBvYS1wyAKFhyVts1mSNkGY7yC5m8Te4TrKbbxcjbPJCK",
+      "solscan_url": "https://solscan.io/tx/25McsbhcTqQMWREDAFt5ADyUEhWzcJnBUum1hHfkM27GBvYS1wyAKFhyVts1mSNkGY7yC5m8Te4TrKbbxcjbPJCK",
+      "confirmed_at": 1795453931.349742
+    },
+    "16": {
+      "batch_number": 16,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "5YLcMJwhB5H7pDkm1eQTSK6Qo85LqdcPCZYKxizkgTBboA8u95DYezXq5kif7AfuCWzwnCkX1yzucz5PmDJYNeXw",
+      "solscan_url": "https://solscan.io/tx/5YLcMJwhB5H7pDkm1eQTSK6Qo85LqdcPCZYKxizkgTBboA8u95DYezXq5kif7AfuCWzwnCkX1yzucz5PmDJYNeXw",
+      "confirmed_at": 1795453938.741003
+    },
+    "17": {
+      "batch_number": 17,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "52kJmkMNme5AdXCf8v9BqQJgnBesJnpYPqiEzg53SAgGfrKngMsdSVRMGv2hxeBHhaDwk72uktoSHLCAXhZg9pts",
+      "solscan_url": "https://solscan.io/tx/52kJmkMNme5AdXCf8v9BqQJgnBesJnpYPqiEzg53SAgGfrKngMsdSVRMGv2hxeBHhaDwk72uktoSHLCAXhZg9pts",
+      "confirmed_at": 1795453945.0743847
+    },
+    "18": {
+      "batch_number": 18,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "44aPkBDXFb8GXvBMm9NYD7DPKhoU39vpiAs35g7TUqs1oi7czHo4zsZgc1hWmMNR657NgKkTSHKZ3ymUQQtFzP2",
+      "solscan_url": "https://solscan.io/tx/44aPkBDXFb8GXvBMm9NYD7DPKhoU39vpiAs35g7TUqs1oi7czHo4zsZgc1hWmMNR657NgKkTSHKZ3ymUQQtFzP2",
+      "confirmed_at": 1795453951.0265088
+    },
+    "19": {
+      "batch_number": 19,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "2qkfSE1h4bqDeqakHFaNE5EuFZuLM97mW2pWtBHf8VCxAeenCjgrZoTXZXBEDsGksogBBC5bq4P1519kKthyqshs",
+      "solscan_url": "https://solscan.io/tx/2qkfSE1h4bqDeqakHFaNE5EuFZuLM97mW2pWtBHf8VCxAeenCjgrZoTXZXBEDsGksogBBC5bq4P1519kKthyqshs",
+      "confirmed_at": 1795453957.1877398
+    },
+    "20": {
+      "batch_number": 20,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "gBFwiHY4ERua5DvdxqzxPyavU3X6tSirf6dMfhTMQ5MbBNe88kXstpoUFaNviunhYTSVYpkR1uQHnSuiztzZgQY",
+      "solscan_url": "https://solscan.io/tx/gBFwiHY4ERua5DvdxqzxPyavU3X6tSirf6dMfhTMQ5MbBNe88kXstpoUFaNviunhYTSVYpkR1uQHnSuiztzZgQY",
+      "confirmed_at": 1795453963.2031817
+    },
+    "21": {
+      "batch_number": 21,
+      "recipients_count": 12,
+      "tokens_sent": 46875.0,
+      "signature": "29ALkVEjZP563TPnTVgvr5aXqeTZetExDuQPtmBxvUJkRY2BkjUk8RZUvCkuthCGhfz86n59XmFVuama18Ajumtb",
+      "solscan_url": "https://solscan.io/tx/29ALkVEjZP563TPnTVgvr5aXqeTZetExDuQPtmBxvUJkRY2BkjUk8RZUvCkuthCGhfz86n59XmFVuama18Ajumtb",
+      "confirmed_at": 1795453969.1469066
+    },
+    "22": {
+      "batch_number": 22,
+      "recipients_count": 4,
+      "tokens_sent": 15625.0,
+      "signature": "2GHEUxcjd68TwuuSbGtvUDXskb53XoesLt94x5oHGhnwKssAq7j9T1V2mB9QFxZ1MohidGan2m4mnT4NajkDGYb5",
+      "solscan_url": "https://solscan.io/tx/2GHEUxcjd68TwuuSbGtvUDXskb53XoesLt94x5oHGhnwKssAq7j9T1V2mB9QFxZ1MohidGan2m4mnT4NajkDGYb5",
+      "confirmed_at": 1795453975.186915
+    }
+  },
+  "created_at": 1795453834.042938,
+  "allocations": [
+    {
+      "rank": 1,
+      "owner_wallet": "FAR3gB28ZQY6dk4fPWQnqzAy1KYYUBQaGu1jkc2YhXBU",
+      "token_ata": "8DfunR8dUAaqX6NnwJGKxp8Xaqe5Qui8cEEc85bdkgpU",
+      "current_balance_conway": 40786255.469717,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 2,
+      "owner_wallet": "5jeXkjhkX3k1FU9CqXrPm1zkAJ6hUrbp99CnsHsTnyEb",
+      "token_ata": "9nh7onMJ9mx8RRG6M952qsQnWJ4R1F744GdMG2r6AFo",
+      "current_balance_conway": 35246203.262942,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 3,
+      "owner_wallet": "75D2MqFicXyc7xFB7uUp3xXQkF3M8FwU3wxCim3BTCyL",
+      "token_ata": "CZFH6j6VeDvdDBqYzwzpbfzgnaK1moHfH7MoZFH7XR64",
+      "current_balance_conway": 32589895.597138,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 4,
+      "owner_wallet": "FMEeVmvRevYRc3q5pqpA22P1rSQobYoB5mut43R39o5H",
+      "token_ata": "Cf9DJQCbPDhdULqekU6r1iLCbd5yYkAaFtMnVRnudCof",
+      "current_balance_conway": 30474212.970631,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 5,
+      "owner_wallet": "HAWpDTVvnty2NpW1M3abvkTyRnzs5VSeVdxH1YX4pNdn",
+      "token_ata": "A9pcosezawmfYAe17twBc2W87moU4xrBp8oRdYAkjE9h",
+      "current_balance_conway": 28198527.117587,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 6,
+      "owner_wallet": "2vPHdjQSgnd2bWFJMr4NTja1EqmzQtUmPco8mCkxytWN",
+      "token_ata": "5pGFC2dVXTgAoW7TgAB2mfn79BTjzTi5aqE1xWYEKkYd",
+      "current_balance_conway": 28142494.086745,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 7,
+      "owner_wallet": "ADTKtia9Kw8W88P7eybaM5GKAji7DopfbCPnEvb2VsLP",
+      "token_ata": "32xvxVWjQ62JJXtQwRwCQcG1aJHBXZuQTE9jRmYSKRBH",
+      "current_balance_conway": 28137261.715038,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 8,
+      "owner_wallet": "9onwB5w4Rzug88e3msoeiuVP9KwZnBCL3hcNC69nbLWU",
+      "token_ata": "5ap3Q8Joq79FUwB5Cav1EWdsQiUQaQYhz1B3DSPkdyep",
+      "current_balance_conway": 23541975.411233,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 9,
+      "owner_wallet": "9PnqsGNMbkuh16dGz9zjMcbFy1ifsDAcgsAPWYaZcLUW",
+      "token_ata": "BSkZqEp4uTJSvCbHDaZ6maKj2BYSgUGpUbZvcpHdhLWw",
+      "current_balance_conway": 22784586.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 10,
+      "owner_wallet": "Gjn9gWG1tcbzqy4w9vedbrRFgF9wDJdQZn9Sf8m32CFq",
+      "token_ata": "DVW7ubJXFvrrBd6wE5q1GSMxqUNbtej3ijQ2XHJrH1Q3",
+      "current_balance_conway": 20206519.137481,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 11,
+      "owner_wallet": "6hPJ8fWoh9jHkB1qSt6hbAeaKbT4KzmxWFBsg9m1jFwM",
+      "token_ata": "BGomZ46xNNhbS3KPQmPpRxRQngVhaikRiRxyYvArWfQC",
+      "current_balance_conway": 19705915.271384,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 12,
+      "owner_wallet": "3RWhbR2fResdtga6wiFMPmd9sw6F3b3BrM2Su9jskKzk",
+      "token_ata": "8CWa16rHXA6ox5AjxVAhmssNCMrFMuoVhFn8529z4nNv",
+      "current_balance_conway": 17877100.000683,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 13,
+      "owner_wallet": "DkzUg73acuQzkctMNnBnVaSYeqDGXzWCtoiKV9GyZAJc",
+      "token_ata": "87uaaR3ZgmsAbzTwbNmXcZR51WYjSNoZiBD5aB1ewXgM",
+      "current_balance_conway": 16953038.326953,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 14,
+      "owner_wallet": "EA7Q4TDy3sweqB5FQcS71qk88NPCmRKedXEuiMCSzQ2B",
+      "token_ata": "8qTcGRLCja8dtZhFi1GXz3VYUU6Q3eZfVPEfTQA8oqc6",
+      "current_balance_conway": 15185682.429457,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 15,
+      "owner_wallet": "ELwPDnLGPJZvPTAv2v1ACFzrQkSTwWWHttoApB2Vk6eF",
+      "token_ata": "6Yx8cXNvYbHMpTtFAwFV9qnHRRob1tJigrR9v7dU3L8F",
+      "current_balance_conway": 14867407.676964,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 16,
+      "owner_wallet": "ZG9tC1WVdryawnJVxSV67m2WS893SxWXXoYBcrsquW6",
+      "token_ata": "dcy1CDgt4wmnJthB7faNLASjRR5Ytfzs8cjTziajgck",
+      "current_balance_conway": 13429014.425338,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 17,
+      "owner_wallet": "H1fsUTxMvdySf2mMKhLepf2XpVXZ8DvBynB3rNr76Rk4",
+      "token_ata": "2RfjaGtrnp7SifEHRRx7BiRUk3WBQiQsLuLEzFX1TmhH",
+      "current_balance_conway": 12295353.992339,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 18,
+      "owner_wallet": "Fx64stBCPRJ1fP3xK68ED2E6Z42rfPdGf8gRHu7f4J9D",
+      "token_ata": "CCuawuKMcEbBUQCvSZRDMeJASxjyx18qxpdEgfvJXbir",
+      "current_balance_conway": 12192703.43349,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 19,
+      "owner_wallet": "gLHd2bjAhEaNqCXA73gzoAjJr9RqRyCiHYmnBXorcLE",
+      "token_ata": "5eeMGr9744t236BQZMBDCH9xpGdLKBEPBGuBk5CiKdy1",
+      "current_balance_conway": 10599113.182655,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 20,
+      "owner_wallet": "5NGdMTtqCSzGLWYztxVCidm4gp858wPc2EsGvGJFgBCK",
+      "token_ata": "BuSBwhe8dNhCgryaxQVcDWX11GBrkSbexrzTkSLJg8zB",
+      "current_balance_conway": 10403631.371831,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 21,
+      "owner_wallet": "DrnQGC4akRr4v1i5X818oyXq6KafHarmRXLbPpoXveda",
+      "token_ata": "E9YpveemLpyae5KNsZX2vmVkVknQ5bcsgiARWCHi6UDC",
+      "current_balance_conway": 10100000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 22,
+      "owner_wallet": "tSGmB5Sq9GqpabbLKALEntTPtSmiDzfc2b454wWs8XH",
+      "token_ata": "4WK9mKorocxns7R7jCMZUsT6UgiUpVePzRr3o5d3T2j4",
+      "current_balance_conway": 10003729.76098,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 23,
+      "owner_wallet": "7huWvy8fRAn1UxPKpr2ZyZV1ViMX2gTYWD52bD17Ljes",
+      "token_ata": "3zdGNsdH4bA6a23VFpxCCAzmfREAyR4xN6vVtxbwV1Kd",
+      "current_balance_conway": 9852698.502914,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 24,
+      "owner_wallet": "EN7844mhg5DMnVaaGzMNiDe4gePJgeurB7qTT8ey8Noe",
+      "token_ata": "BzaKMGMnmxcRXjhsSgm3rzgWpow82oE4VhHvXcbzcVE7",
+      "current_balance_conway": 9270383.990287,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 25,
+      "owner_wallet": "7vEtdGtNhuZcSj5e4YJhgeB69PBUhiiapX2cVvqXaTgz",
+      "token_ata": "6QY2RLNz7wzU7Gwn7kQhwfVXydKZrKbN96maTCnfmDQ5",
+      "current_balance_conway": 7964256.449973,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 26,
+      "owner_wallet": "5rJYTSfr7m66uq6fYsUXtV1Hf6G8fJKG5AXyuNg3xg4u",
+      "token_ata": "89fCL2ZgkXTJZqZFaSzhMNp7EetTiGQ5iKBLjNCXfDfM",
+      "current_balance_conway": 7860792.649067,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 27,
+      "owner_wallet": "Crpo1HxZAtznMoTx5fCVw7V9PHhmHTdouXw7AzTDnRwt",
+      "token_ata": "7fV2Scds4MG4TrRzBTDJscSdmV2x49pFCWtFygc4Tyxb",
+      "current_balance_conway": 7365759.92585,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 28,
+      "owner_wallet": "B4fmKRV39Ps6zAeQ37tGeK83UxRcTEzsC7S1p832sQDR",
+      "token_ata": "A8dxGxpJCLqWSLXggnDk84saZFGhzVCwAeuD6JiXc7zE",
+      "current_balance_conway": 7321643.143232,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 29,
+      "owner_wallet": "AJjfkLmivjY4preLDuaBLjVgz2wxwYE7uHBp3frWewNy",
+      "token_ata": "pqsHtXsnjV6En4s6ANqrtY6TbNA4oGxTKwtRFsqurD4",
+      "current_balance_conway": 6707165.012884,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 30,
+      "owner_wallet": "EBaVm33gR1QEGYbw3ctj3reqChhVhfmtkmD7cj5L2592",
+      "token_ata": "8KnwNd3jEXY9XAV1DkW3VzCEtWbSrjr6gQV9cSUX3PCk",
+      "current_balance_conway": 5400389.128379,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 31,
+      "owner_wallet": "2BpbQZBzGc1DX66pVnm8JiVzveCFFXTfXMUiLCz4JtjJ",
+      "token_ata": "3HX2WrnR8eX4YJzUhDei1V2kCpdaGfUwTMSLxUHdXd14",
+      "current_balance_conway": 5343931.16353,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 32,
+      "owner_wallet": "2hzDS4CXPuu9cfmvQfTEcmEnmHWQT3h2dyMVWbvHUBAP",
+      "token_ata": "CexWxEdhWZiZPQXAq5utaCNR8oLGd1sMJMqicHo7GLM5",
+      "current_balance_conway": 5222591.479071,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 33,
+      "owner_wallet": "55JCprLeYNtd3ZdLwe8eCdPRh5huf41K3VT5g6BF3b17",
+      "token_ata": "6kSvrX1595SsTFJKz7LTGRqG5qPSQWRoQrVow3W5TUbs",
+      "current_balance_conway": 5000000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 34,
+      "owner_wallet": "8GJUHh2DjTqUofMsXnHPWz4VNEV1BXt1ZJ5G1kPAJRaB",
+      "token_ata": "ASqY8fCsPc1GQhhj1GZ1nWYLtFp1UkPq8mQbuWVdPPt8",
+      "current_balance_conway": 4639139.389914,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 35,
+      "owner_wallet": "BqGvJd1ESxaQhsPEiHXPJkg7Xx2A2DGs1wwGysTgfBNx",
+      "token_ata": "GkcdPcfi6wxQoi71XwWYuRP1ThHa2LDVu6npyegQ42Cd",
+      "current_balance_conway": 4126728.961893,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 36,
+      "owner_wallet": "HqTU8Kf7thzYvixr6ciX38aBnN2TM1vvo8f1iBps39Yn",
+      "token_ata": "DWofnEEd3jVXVtdT1qHq1ZeeFezWfpbj99kEc4Dx3g72",
+      "current_balance_conway": 4114510.578646,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 37,
+      "owner_wallet": "DUnpoLrm8GQuGYwsWQhkVupoK66VrauPYiFr5zFxAfe1",
+      "token_ata": "B2YJCJZx2iCP8zf2SLDcRwxpdATkbSSKGw7fdD443Qh7",
+      "current_balance_conway": 3854979.253727,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 38,
+      "owner_wallet": "GmgAZk7We9xdK9YY5zz1rk3U5PxT9XZWXanErmpNgr7T",
+      "token_ata": "52Bk2FY3fnGeHdJEcUZFmZEnE1iciXy55bYB9JC1iTeG",
+      "current_balance_conway": 3293192.207185,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 39,
+      "owner_wallet": "SbpyyvAAEUvsJUNNFH9nTvadnfNmzgQ8ZULgoeyCccm",
+      "token_ata": "4A7iNYmp45uskQyrmvaECMJL5pJa4bWvh7xPLgaYaDGT",
+      "current_balance_conway": 3225318.415788,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 40,
+      "owner_wallet": "2h7Ns9w2grSeQ9mE9WggJZvxMKKLNADJrKTSLucrbmzB",
+      "token_ata": "EjujAsabmJQ4T2NLdB3UZeanthHbKfrYMicyy9NYy1Ps",
+      "current_balance_conway": 3013035.794455,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 41,
+      "owner_wallet": "FgT9p4z1bEJDUiqMauaehMDC1LYTM93Y8ACAoRQ1G5AK",
+      "token_ata": "EZLzLRMg64xDkfEBiLe2e4s1tVjnAutxahdgrKTTmQxz",
+      "current_balance_conway": 2895086.294001,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 42,
+      "owner_wallet": "332XquzjCR5Q6VcXt6fkdffgfB884T5gJDqtdrxK8Uxb",
+      "token_ata": "CpfrtJYSAndZsY5qJ4HhuCP6byVqUPdojrAnfVr5J3Hx",
+      "current_balance_conway": 2600243.55086,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 43,
+      "owner_wallet": "4PyGB2hW5CEGFk5aV7qRQfWm6cJyL7hGYBAXDBtvYbG1",
+      "token_ata": "7ULsQgPfUcewCokCsSAyuP457PBFxq3MyHnBEJy3ZuCR",
+      "current_balance_conway": 2414591.729977,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 44,
+      "owner_wallet": "Hqfnr9wzXMSv5W11yVjEj8ScVuecXdLPXpr8oNMJqDQd",
+      "token_ata": "7uXsJLnDtpvsCbsDBm8VQyqsGvzWbsNEyUsiSRzy3KCr",
+      "current_balance_conway": 2025946.519966,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 45,
+      "owner_wallet": "GWhSpPHJZng74pR7MCJVU4wdNQFxHKUPzJZd43xVUFsf",
+      "token_ata": "8LzcoRSrFsafQFgHfQ5kv8o5ptMcot92WW8M1Be7ayHF",
+      "current_balance_conway": 1854598.974654,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 46,
+      "owner_wallet": "FA5sz56RiPwnfM672hXvw9717V6mmiHsfdMYsTg42jUo",
+      "token_ata": "HhbyCrZBJ5YJfv8ZFTchmggMiqQBR8TNx84S1U5bFEWX",
+      "current_balance_conway": 1731216.867148,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 47,
+      "owner_wallet": "15qfxBi4CfdYnBZAJn3FTB5u6TR6gpgcyJ46bYsC81z",
+      "token_ata": "5DtKUTaAz9DDZTR3Qh7w9ye4fwvMk1jahgr4mRsk9hdo",
+      "current_balance_conway": 1725529.223331,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 48,
+      "owner_wallet": "6fWtySTEcr41AuKFUafWqoUT8Fswz28QkzMh2Wqb4KZM",
+      "token_ata": "BaZTUkDizqCEab2B4wHXfy1aQcxYEPodFjk5KvzBHgMK",
+      "current_balance_conway": 1530855.943413,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 49,
+      "owner_wallet": "4aDrjSAaK9GnJxJjVG9nthZKnWtn4b4QbSykRPU8nZrB",
+      "token_ata": "4dAevQzRnTDLGidLKFbvYk45p3sXGoQ6mLh32cu3QfE9",
+      "current_balance_conway": 1417103.019178,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 50,
+      "owner_wallet": "DyT9xa7j2VQzegftkjSchF75Nb8SKLWcQ6M69GvbX1Nw",
+      "token_ata": "GAGR3hYEwzChEYyWa9Xb8ZYeAm6zK9C9C1tJR3gVPhzi",
+      "current_balance_conway": 1266946.792058,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 51,
+      "owner_wallet": "DRB4zCbMLo9Zvgao6LewLrxb5z4AmdH9982jvgmfE9TW",
+      "token_ata": "Fx3bpopUBqYUiFU49hxiNamnQxibXQUrUhDPoSM1n4GD",
+      "current_balance_conway": 1253532.755736,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 52,
+      "owner_wallet": "CR5pVRoF2LXQFAT3je9ZSFcafyRviazk2bPpT4jPHeB1",
+      "token_ata": "8azPVuVqd7o2QLHVWKWhxoTvXqgByvZcyXhWTgTDWG2",
+      "current_balance_conway": 1242594.601457,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 53,
+      "owner_wallet": "Gc6e5d7dADCmdZ3Uamuhik4BS6ZJjGRGMYXd5TUU7VJb",
+      "token_ata": "3eBffiUzHjD8wNKG3dU53Hwv3do3RFtyGBXP47zMy3CQ",
+      "current_balance_conway": 1232847.227963,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 54,
+      "owner_wallet": "WwfPZVNdrjpqkJLWR6qA8i1KZ4fJq7FfH43LhqK8ag6",
+      "token_ata": "CAu4g4SDYK3zUcpeRG4tku1imMJ8oPjo5nNQu9LbdLcu",
+      "current_balance_conway": 1070323.408613,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 55,
+      "owner_wallet": "5Etx23RhaDX4hze5XkXedXYLuZAosyBuKgDooYiCHgw1",
+      "token_ata": "GBCwxDMWWvuP2GjBLHpndPFAdqrr3kk4QWW4yiuUQY7f",
+      "current_balance_conway": 1040713.467981,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 56,
+      "owner_wallet": "JEHWpL1k4Yr1TrVX9BQtEFmDPAAh1xc257TLkhRiYHNt",
+      "token_ata": "318mtsv4H9wqP2Niwf3zgXkyg1ZZWVQZB4zu7qwKmuCz",
+      "current_balance_conway": 1038923.542044,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 57,
+      "owner_wallet": "A5rCtxkFUzJffdoLWTBagWdB1MjiPHPyHuP7QZYNW4F7",
+      "token_ata": "5g1Zb6LKpK6N88GmYAYNUGUTNHuTzejKd5HnSx8HWC9j",
+      "current_balance_conway": 1030994.639441,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 58,
+      "owner_wallet": "2u8j4MkhSqsdSXadntcVzWWewNxtnBQSC7ncjxHEfCtz",
+      "token_ata": "3RGHAJX1B8jRC4MpqNBZq7psacNbF1SnNFtk6RiC5oDx",
+      "current_balance_conway": 745778.687138,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 59,
+      "owner_wallet": "KRc9CXL65r6WNVxUsqfA5bZYKgmfHS7RGxs2bDkdz1o",
+      "token_ata": "5onw9GdepnkjN76ytXijffWYNqyCTerUbAeiDq9R6dFt",
+      "current_balance_conway": 739615.295922,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 60,
+      "owner_wallet": "CG48qmygZXHMKS1uPSuyociYz71q3sz9dCRja2iJ3uG9",
+      "token_ata": "DVrRX7rnMdJxzJwMcS56gkwUVeVaUWYN5jVunGymdtbV",
+      "current_balance_conway": 721050.946874,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 61,
+      "owner_wallet": "7w3GsLTRdqC54dmYcyrsCvaEJbNNAfBB6BVK1DfLEBaK",
+      "token_ata": "9n61CF5xjEwGV2jsgQUm4PT5dS4Q7bMpih11sSot9pRw",
+      "current_balance_conway": 694389.928385,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 62,
+      "owner_wallet": "6o6HFWtQ1Grg5dHugES4V2XuiFQSPEt7VQLbkhHSc6sb",
+      "token_ata": "43TZjvDvpMLxmmcoSfov9ghivN3m5mFU7mqeccfL1Kdr",
+      "current_balance_conway": 668399.145004,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 63,
+      "owner_wallet": "FyydqttnfmPG2akgowBCno5DNWzKqofMHjkJpNceRyNM",
+      "token_ata": "AjhMhq3Jbz4jZ8D8S72SB55kUfz9xRViCLnjWFTQ3fob",
+      "current_balance_conway": 573589.561495,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 64,
+      "owner_wallet": "8bv6Qj3c5LCoNQxXPoNk1oJPVq6KTJLbChKpjBznosLv",
+      "token_ata": "GD1ZX3UJDNCQMG9saUZRwj7ZiqfYSqK9kYz1cK8TjF6b",
+      "current_balance_conway": 524570.569519,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 65,
+      "owner_wallet": "A6JLnVCra5nquRRhCGoKmJz2YeAdY9DWrrLFGyxMnn4h",
+      "token_ata": "Hk6f9X4nxjmUG9nLECFbfdXUkAQY4rHoLi4EftUmnwdA",
+      "current_balance_conway": 429314.145786,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 66,
+      "owner_wallet": "5RC741kMn3ct6eawXWtHihDAHp3BCob6QcdNn2Q5UpiA",
+      "token_ata": "6kfvxfHqET39ABrTTxsH499duSyekoaX2YZMxWZ7mk35",
+      "current_balance_conway": 425139.766928,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 67,
+      "owner_wallet": "GC4BbAsxQxQe5K2dyvtHip8Z5Zt6PptcZVcm9HNWfoWa",
+      "token_ata": "9vYbY1fRicD9pXYtJPmRUSkEQqQwaemX1zh3gD1fvfHD",
+      "current_balance_conway": 419951.014193,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 68,
+      "owner_wallet": "Bxhg23uytx17waoaKTqeS7BWQ8Lk489hJD7PQCJbwL8r",
+      "token_ata": "FDkzYEf96inygDjcGQgr5yCTN63VSCYsLeS65RLPaHoZ",
+      "current_balance_conway": 407796.152784,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 69,
+      "owner_wallet": "2ukwNWGieV6rqSiFkwr279z4odMBKRna3rLGNKLNKUbS",
+      "token_ata": "BCWrzDCD1BBtc2yUXrJsGCSZ8C9xUs39ruzudC4AjZUU",
+      "current_balance_conway": 401040.903801,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 70,
+      "owner_wallet": "DquUps1PKw57Eycd6PMBsuiwTc51hdH364KT7MChXRkL",
+      "token_ata": "CbAnE3m49uMiqnGVwCpD4i4cE43TipLfEN49EjdPrVGD",
+      "current_balance_conway": 377469.882852,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 71,
+      "owner_wallet": "73goE77SS2aHVaqXET4idut9HPpTi2wMH3TZpReF8XL2",
+      "token_ata": "2ujCEgu9yAg8D311WmyBBbzX4akAXBhoJp2tCHLq47RW",
+      "current_balance_conway": 369013.199902,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 72,
+      "owner_wallet": "4xpcFayDhf4Vtns1pNkvN5cgVk9WqUotw9LecBziuy36",
+      "token_ata": "EgZwsGcANSjazG72qi29PT9fn3nVA4XPmz3gmDj2hp6L",
+      "current_balance_conway": 343953.034621,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 73,
+      "owner_wallet": "DfAvMNgstKngTUjFP3HY5miBzv9mthDyps9rYUDQ2zC8",
+      "token_ata": "6D7xrv5gHLCqaj7qVMFzAVHwFJimygVukP4EVZj6HUx3",
+      "current_balance_conway": 337968.711202,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 74,
+      "owner_wallet": "C8TrXQTAPcymxtnTcxkQw6TzUDKnYqWeKGPp2SfrwJhU",
+      "token_ata": "F8ytX7s1Fbo7UfweHx6jhxTzoBi4aXpFzoGJdhvK2jK2",
+      "current_balance_conway": 322605.417828,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 75,
+      "owner_wallet": "thuuuuS6kpChqB1u61U6Y8whXfFbEq6ZVDR4vBCprCC",
+      "token_ata": "4tHP6v7JSGAJqLTfSkZaT9xR5SkswsWaksYX5wx92kvj",
+      "current_balance_conway": 322402.897591,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 76,
+      "owner_wallet": "DTeEUvLW9PfQHkipQYdKzMWjCr138HcP84sza4bBV7rS",
+      "token_ata": "HbBkBjaJqy2FGueypjwF1qCnrbSrKUagHMUCa2jytunG",
+      "current_balance_conway": 321606.698554,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 77,
+      "owner_wallet": "Gs5FHwYLrDBmCmiv5VhBLCvyiBmBYfcPedZDqR88GYeX",
+      "token_ata": "8eu6FpzfKjTSko9JWZT9uNDLAf9Ba2Rthceu7sTiQyS5",
+      "current_balance_conway": 277865.075773,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 78,
+      "owner_wallet": "AS3Ev5oschnqFFoiYkExzq8RYt5ax4CYp3w3NwMCs6YT",
+      "token_ata": "ALPLEe5oBSdLtRBnwiJP6rx9wP16GqaetaMVRhiPDyxc",
+      "current_balance_conway": 265188.422817,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 79,
+      "owner_wallet": "Bwmp6nu7EHj47ZCMGW6X3yVqy3kuwgrA2YQBX3RnjQcD",
+      "token_ata": "CCCQLhHdsSH3vhY9qwWh2yiq6M3xKnKKMzNya1ChRPSW",
+      "current_balance_conway": 263967.662764,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 80,
+      "owner_wallet": "8NRTG5sLuLgTpPewd3xSDCFParTQwdDvxu1GH5RqRA5d",
+      "token_ata": "CK7zFkJg6GCtjCttbkTSa22uJLv82h6XMpc467NSArWA",
+      "current_balance_conway": 239350.434633,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 81,
+      "owner_wallet": "DzUWpG3q1ty862jofp7bhvWdsSCqCxP54UbBqaJJQEyf",
+      "token_ata": "3SYc28bVwXE2WWfbhQQ3an8goNngQEs4xok4sXbT4tFd",
+      "current_balance_conway": 221426.216204,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 82,
+      "owner_wallet": "4ReSCt1Uq4UVWHuAw1uro2dkaXXWWT8HdAMtVWPQShAq",
+      "token_ata": "4XiMzdyA3SYoqNFt1qdNzPL2xUq4EQ7pQHcLq52zHX8z",
+      "current_balance_conway": 212172.869254,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 83,
+      "owner_wallet": "ABTb66psbacvDKKgT7X9jcPW2EyjFxAMLzxfNBdy8p6B",
+      "token_ata": "F54MWkAb4dDKB8AtsMXYDGU9hH27Xe62WUMwwow9kKUq",
+      "current_balance_conway": 211193.587905,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 84,
+      "owner_wallet": "DVFU6JsZ19khfpSu5dghW1skXo7h8FE4JAjyfWjdw8C9",
+      "token_ata": "Bdq48QzW3RuuxEM2RNmw3cSD6NYAXMR1werjdKKLSj7b",
+      "current_balance_conway": 207426.617266,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 85,
+      "owner_wallet": "BQBPcBvHvPArZexczpV7PGkbfibKzFr5QBkov947swBc",
+      "token_ata": "F9DWL6BK37etcxAdEa7CfRbKftLWvDFJDDkiPNn98MoD",
+      "current_balance_conway": 207004.78623,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 86,
+      "owner_wallet": "CYa4bLwboipDtag3dRVowqyD8uXswijKgbUpt65GBmQK",
+      "token_ata": "2m7vJa9SYmp5N1z62LM8pZ69FThmGivQDcZswzfdM5WC",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 87,
+      "owner_wallet": "Dx2HdT2RWCXqPGdH964JhzrSGdGMRQVY7n2jEYZt9njF",
+      "token_ata": "3nY1HCcXcdrZXkxpqgr2CQgzLKTxB9LE5d3R3M9tT7Zn",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 88,
+      "owner_wallet": "AXN4A7HNzncqzD9KGSbiSzE58vqvQmQxn8jhfYCKx9ai",
+      "token_ata": "4hGvPk24hymoc58bdrbxMrYhHXGbjJF92NCyvHaUg6Xy",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 89,
+      "owner_wallet": "33qkCrKgTSittYJrbJK3vK8inJ3gWU4zVCiGdYQytTUj",
+      "token_ata": "5EBFicDBnXLEVg1ZAdRwpeWkSNDbHU2VnhkgpSMMzrSU",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 90,
+      "owner_wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "token_ata": "78h638sQN6LKEkX5h2a5Xow75UfpGmLDmHUBZoEZMtWB",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 91,
+      "owner_wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+      "token_ata": "DV4AWofew2M6mFWStmtydbnf6bYiZW9nwetrCiwEjhCm",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 92,
+      "owner_wallet": "2heJbC32Tpfcb3nbUb5ER61K11FGZVfVGtVnDm6LDogF",
+      "token_ata": "E4fxKAnuF48Q67KcY5pnPxVwKQSyhdmKHaXq6BwexufM",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 93,
+      "owner_wallet": "BYSCyA2RybD9wZmR9nbWN1nGkYc4qgXy6NV1Li9fgfTX",
+      "token_ata": "FoxEKsooKHDu8egdHXfMq97bwuNBFqu9Av7MQJpH9wBB",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 94,
+      "owner_wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+      "token_ata": "Gc9svq8WFtyEaRbiSygWBvvYaKfztPk99VMy63KDiauu",
+      "current_balance_conway": 201000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 95,
+      "owner_wallet": "GbZhVGPjmbEokxx2qRnzmENCjkEHyNZ82twBJQFNr1pA",
+      "token_ata": "Cv8bZUMfvb5MMJrhagJu6Cbr6o8by91sY1t54tnfpjT3",
+      "current_balance_conway": 200000.723417,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 96,
+      "owner_wallet": "8NDxH35vM3DfCc5N4QbUfRe9xM5PkKmxLZVcJopK33Be",
+      "token_ata": "HvqHZ1Y5xJFcRNpiUQXbjmcJ5GmLTiGhCNp2e98KHmjS",
+      "current_balance_conway": 193612.738175,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 97,
+      "owner_wallet": "Ai2C2NLiSZbFQRgh1x5z6UqzD3ACG1p6QkDXDg8cfw6r",
+      "token_ata": "ALvu2nk1qZLpgBm6gf6eNLjXXWvm2CqSyscPwLyrCzfC",
+      "current_balance_conway": 192989.904446,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 98,
+      "owner_wallet": "8mtaMFMbZeSQbGmuPpbWpR7Kr92MNSx6sPDQabaRASXT",
+      "token_ata": "BfrK2S6FksjxDmRHMbYkakfGYyQj1E4yAc2VHi86kYBy",
+      "current_balance_conway": 188396.670659,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 99,
+      "owner_wallet": "EUUL7ZCMpspGCJSWXhAMfmRYnChXLwe9daFHd947hyex",
+      "token_ata": "wmQ29q2yPhjv1SxZ7kHXDmgLbQBkrZfp9S7xvaEzKZV",
+      "current_balance_conway": 180595.203714,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 100,
+      "owner_wallet": "A8oRJq4tkZRrZFDRNoPJaPYfKCc6V7xwPVao3BhVPGu5",
+      "token_ata": "CPcwxs15h4n2tRsjURx53gu8zwQSygAkydEFf9AyXPH5",
+      "current_balance_conway": 174646.883505,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 101,
+      "owner_wallet": "62Qg7JvfavbhVq3adNDSvnQ4mgSGPixCFpdne3NZ8vqz",
+      "token_ata": "CyHrjTaQyogXhbHKXyNnvvVakyZbg5GGYk4FF1CYXBL5",
+      "current_balance_conway": 172015.269489,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 102,
+      "owner_wallet": "4F73Mnt6qSs7SRrSDxzSYHJoFMyKZWW2MW1UFetasrKZ",
+      "token_ata": "V4HVqswNp4LJ7tSJj2Qz4eXT1SY5M6kurUsscWTC9GR",
+      "current_balance_conway": 171481.336655,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 103,
+      "owner_wallet": "4muwe8GMB6XVFiGWTgCEC2v1yriTH4XWR5qmwU9aAyUX",
+      "token_ata": "2c5r1N9XXgiHE4WVmKgByVtzwPD3ogg2dpusFpfxGQuA",
+      "current_balance_conway": 168666.361329,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 104,
+      "owner_wallet": "5vwQiye6NZuXzpRkk4AcfvjnUFd9gGBRHsHxLKujfPqu",
+      "token_ata": "CARZGkdyvL6YLaU7BMywGSgf48k5FBmL58Qkhz7v23Ki",
+      "current_balance_conway": 160000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 105,
+      "owner_wallet": "Boq1UaF8gTUWdyNTSomXzK9ECLeTEAP9eKKByr4e6E3L",
+      "token_ata": "D8GB2Zcg8QCgRE2qhttXseKusbgu4DEzCU86yEMPQ8X",
+      "current_balance_conway": 158821.474824,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 106,
+      "owner_wallet": "Dqk4xTyDrRA9tmUc3MhvHxY9oajXqXy44mE5KJbrMi1x",
+      "token_ata": "HqVVYMzdSGbwZnABrWg2KFka4D7Zj1iURniaP9sTcZBt",
+      "current_balance_conway": 129822.071546,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 107,
+      "owner_wallet": "9u2e2JVXy5EccJfSTq4nF4TsUZMA8d8RzHdhzjNpskDu",
+      "token_ata": "5QtbGaMri3JwxeCpnKC8MxQwj2veZmupVWydbZMUBNcC",
+      "current_balance_conway": 128678.604995,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 108,
+      "owner_wallet": "BefMqEfPfCx7fwSsCyqwcQLYMF9oJWBkThSkit8nAeZD",
+      "token_ata": "6RMnNTLkZ5cL4HzoYPqwUZ7XzM8iaeXx9cd5b5RF5MY7",
+      "current_balance_conway": 127878.474281,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 109,
+      "owner_wallet": "3AfFEnpxmL6TouMXnyHgRWStvAkPk7sBK1izHno8RFcM",
+      "token_ata": "8Yc2wLrp1b5qpvAArF2uLmZHgfqJVPRGGt7CbAaBvi7v",
+      "current_balance_conway": 125310.739975,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 110,
+      "owner_wallet": "8nfAuo73LaNoTY51yWpue2GY6o8nUwUPRas3vJqGb1f9",
+      "token_ata": "69CabJiL8SRSy375jDvuhmZk94b2VdhGXp6cRnhFo4zR",
+      "current_balance_conway": 109057.162039,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 111,
+      "owner_wallet": "EFSr396A6Jh7bNCSujGRLMkyXspbWitEvjNVatGD56oF",
+      "token_ata": "95PcdNmHGJKZeBKMhWNR3okzR8ucU2jCtbE2DT29cAi1",
+      "current_balance_conway": 106983.063858,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 112,
+      "owner_wallet": "6WvQyMWcADKJ1eUMzfNNYZEWcnRSgCVUiLY7tfVPtN64",
+      "token_ata": "HA1syRE9LzzkdpEWYoFtwVMueoMgKbp5zHJ5LX2XJ872",
+      "current_balance_conway": 103145.30992,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 113,
+      "owner_wallet": "A8A9GoxfmcjY2QAQ8tYS98SqDBF6hUFDmxAKBsLw29sL",
+      "token_ata": "Dmjg4nCo5KDmGaUFYSkoo5riSmFt6FMqfkwydSSKMs3",
+      "current_balance_conway": 101000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 114,
+      "owner_wallet": "NALUxTJsozrScVNzRWy9LAg2xoC37RXNNZyyem76kmc",
+      "token_ata": "6A1VwLn3YkR3ko6yjbNk9rB3uRsJLJZvBja5f7vQ6Bse",
+      "current_balance_conway": 101000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 115,
+      "owner_wallet": "77777nPhGvFUVAj6uq8MGyLneBt4SMwCScYZDzzztdsa",
+      "token_ata": "9SeMbtgCYkqjThwFHdP8HqGTFR2vyeCzdV2Rkxjf53nC",
+      "current_balance_conway": 101000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 116,
+      "owner_wallet": "8RvqEo9pqTmzhPbaEcnENY9WXJdRqHFWQVFqKA7QCCs5",
+      "token_ata": "FtawvEzhCo1cwg3T7W4uY2oXBprK4DrCDRFDTLTVDNgf",
+      "current_balance_conway": 101000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 117,
+      "owner_wallet": "34FKjAdVcTax2DHqV2XnbXa9J3zmyKcFuFKWbcmgxjgm",
+      "token_ata": "8EUbo2HX6zVFpeyNdMe2pEtzxddAyJT1yT9S35R8aC1B",
+      "current_balance_conway": 99837.571849,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 118,
+      "owner_wallet": "8psNvWTrdNTiVRNzAgsou9kETXNJm2SXZyaKuJraVRtf",
+      "token_ata": "AksDhuEcVpFirWS7KKdqVYqNCGpq2nZBjbAYFfZ7ojFq",
+      "current_balance_conway": 92642.901193,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 119,
+      "owner_wallet": "Agbrbho2Wey3tPiTy6Ryk2rBmMsSNPEDdr1BGnhf5sCR",
+      "token_ata": "62zRaUvHisExfHG5YrcdeKiE27YkfmMW7JMJMmr8x276",
+      "current_balance_conway": 86136.976604,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 120,
+      "owner_wallet": "fSF9j4ALVQPGmmE9ABzUfsHvQ3GnCRmV2YHUGvJW7pY",
+      "token_ata": "FU5xcGUmD3VGG25X3tVFNvuR8tHT6k8XLC8SyFRgjcfx",
+      "current_balance_conway": 81095.754348,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 121,
+      "owner_wallet": "2L1NtqyuY8Jkt2eJ2nV6E5LohsSuhxa65NS9yhHCVpPV",
+      "token_ata": "BusP1k3Vbtq9iHZ6dmnpFJryjABehwmGA9bigKkAGaiv",
+      "current_balance_conway": 78902.415188,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 122,
+      "owner_wallet": "6ooVBXhnqAXaF91cu49YmWhoFuE6WLdZWTwNYvTuhyBd",
+      "token_ata": "3YxjRt1d9pHGvHL26C2eP53BrBCQzMni91mzoQbqVn3h",
+      "current_balance_conway": 73217.509455,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 123,
+      "owner_wallet": "6PTFMAtRZpjNDpKZ6JogybeMgj6T41VRrwvbZNFyeKrg",
+      "token_ata": "BsKi7cmS6UAhz8h9QS8eKQSNQVSUE7MK9vP6PMMuF37T",
+      "current_balance_conway": 66180.248191,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 124,
+      "owner_wallet": "Hzs7oqvb18z4wF3xKL9GPzSorPiUWiwZgbDry7reG4vY",
+      "token_ata": "E9syrHpHx4RpVnEbJ5ehbgCMh2WTHepBWT3XtpLNU1t8",
+      "current_balance_conway": 65744.910617,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 125,
+      "owner_wallet": "4gMkXGjQpTTnnzrQnwWorVGbrzPhRpWYxXaRFD4qXLxH",
+      "token_ata": "F16awPrjgxEpkHPFoj8YhUoBhZMzc42znMdpVbnSwpph",
+      "current_balance_conway": 63022.298715,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 126,
+      "owner_wallet": "57S1rEj1v4kLqmra7D5bNF5jUd4pxLUwNB4haPxPX1Ut",
+      "token_ata": "GRkMSEDXGRAygJ3V1d31fWSoGfXEe53rx1qX14hRSN5L",
+      "current_balance_conway": 60559.908188,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 127,
+      "owner_wallet": "7kEc6i8NYbshmgbVLRuy21LBZP9sa3fiCptr5DKmuBCC",
+      "token_ata": "46Pa9WTzbQ2jR2yqhSbcDbJzXFDxPZbsKCMHt4tURgan",
+      "current_balance_conway": 56097.8638,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 128,
+      "owner_wallet": "37DKJS2tVxUg3XE8ra1qUys7P9Vs8nymJenHtfo6tXfL",
+      "token_ata": "6sF37zXpPUJpS4nqTe5nxXDJTewJnkndmxsTv2GWBior",
+      "current_balance_conway": 50024.66585,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 129,
+      "owner_wallet": "25uHy56AD7QgCc2LqEKWTiEomFX4dQ1i8hcnLooHmFeG",
+      "token_ata": "9kaGjaJ6H78LNkhmGGT4FsUhuDmHYMd3YStXSAH9jhTX",
+      "current_balance_conway": 49145.783957,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 130,
+      "owner_wallet": "HfdWkoNrcvKRiCx26tUmZYARd34nJvoXLGtf9pWp3ZdT",
+      "token_ata": "DxRFZJaoqUMKCVVChwM33geyrVkQ1a65CKqWs7xFnao2",
+      "current_balance_conway": 47767.753728,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 131,
+      "owner_wallet": "CeaswBc3RJZmi9sUz99EfyXDJfy9wEBtqWXSezUVa1mV",
+      "token_ata": "2qAFNkYDkkarbuJDJQcZUjLrFVuxwNZ9rBCza9TGugQP",
+      "current_balance_conway": 45916.027509,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 132,
+      "owner_wallet": "GA6653eGabw4QCfMjVAin2e9283opW96ZfXi7TTjmnYG",
+      "token_ata": "FXAhMpvbjh9N5ifG41zuTSs9wnduvAT2rhSuLDMj6J4j",
+      "current_balance_conway": 44574.427544,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 133,
+      "owner_wallet": "GxqLNomyjGzX6oeoazCVtkrLpVmT7voZ8qxC26SdgU6K",
+      "token_ata": "AXJbFu4MYdF9LWQZEN7tzx338qjYogXVAY4DedaErfyt",
+      "current_balance_conway": 41251.198207,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 134,
+      "owner_wallet": "D2XHuUgvNfmdiCMWi1gVW6NW8y4iskFK3nfzpSyBDFzV",
+      "token_ata": "BYxDEDjAnqRk8TbGZAep1maA4AL5ECvXFw63y7PpwusW",
+      "current_balance_conway": 39266.915379,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 135,
+      "owner_wallet": "6rL9zhLHrU5dcqvxUbbhP8AjtSCE2oGFk1NMo84uTaCQ",
+      "token_ata": "GqGEkDUmtMZKosd1r3vMsJF5D8pZDLSqKtKLtqpKty4m",
+      "current_balance_conway": 35975.553777,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 136,
+      "owner_wallet": "41sLns7MG2vtF2LHBhs2bMbVi6hivUmEHVSAkTHWjsJx",
+      "token_ata": "LvrUEDCZqKLLrPHA2eyKZpniR2nuTw6kYGrJSR62CjA",
+      "current_balance_conway": 34715.818473,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 137,
+      "owner_wallet": "85UwpGJYumBGMthkPLqMbvcehAtSfa9vQKviKnV8bdxs",
+      "token_ata": "Bg3LsPQ7QFVEsy9upnPZwLu2XLDzhfBBL5wkxy5LRNNd",
+      "current_balance_conway": 33489.559866,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 138,
+      "owner_wallet": "kWuv1nQKa94AdbLDgrPBVgis4vXRY2tD1Gb9VvwJwNx",
+      "token_ata": "ArDReXxgyybz4ptdm1qfo8hG2YT9jWM9ebvgPEYyHCnZ",
+      "current_balance_conway": 32688.156992,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 139,
+      "owner_wallet": "mch8oLtidiPWGCmw53BYdEzo7kBGMZ37A2zQ7NeYSpR",
+      "token_ata": "FMQVkE9SyNdmPUriLM9TtsWHR8c86DycaF17hN6JzpTv",
+      "current_balance_conway": 32542.49973,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 140,
+      "owner_wallet": "9YUQhZdKeKtTcyvMxTa45uxTnJj1HUYDA9BpLLA3u525",
+      "token_ata": "D1aYx2z4FG6W68d41gjdKdpqRhXY7i7CWFppwZbqMVxA",
+      "current_balance_conway": 29139.262878,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 141,
+      "owner_wallet": "G276pUQs8bNGK73DpAS22Rj3DiU2N1tt2ghs8LJZTTNh",
+      "token_ata": "DLH35skAcq2UtvxZEk1k3aSAjPvGNMgyK91a5rarpgfk",
+      "current_balance_conway": 28036.642399,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 142,
+      "owner_wallet": "64DDtnYBtUKcH9gnuLCj9HqRYbPAFYcWufR3ZX9s7TV7",
+      "token_ata": "DmRgxcG7SPsWNFJ1GRYnZ1DfiCNp4uF1XC8SNPpUZWut",
+      "current_balance_conway": 26910.949489,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 143,
+      "owner_wallet": "CTTztfRbTeQidHc2var4RngKKzQEowJxKKg5CQP9i3nV",
+      "token_ata": "Fh6ZJXhCVaDG5k2vBDbqfHcKYDBCthDg1gXiskCQqzhG",
+      "current_balance_conway": 25668.312857,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 144,
+      "owner_wallet": "DYdRnLwkUhjksmY9wuqrmACzQvwMoHhrtZhdfSPpgUso",
+      "token_ata": "Fn3q8RshFedii8UxGxeM4GCWmsQRFUdBuddDAaDhDvRU",
+      "current_balance_conway": 23785.819414,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 145,
+      "owner_wallet": "9CT9bmdDHaxVPiyYvpPfCiH9RGp87TGZBRs2oTMh5UP7",
+      "token_ata": "6juxwc4KyryjnjHRT7xERnoHmMGg6XgP215SoLfysMgb",
+      "current_balance_conway": 23401.19605,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 146,
+      "owner_wallet": "72w8gQ65d8bPNVTfggvPbWHUXAmABa9xPizHgdpYMwCo",
+      "token_ata": "9KL9BshA7BzZNKknLwMLic31rkJYYeKZpC49jqPxE9eL",
+      "current_balance_conway": 23395.209294,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 147,
+      "owner_wallet": "6Gfahmxqn1VfJE1rZ3JsDZdztUKMc4F8bjR9pfu1XhWZ",
+      "token_ata": "5YWCY4hxMjgoAY8UdaCXkwoZZHhoEAw7ueECpDSV3Lt4",
+      "current_balance_conway": 22479.978577,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 148,
+      "owner_wallet": "HyZbq35GdHL56qEmGxdLKZa9YnQf8jcTjBqEvCgX3hnL",
+      "token_ata": "iZwHEMMRDDX8paYbqpxx97ciEYMgXRGdDVTuupx9E9H",
+      "current_balance_conway": 21800.915528,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 149,
+      "owner_wallet": "8gDHS1GiDrjJm9VkKwABhjAYXMp4fgnnJcYsV5srX938",
+      "token_ata": "7ycSqavEUtHz9MEeXibgKmmfuoWeSFwDUuxgFrumKC1g",
+      "current_balance_conway": 20168.727753,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 150,
+      "owner_wallet": "2b6xXi7U5gCjC3VoCjkPtkoVTEvD4bzjVWMkJcDtYvBV",
+      "token_ata": "Db8gtnspVHWMju4N3Hbq95VGxVscFdi97ZtMghwoQMQj",
+      "current_balance_conway": 18515.272445,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 151,
+      "owner_wallet": "4xYpSi7e5e9gSV9RF7RgRnCsTayGG82Jdne1et5ZuZRL",
+      "token_ata": "7BHmwCgKQTC1Qj1g4c79nsjJnu5DNi8ao7xpdsFKXXm9",
+      "current_balance_conway": 18058.948637,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 152,
+      "owner_wallet": "4SdckZHssAmbQxhttVCpDrwEFkpArRnENL3vLEiph2Fz",
+      "token_ata": "51wneGprt94a9yn5mABiAqW3bV1g479PxtZE1doBi8hU",
+      "current_balance_conway": 16978.972106,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 153,
+      "owner_wallet": "6vQtATLcaAdVPzwycFVMPMpAaxcsa5DhfPtvKUxun5nP",
+      "token_ata": "8dgg9XAA29BVtALZSkEY58XpUM2MspQCKEVwaAK8E5Ei",
+      "current_balance_conway": 15833.997911,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 154,
+      "owner_wallet": "4LNHyCqC5UwpsxGovyqa8a3FSPGhbU1hGETayZeJDaa4",
+      "token_ata": "DGrnxh52xZo4YaNVQZtzSEcD7DJi1pYHSBjcEiWA7zAL",
+      "current_balance_conway": 15680.604833,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 155,
+      "owner_wallet": "GYLqU821UNThJnhVAdaB4XgFger4ibXdJNPgnTAZWNVh",
+      "token_ata": "AugmoxKCfS4mJC9k6oYMVZb2qhasMe5mfEyP1Qw3QLXr",
+      "current_balance_conway": 15472.783664,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 156,
+      "owner_wallet": "2LfdJNU9jRZM59i1P5ALA1dd3osDiQC4U2GQwWniKkoK",
+      "token_ata": "7AP2p4ikdoXG1vBUAoNgzeJBbLazFozS6B3P7uAL1cQj",
+      "current_balance_conway": 14791.545793,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 157,
+      "owner_wallet": "EmjthfLSh5ikdhax7MbNjx267SFdeDJR5hgjeTsicJ6x",
+      "token_ata": "HpKCFZMAYuQ28JvtKoKx9EPuL79h9RVe52GwpswvyxB2",
+      "current_balance_conway": 14350.193206,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 158,
+      "owner_wallet": "AWpRoGnP2BVr2obbeKf15KXbnmYSba5dJwXnXkSBr1Tr",
+      "token_ata": "DtJztJKdBhz46XdjF6QhJ94CVSv533X9RAR49XjUAqC4",
+      "current_balance_conway": 14039.667138,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 159,
+      "owner_wallet": "7uxNQaY5hK1TdrvCLyARYHvuuC7F4tPakzQj6FiGec7H",
+      "token_ata": "ESy1NJ4DJXoQuZZPGxQtXQeYrsTtNXNVqMZhsoxXCfns",
+      "current_balance_conway": 13959.990097,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 160,
+      "owner_wallet": "4Am8shrPNXQDDydTMtZ2qkWhEWGUpfDY6aKa7DxfJ1QQ",
+      "token_ata": "6BBXsjuF3tg47wS25HwJeDRbv3BeDsBcGeL21jcCf9C5",
+      "current_balance_conway": 12842.232807,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 161,
+      "owner_wallet": "AuyK3VrkJp41MCiYxj4SGM8hyzsRcJ6z5qSbGf2taSM6",
+      "token_ata": "5azUQygTZdZVucK8YaXnCiMnVRP1chiX654rW3hu9Sx6",
+      "current_balance_conway": 12560.432119,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 162,
+      "owner_wallet": "9JRpuZ98StZypANqKjC48WsAHAhrfbBAMTvCps2ghpAT",
+      "token_ata": "9uZWCaxCeun4soR7pUPaJKg5tiC9yWQji2sXTSoEMtqy",
+      "current_balance_conway": 11598.086725,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 163,
+      "owner_wallet": "Cx97chMxwC9yqTG4qDHWcxiuEakqLdSuuyqwPxWs4fJ6",
+      "token_ata": "7HSBnjpQ85Y3gi3tVp5AMPgQECKpTNhTTnwG8SeLpTQG",
+      "current_balance_conway": 11520.885717,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 164,
+      "owner_wallet": "8kSnPTKhWnTtUXyjdQW89YvvrAp3zJoGec3Smt8Hs7AJ",
+      "token_ata": "72BtV57FVK2ULg2nXcrvXv87UjZM31JWzb15KdQ8sZ8F",
+      "current_balance_conway": 11289.468492,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 165,
+      "owner_wallet": "HAoXRYDmvXG3fSUTd6nkqiFvzrqATdng8XaWTPs92n5q",
+      "token_ata": "9qw8AYYMQ4jnUDNX9iHDk8W4GAbMq8zPjwvczUbaALRv",
+      "current_balance_conway": 10814.83268,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 166,
+      "owner_wallet": "D2C8wXHGqgwyrMbcTKBwEarjaJAdxSAX7wihR7xMsUv4",
+      "token_ata": "keYrW224iMth5yqjPjmSgyfkescudhdTRKkcE9sRXu3",
+      "current_balance_conway": 10774.759619,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 167,
+      "owner_wallet": "5L45mRp2PQdyhNZcb9b5ZhzZS2Y6n1itiKJ5uztjJ6Um",
+      "token_ata": "BWYc69e6iucHhqeAKSRTt5EV7BToiDGiNvYGaXMSJkVi",
+      "current_balance_conway": 10131.526618,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 168,
+      "owner_wallet": "3bESBFzMfvHsT6Fr9ZtzSDq1hLnAMKXLfhF4NHNzQtDB",
+      "token_ata": "FDcsZPmC9Z5aca9oF7JBoMbjkXF1Rn6vKE4c8WXjPuBW",
+      "current_balance_conway": 10085.891584,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 169,
+      "owner_wallet": "J7JthcrpJai3az1JCUZ7hZTBivictKkmta6tavNBq8au",
+      "token_ata": "EcL2C8yTGuaBjPv3UFthJMP3D9GgEHSpgUEDgZf5uttd",
+      "current_balance_conway": 10062.460394,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 170,
+      "owner_wallet": "BpXCY7hVWWiyq22TXYKryqrZEs6hozhzb42pBGepFSqm",
+      "token_ata": "8cM7T3SVcqQ7dsaCCG4zono34QfzNBwvJ5EyPYHuiCD",
+      "current_balance_conway": 9806.35004,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 171,
+      "owner_wallet": "FAe9e3yR5pQPeGNVYVgZT2gw4jqzbbgoc7KWdNhPUbRS",
+      "token_ata": "DMgeW2n2Qc9d2KitPqHmTPUMiBYtpxjTw6dSLjHsHN5h",
+      "current_balance_conway": 9514.159781,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 172,
+      "owner_wallet": "HxgxMKZT5htzvp6WkVCXdGc4tPszQ233QDqAfVoWTqta",
+      "token_ata": "GyGNrNtvfWja1s8sTpbxsseHRFpZeeJwP8V3cueN8LbU",
+      "current_balance_conway": 9234.236077,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 173,
+      "owner_wallet": "DoHfgBciRYcCBco59SRvXmu9QHmqfZZjKyVyTfVZX4c5",
+      "token_ata": "AuDduZY5RLqmQ5N99phzHdRpvAsVHw2VrFd13dvX4RmX",
+      "current_balance_conway": 9121.596263,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 174,
+      "owner_wallet": "8BV8E5XsWTMo2dFnZzKut37Y2VGYcB8DqmXfEZJvYq6n",
+      "token_ata": "CREyyrg9kBR8UJ1ERRF2s11vc7Ck1KuCBQhCR2Y5xVXC",
+      "current_balance_conway": 9061.950748,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 175,
+      "owner_wallet": "Pmvr4faxYRMHaRygAJLNGnTJSnAB3grTn6cgoHqc4yF",
+      "token_ata": "3WgbtZKRbwWvZE6A9JPoZQAT5XzhBMrWU3kQpqybMboa",
+      "current_balance_conway": 8241.362777,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 176,
+      "owner_wallet": "EDBuY6T1uWTA9q5h1jvGU7Xntufzu58sxYyPCBeEX2bc",
+      "token_ata": "3yUgVes5kik3ouzMPzAhuzV3qafBK3AsKr9U5ozmY5C6",
+      "current_balance_conway": 8200.523331,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 177,
+      "owner_wallet": "FnsPdAheS62Wqoh9AzrQTzcDEg7BZEHt3mfkw54KdY4C",
+      "token_ata": "2swZDLnidsMSjUAi3q5DKXKNZEyc8AYecKwWERCc15Rb",
+      "current_balance_conway": 7962.568421,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 178,
+      "owner_wallet": "BaoMpUuJFgGrnpYM6GKtw4yxETwR5yMDjqh4rP8zU1P6",
+      "token_ata": "Bg3XDvoNU7HA591srU8ZkLwxHxwFA5S3ipkypoUrzcqy",
+      "current_balance_conway": 7577.171953,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 179,
+      "owner_wallet": "CwdBro9yK332LEBwrhHtAAg6iuFUM1kpyzGURJupWiAG",
+      "token_ata": "7PX25QPsRxnuHKxTTWqrcdW2HyvvGjrXUtENt6y81ZJv",
+      "current_balance_conway": 7487.314253,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 180,
+      "owner_wallet": "2rKJDWpVNg2NsfFZ9u7g4nfceyU5r7taUmN63Qrr3ek1",
+      "token_ata": "Cxq5sWae33TAVUN1TNfWvQJ9Roe4rrP2BDMoCfFNCVdc",
+      "current_balance_conway": 7161.003396,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 181,
+      "owner_wallet": "7QoTjc15WNqZnRqBnR6ie81XSbfUDHz4bRbcqKxuuAGu",
+      "token_ata": "95B85QfsUCEVGbi1Zeu3mhWhRdnqsu2qcwXKzybDVBb5",
+      "current_balance_conway": 6967.452774,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 182,
+      "owner_wallet": "D1gb5aEfqAG67JfimGkAKhjAMBHL6qZudELDUPWzohJ5",
+      "token_ata": "56GrNATHRVr1GYJaXitUyuJop6YjffkJHhaXTxDJHUmU",
+      "current_balance_conway": 6960.417094,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 183,
+      "owner_wallet": "68rmDJte8zBSFwdADJDZoBENEBT87jHnQRhypFQFRP8k",
+      "token_ata": "ARoaLsA4FZXUP4Nfo7ryXv2gJdHxEYre45N1s7P6srfq",
+      "current_balance_conway": 6916.610916,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 184,
+      "owner_wallet": "FNSyBEFvMLtjkMAyN7P1a38Hij1GhNe5FQCniwregjRc",
+      "token_ata": "2Y4NekzmzxEPNFNHrHuDtxM9FmfhdMpwdCnagXqqsvE6",
+      "current_balance_conway": 5809.226779,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 185,
+      "owner_wallet": "E5HFsXLDPJQeCLVsc5FDugNjp3AXB9NA466Nn32akd6Q",
+      "token_ata": "ARBTAFjbzKMqRnYNrDMuM6Kadjb9ePwYsRXEqL4QUQsM",
+      "current_balance_conway": 5642.079852,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 186,
+      "owner_wallet": "B9mCSbFMUk5RHSUA2ByapmuQBheHjK3Mp4Ri67ZTXZiJ",
+      "token_ata": "DzZp6EqfpXER3GaMNYorieG8y7pkmHBQ8Zpea55TfitY",
+      "current_balance_conway": 4908.963985,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 187,
+      "owner_wallet": "ChFKEyhAaUg3TJEG5JEA2Wkpfc4xH1EPzDDL6h9jUkPy",
+      "token_ata": "6WZy1D1v5pjmphqNwExHxnNFeNrNXKTuuAtJxhxYN3eG",
+      "current_balance_conway": 4887.411304,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 188,
+      "owner_wallet": "Hv19tU8kRofPLjkSdiTPW8DhBzdu5sNGpZB8vN6cGYrn",
+      "token_ata": "e8AxXatXTcZUjSMTTDFEVTrcoPiJTQd7tWNB89F8NNT",
+      "current_balance_conway": 4610.868817,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 189,
+      "owner_wallet": "5FH4mqhC4L6H4rmRUi8WNfJxThQuZKPEvrN4jYtebgbN",
+      "token_ata": "2s3YNstc3ZDrkE9hVyeG3LU9PFuWBYP4cGpFKdVgXu3k",
+      "current_balance_conway": 4533.908523,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 190,
+      "owner_wallet": "A52hnQJ74LpgQrKrxrQYwA8F5rkYYGz4UAbxCXspnkn9",
+      "token_ata": "GtS7U9WBA5fCGoEiziiG6FZaEcj8N91LmqAXPCbMKQbJ",
+      "current_balance_conway": 4219.337563,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 191,
+      "owner_wallet": "BEochrdGhm5pcKVF73DURYrGo1DLzxq6bBcUBphQR64d",
+      "token_ata": "ozXD6cayve76mYt7SPe9Nckj1ybuhiYPew8JnTvfuxv",
+      "current_balance_conway": 4159.339787,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 192,
+      "owner_wallet": "DykqFNNbWuYnPcwLE8jofoCzTFSxZ5XZfWYHqFaeRVRY",
+      "token_ata": "6rDdLmW3Nt4F41HBrVWnGkTZDrhDjr8H28uwHL4cSWy1",
+      "current_balance_conway": 4158.322976,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 193,
+      "owner_wallet": "498g1rVnFcnjBjpfw1xyqA1WvgQXUU8RWuELjxkjAayQ",
+      "token_ata": "5edfwUYo2XrtKaHvkyjNtcZjDy2Xwtoc6a2osjXCbbhp",
+      "current_balance_conway": 4000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 194,
+      "owner_wallet": "J9WiAZKf8JnCkHFL8fLCCXdEgdoLjLRqU2EGsDjdqYga",
+      "token_ata": "AiXgwX57jdkgb1wexoG4YHA4Qwpi3p8jY7S4VWzGKR3o",
+      "current_balance_conway": 4000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 195,
+      "owner_wallet": "H2QSGECp13sFLJgdTsDtayX3dk18Dm6sQMSQKcew7Xzk",
+      "token_ata": "BoRapwtzMB9Xp1dLtG6pAeR1pxSwVimKB7ChaYtt6wDr",
+      "current_balance_conway": 4000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 196,
+      "owner_wallet": "HCdtz9BD62siSevurcmb5aKhBPNCqeBVDuCPQe3Pdhn",
+      "token_ata": "E1X8TUqntgXLxTkSKcE5jVnsjsTVmLPsy9mmMjpN6mD",
+      "current_balance_conway": 3945.807982,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 197,
+      "owner_wallet": "GaneYDwN2UjLTM2GETr7GWPxwDi7SDQWzLU3xdkUtuCQ",
+      "token_ata": "78DgndHtPba4meNw4nuXuijHfxiZmXpK97gN7rtgk7st",
+      "current_balance_conway": 3880.57014,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 198,
+      "owner_wallet": "2euZPg7wN7JZR6Axk7fMRfpU2u6qZy9UrFwzp3sgEnuT",
+      "token_ata": "CnXxWPfq9kh96QY2DCNeio22qbYvCqaoXGJN9k7Fd3z4",
+      "current_balance_conway": 3663.798087,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 199,
+      "owner_wallet": "52bhvRUcp1tMXWLNwiX7YDgauqfSek75BhfavDagzVzB",
+      "token_ata": "2boExGQSjquHpAaYDWyVEvywQMiFEC9wEUofRAddyZHv",
+      "current_balance_conway": 3553.726504,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 200,
+      "owner_wallet": "FFwKgarWZgNhnz9CJacsrqKrHQAhj25gN27ccQEc4wqq",
+      "token_ata": "BvQtrWRZJ34MRzfkFZGYMK1YbniA9WgRb9wKxW9wX9n7",
+      "current_balance_conway": 3400.353741,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 201,
+      "owner_wallet": "8Zf2SWDWNqZHHK188GguzGLbf6dimtME6SJL5bwaJRPL",
+      "token_ata": "9gxxcM4HzR2nbTyvNdhjJjwi5ofhT3EYa4puRVSzyzfs",
+      "current_balance_conway": 3249.56012,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 202,
+      "owner_wallet": "DycvDfbXhDFw4DntFX9ihPvLmyzMHQZc8Jr3GdQzDGeP",
+      "token_ata": "8VkRVcQMTyCAYFc3BJkeqLAD2g7cBnYEJ2S9Lx7AxMag",
+      "current_balance_conway": 3226.350668,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 203,
+      "owner_wallet": "EQruFHWbQGMBtTMmzHtbsiRxZc4m1CxEp8T9eGWvhHMs",
+      "token_ata": "8ZcfJGgpZsEegABo1Nd1NNeGNTpxLBkWQY3Eq1XHuTCU",
+      "current_balance_conway": 2911.107527,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 204,
+      "owner_wallet": "9SEmT6h9MdAGkf6bZeAaqhoBk6HGmDPXG9aU4W7fMJ6b",
+      "token_ata": "6PBZBp6DgxJh2qg3p2BGHuojtGofiwUbfkcYzynhgtcL",
+      "current_balance_conway": 2878.483997,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 205,
+      "owner_wallet": "8L3QsgbS1sHimWBBswMgfRmCmPcMhEgsGP9yCR3nV37f",
+      "token_ata": "2bTCZvGkquk9dcHa2ETpPi9DbB2MS8wgau6EyfTyvtHP",
+      "current_balance_conway": 2866.869309,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 206,
+      "owner_wallet": "29Vnbggu4pXunogJsXQmD4nmx76UyukF3sEttbLRqV69",
+      "token_ata": "C9uoHp5oJ32MbmAQ8LDhVUVeShmfpTTD3EfL35TGZwJM",
+      "current_balance_conway": 2807.639694,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 207,
+      "owner_wallet": "BeVWngxrjUAaW6ADZRAKRGJ3QZG5HvNDGFNHrFzgpB2s",
+      "token_ata": "FeYyXsEtJAmQ3oHAcJeXwQKwHBFVeuxa9eh9u8Uv7zoQ",
+      "current_balance_conway": 2610.830243,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 208,
+      "owner_wallet": "5ExwU6r7SbPsQHi79yEp2yRgu5Jy8rYXBweYtZw2Zf6M",
+      "token_ata": "E1YutGA8hg9qoVhehb67c93oXjsJLGioF1ShgMBuuCSw",
+      "current_balance_conway": 2469.167806,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 209,
+      "owner_wallet": "DBarhjzc6TBNmRk6GLKBULiJLoZByCq42heNJz8reMXg",
+      "token_ata": "9WEKA2KDdQoPMDJ4PRWKXJrQES6mfoe771QydM7EFZhY",
+      "current_balance_conway": 2439.240986,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 210,
+      "owner_wallet": "FpCw9qE3KNhDfV2YEb1p6bFkfzV66Nhx5VmXe5QFiqAX",
+      "token_ata": "DggeWwNwQZ1KEqqR4grhEfsW33w8t4oLHmRp9AU6KTSi",
+      "current_balance_conway": 2194.743022,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 211,
+      "owner_wallet": "6ps2kWVo8dE2tYMDmhagLUhqp3xShkpjJwih7Kk9wx8a",
+      "token_ata": "FQVhFBdtr2MzA1gyfL2N91qxAxZfWcGaHnXPrbjpSP87",
+      "current_balance_conway": 2157.731408,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 212,
+      "owner_wallet": "HsJsrWacovJpTXrrWVQWka1MisQvzFGBvw7LYKpvLKBJ",
+      "token_ata": "4KCaGzBdcx9WBfGLAKYR19repfB9zRkHKhvcJusGYPMn",
+      "current_balance_conway": 1885.053682,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 213,
+      "owner_wallet": "JCHdrzhfZTPByKmBEj5gfwq4EvDBURpTfDQpdnJpCJYe",
+      "token_ata": "6TnzgP5ndR6LGX6HqeKQHYTk3JfS2ApeYj9j4nf2d4dz",
+      "current_balance_conway": 1801.957411,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 214,
+      "owner_wallet": "sobLmyY3kjTYqk2r7Ui18PC6YzHUBDaD2tk6PPNAv4o",
+      "token_ata": "Fy74DsbdopZEjFrbG6PVHfqUCyCyuz7PKKevKek2kyg1",
+      "current_balance_conway": 1772.776214,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 215,
+      "owner_wallet": "GATKuni2Gz2q4JnqmGKD927HsLVunr29SD67xEqFERW1",
+      "token_ata": "3HGscNFiHeGWcZqgDj4Z7BFNs8asowShjk8fKctHpGSq",
+      "current_balance_conway": 1713.165408,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 216,
+      "owner_wallet": "CxQvf2yA3b38bPHb848VbY7YYk5BTdDYxHuZhTmoDHLA",
+      "token_ata": "H8kaRnRTSYwCNv3898d6brrebL3dUKV7XfW38jVqGCNu",
+      "current_balance_conway": 1629.900589,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 217,
+      "owner_wallet": "AD8TmZaeozekffUWmoY1Nv8LcYGRYctJwcfxNAAcd6bF",
+      "token_ata": "Cekf3mJebSY2XrTqLoJwwu54pL2w8GxmwV51ohsCrdeX",
+      "current_balance_conway": 1542.137381,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 218,
+      "owner_wallet": "FfndKMREnu3XHL4xoqyAHvAn3cdbi5xUrBL97vNZx3Zf",
+      "token_ata": "FSaHNaBuswH2LUfuHehng5T9DF8S37zq3SbdZSMgAfVB",
+      "current_balance_conway": 1433.321426,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 219,
+      "owner_wallet": "CvT77TrKG6TYoP5ERS4ZthaxssBc9Qj4inv4jukjiRq9",
+      "token_ata": "A4gsXuSoFRgSgM4t8WAizsqoH8VoSg3B1jhMtFBnkUaa",
+      "current_balance_conway": 1316.487177,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 220,
+      "owner_wallet": "8yU2ULBkSeAhARS3nZnN6cL27i6pa7iMukFwue9C3UkU",
+      "token_ata": "3RkPUAFby5GUmFP4E1haXzTwRpkCuqUvy475KXP5NeUp",
+      "current_balance_conway": 1245.423333,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 221,
+      "owner_wallet": "4ugDhHJ8XDXAeABmrNmGffFaLbJb9BkPyiFGVSV9ocwo",
+      "token_ata": "5MAPxKxioJvughW8n9c8xfHRKfN2fTTnFUBNwKsLVEvY",
+      "current_balance_conway": 1000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 222,
+      "owner_wallet": "2yXwy5Dsa1XtEXcsrkFVRJeyuWD3qKkMN3pP3p5VTW3V",
+      "token_ata": "5RBNCYAoiNjKwYedCMjvqaFzTpBhXaS9h1VjWgyaFLt5",
+      "current_balance_conway": 1000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 223,
+      "owner_wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+      "token_ata": "6yLDmVrMPnxr6Qg7h4QyfWfStiakLfTYfiyyyo5XxL34",
+      "current_balance_conway": 1000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 224,
+      "owner_wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+      "token_ata": "76awymPEDMkpVWFXaW8x3Zi23E4RUwazVhLPSLHoAYDZ",
+      "current_balance_conway": 1000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 225,
+      "owner_wallet": "MenuxY5yMzJkeKZTvDTcovjh4fuJHMHhJyjJ5v5LzG6",
+      "token_ata": "GmMN4C3DQEQZnY6BEfXxREVJkVNh3sGiGCwrvGutFqY2",
+      "current_balance_conway": 1000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 226,
+      "owner_wallet": "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+      "token_ata": "HDWmXTnVgkBnNMxamUBVyfEyYkrzoyXJMDXDgeZoXxK1",
+      "current_balance_conway": 1000.0,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 227,
+      "owner_wallet": "EjRtqwmje5p2eNEqHW2xHn8x2ggzuhhXZK1TeSKoUVot",
+      "token_ata": "9tgiRVnd2ar1eDpNZDp9fnwPzDqhv8fM7ic3iKrwwu3L",
+      "current_balance_conway": 977.905122,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 228,
+      "owner_wallet": "F7665xcfojrAHK8ZxRLbwcHgMwApCSmK2HkFeT4Ci2jH",
+      "token_ata": "FWi9AV7h8nDeFiXpKekDFQSw8wyVmAiakJhTRcmyY3Dd",
+      "current_balance_conway": 920.090536,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 229,
+      "owner_wallet": "GkuR9LiGX2id3R6ezZvEVVzeqY8J8YNprKedvhhz5Jna",
+      "token_ata": "DQx9SzZS4XKgoXpdwP1hYgyBvjqQz9hyeiE1G7DT3ugw",
+      "current_balance_conway": 901.679817,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 230,
+      "owner_wallet": "3xMFFPihCVPq8XuEBwphswkbrbEFha81kwLJc9hLBz4i",
+      "token_ata": "29mm1mvJGC5qjfBemvDqo8aTVTvQgFUD4MNK4Wz87LjZ",
+      "current_balance_conway": 895.828032,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 231,
+      "owner_wallet": "CMWhqhp7qD5wYfaZaw7iLAQhtSnnnJQm4QW8jfmpdV5R",
+      "token_ata": "2nmBZHZckXVJju96TkyDM3VzbaTYgVSrN7miKamu83Ck",
+      "current_balance_conway": 886.879387,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 232,
+      "owner_wallet": "64qzhe5ZJLPM16gEUdFqGcumx7KXENhzn2W347rTnxmK",
+      "token_ata": "92FtMXuyppitLrEmZh62YjW4BUrgXjft8dfQYFo6tfv3",
+      "current_balance_conway": 844.242894,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 233,
+      "owner_wallet": "EPMcq19BpyfU9XA616A5aVh2K1dxN9z6jqtnW8rnkU7j",
+      "token_ata": "61TAxPnC3WBHi9cnYpihDYoyzVw9QHBKVrsEF7ztg4ab",
+      "current_balance_conway": 811.688971,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 234,
+      "owner_wallet": "3qVN3id5sGiwWzPWkGKTXYpukqELx8darVRpxbDBGkoj",
+      "token_ata": "BqpHo7F135eqjh3EJQB8yn2QkS195WRS62tU8rzYskXQ",
+      "current_balance_conway": 798.676815,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 235,
+      "owner_wallet": "BcX6WpC71Rk8ofYQtsVLW6jFtV33NX8GhQvnKxZoLPDh",
+      "token_ata": "GVxn5gYTta21aLVi9c7KSJyCEBK16hgm2hMURSZwfwnr",
+      "current_balance_conway": 786.055114,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 236,
+      "owner_wallet": "FvjkeXeosqKsgUa8y3KFsH34cfT9WFyoryEHBJZz7dGJ",
+      "token_ata": "EXaHx16tfacbdCpHBQ4SUFLwDfkiG5DYvi6itesHU12f",
+      "current_balance_conway": 751.181976,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 237,
+      "owner_wallet": "2k2H8iVtdeTwobeSPAS2UsoR2SJeEALzhY7PXdAQUruG",
+      "token_ata": "986pzy69cuCSKx2TPL4GmqfmCu3HrkTJHRnWKkcBM7mp",
+      "current_balance_conway": 732.263911,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 238,
+      "owner_wallet": "AufvY3GPKFZq88Fqvk6tUYojsUHKDqq4deAKASQgvvt7",
+      "token_ata": "JD1aseF9GwYSjQASwL9TTYoV2tX5RVj6nZfoPHnGbK2c",
+      "current_balance_conway": 722.892864,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 239,
+      "owner_wallet": "4RzHzPWaG2gXQUACzu3SobSnyhXV9aMx2fXQB7DLB1it",
+      "token_ata": "6kZDE9CTa9L9Fm9xmVm2RZFgg7z3eRD5HQt5vjupnHpA",
+      "current_balance_conway": 584.984235,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 240,
+      "owner_wallet": "fmcY2UkzQmoBx6m5FLNfp1vTaR1osK2Zqd8pGT4dp5q",
+      "token_ata": "5LvSuaWj9UzQFEUhayLdsRiFWDUk1fuyBG5LscmfiZoz",
+      "current_balance_conway": 559.02864,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 241,
+      "owner_wallet": "DqwEubYgywFA7CkpN53cPG3htjidGxvhB6p2TPC2KaD9",
+      "token_ata": "722vcMqWE8RXRntwnJPDis44eqiL1VwQyyPnUFBrz4iK",
+      "current_balance_conway": 490.728461,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 242,
+      "owner_wallet": "DADDyLEuVJtPACD5LcVGY46BMUvTGVNAUoKHox7Je2Ev",
+      "token_ata": "2MGBCyiD8RTtZtvF5d1nsvghonSczrChBB7ri3Z3dViS",
+      "current_balance_conway": 410.463244,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 243,
+      "owner_wallet": "EvB2y1YM8a3twq9izbw3rKacbEf1Wdhx3CgbfAMJCfX4",
+      "token_ata": "Btvs6cfUuVMBfZKf8ZWUTwtfi1hNYYJ8ZbnShBk5yaKy",
+      "current_balance_conway": 359.548478,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 244,
+      "owner_wallet": "H8DFMgfKcXfqqHYqfBzpAZy67T8M1dcK21u1yFJmbJ9t",
+      "token_ata": "5cqt6MBt1vUoAB5x8ojPLtYKGcXpyoqtB65J9pmHDmGF",
+      "current_balance_conway": 301.122512,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 245,
+      "owner_wallet": "CjBfFXRW2Tad5qXm6pYnGJF86hsVfE3wYeFwrUX8SEBc",
+      "token_ata": "9uPFmq89rDHAUJjQw5wZqeYSy4acD5pUiFDunHzRnFDm",
+      "current_balance_conway": 300.255369,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 246,
+      "owner_wallet": "Hc7xcZFGtviSCKpBzj1WdCtmY8M9xxK55vGnJ2GyV139",
+      "token_ata": "29w14rmnnvh9URwbyxFsw1q3s8b5Dofk1gnX6AWgMN76",
+      "current_balance_conway": 247.525815,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 247,
+      "owner_wallet": "33zdNtc9NcA2GZtuRTvGSc8XxaABedRDrny31fGkDpWF",
+      "token_ata": "GMkCpZrfisa6M9oLk4VHMMVs1ANxpnoKYG7sgaRZAziw",
+      "current_balance_conway": 228.887898,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 248,
+      "owner_wallet": "VNCYK6Kfee6Bs881s68aWT6fTuJ42MAANkYTXr3uQHX",
+      "token_ata": "74wre5rFiLfaNqQzsDgC8nWgRRryuxWVDmtBwuf2ZdU2",
+      "current_balance_conway": 226.878807,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 249,
+      "owner_wallet": "DfDp62ydoHiX8ewJJ4FwPmyHgSZoL6KjmhSwdxLCW4X8",
+      "token_ata": "7BN4D7qQd6D6kcJwH9undZ72pVVKyL82cyvpzxpW8P5u",
+      "current_balance_conway": 193.897785,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 250,
+      "owner_wallet": "Eq5rvkADiKxvsn76uzHhHYkojt667kUXxi7ZV7H9vLyW",
+      "token_ata": "8VCA681jcPHspseawYUAcEtJBDGiGwd2TzLwiak1yrE9",
+      "current_balance_conway": 178.314095,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 251,
+      "owner_wallet": "E69qp3bw4UDE7xy21SUKTw5dJdMX5ma8FuTTeJKLiDFj",
+      "token_ata": "3QkG4uX1gBJpP9An3ERP3LM5X47jPk1a74mA627rZybN",
+      "current_balance_conway": 153.374767,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 252,
+      "owner_wallet": "CZiMFb63kPRXtfCNYwwBYB6TySE7z1wWkLatLU3fcPUH",
+      "token_ata": "EMuFdYPsxjEiTYr12fu3LXS9cyibGDgaRNKkZr7xDCtt",
+      "current_balance_conway": 145.297797,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 253,
+      "owner_wallet": "Fn9n3ftUzjhcmoLwXbTqJdATzamCp3xPEu4LmLSS8ELr",
+      "token_ata": "9fXog878133PJHfMnaZZkmbdTftai9Tc5Qg8yDqdVNmo",
+      "current_balance_conway": 100.811681,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 254,
+      "owner_wallet": "66cJ1CmU5pQEgNvqmasVUpbwEy3UdWDpoKJ3NRqBxaAD",
+      "token_ata": "2UfXq1HZdFt2rTwYiMSZ4eTv474bN5wAeBnxxPpjPkRM",
+      "current_balance_conway": 83.322861,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 255,
+      "owner_wallet": "Fs9RN3wAsuJKPbTmtX5eek1bhW5krNH8RkQxkFAtgNfR",
+      "token_ata": "Cb4dXpcaa9e89R24jNHkwvpvhaixUodJDd7n1dfccmet",
+      "current_balance_conway": 60.100086,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    },
+    {
+      "rank": 256,
+      "owner_wallet": "B3WsoKhkZuv5tjvXAZDJR79ochCDkzUhPvkx6461i7N7",
+      "token_ata": "96MdmbovNVMwQgQHCSzNcDRR6R6eMpySWs2FvwZWN38G",
+      "current_balance_conway": 22.231417,
+      "reward_raw_units": 3906250000,
+      "reward_conway": 3906.25
+    }
+  ]
+}

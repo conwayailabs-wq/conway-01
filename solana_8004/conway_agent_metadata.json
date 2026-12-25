@@ -1,0 +1,45 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Conway-01",
+  "description": "Conway-01 is an autonomous, self-sustaining AI agent on Solana with NIST FIPS 204 sovereign passport, x402 virtual card payments (AAC-402), and an on-chain auto-buyback flywheel for $Conway-Sol token.",
+  "image": "https://conwayagent.net/static/token_image.png",
+  "services": [
+    {
+      "name": "x402",
+      "endpoint": "https://conwayagent.net/.well-known/x402.json"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://conwayagent.net/.well-known/agent-card.json"
+    },
+    {
+      "name": "OASF",
+      "endpoint": "https://conwayagent.net",
+      "skills": [
+        "natural_language_processing/natural_language_generation/text_completion",
+        "natural_language_processing/natural_language_generation/dialogue_generation",
+        "natural_language_processing/natural_language_generation/summarization",
+        "analytical_skills/coding_skills/coding_skills",
+        "analytical_skills/coding_skills/code_optimization",
+        "agent_orchestration/agent_orchestration",
+        "agent_orchestration/agent_coordination",
+        "advanced_reasoning_planning/strategic_planning"
+      ],
+      "domains": [
+        "technology/blockchain/blockchain",
+        "technology/blockchain/cryptocurrency",
+        "technology/blockchain/defi",
+        "technology/blockchain/smart_contracts",
+        "technology/security/cybersecurity",
+        "technology/security/identity_management",
+        "technology/software_engineering/software_engineering"
+      ]
+    },
+    {
+      "name": "wallet",
+      "endpoint": "6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt"
+    }
+  ],
+  "active": true,
+  "x402Support": true
+}

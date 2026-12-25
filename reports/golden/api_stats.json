@@ -1,0 +1,150 @@
+{
+  "body": {
+    "mining": {
+      "active_stratum_mode": "none",
+      "cluster_capacity_hps": 0.0,
+      "fee": "0.00%",
+      "hashrate_display": "not measured",
+      "hashrate_hps": 0.0,
+      "leaderboard": [],
+      "measured": false,
+      "onboarding_proxy_port": 3334,
+      "onboarding_proxy_status": "DISABLED_PENDING_P2POOL_POW",
+      "p2pool_daemon_status": "OFFLINE",
+      "pool": "Monero P2Pool Mini (rx/0)",
+      "power_watts_tdp_estimate": 21,
+      "shares_accepted": 0,
+      "shares_rejected": 0,
+      "stratum_endpoint": "pool.conwayagent.net:3333"
+    },
+    "node": {
+      "height": 3816329,
+      "rpc_endpoint": "127.0.0.1:18081",
+      "sync_pct": 100.0,
+      "synced": false,
+      "target": 3816329,
+      "zmq_endpoint": "127.0.0.1:18083"
+    },
+    "solana": {
+      "cluster": "DEVNET",
+      "epoch": null,
+      "network": "solana:devnet",
+      "priority_fee_micro_lamports": null,
+      "slot": null,
+      "source": "rpc_unavailable",
+      "stale": true,
+      "status": "degraded",
+      "synced": false,
+      "timestamp": 1795879336.1974745,
+      "tps": null
+    },
+    "status": "SYNCHRONIZING",
+    "survival": {
+      "emancipated": false,
+      "liquidity_source": "mock_ledger",
+      "onchain_sol": null,
+      "onchain_usdc": null,
+      "pct_complete": 0.0,
+      "runway_days": 0.0,
+      "target_usdc": 10.0,
+      "tier": "DEAD",
+      "total_available_usd": 0.0
+    },
+    "treasury": {
+      "itemized_burned": 513827,
+      "burned_pct": 3.55,
+      "cold_vault": {
+        "address": "7hZL5BehXwonASUKRjC6an6Q9A9eadupQmBCSEc8ptUE"
+      },
+      "conway_sol_burned": 35525374,
+      "current_supply": 964474625.08,
+      "hot_signer": {
+        "address": "6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt",
+        "ata": "GSBL3Ro1FFdqDjvBjNsLuDNDZBggGZBwdKwY9kxLMB6K",
+        "conway_sol_balance": null,
+        "sol_balance": null,
+        "usdc_balance": null
+      },
+      "initial_supply": 1000000000,
+      "jupiter_lock": {
+        "auto_synced_onchain": false,
+        "escrow": "BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR",
+        "label": "Conway Autonomous AI (5 Live Escrows)",
+        "locked_tokens": 11998217.104469,
+        "locks": [
+          {
+            "created_at": "2026-11-04T18:04:22Z",
+            "creation_tx": "3R4YVTDPVbc7nY9rfrcu16NN3edx2meo7mrPH9TVM5exqSiUVsjycwpcKAMHi2LTzZwKFsosyXY7koNCrV7HjQEB",
+            "escrow": "BP5H7CWyRg9krV2FoYWzmRBkkdhsmVx1MNs91xL7RqR",
+            "label": "Lock #1",
+            "locked_tokens": 4546584.390888,
+            "metadata": "8dMuaWVMx5wEu7wR889rfbkVUQ6sWfyJRM8EQHGgc1Gk",
+            "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+            "status": "LOCKED",
+            "vault_ata": "EJeTu2sCKebJBS2sjwf35EGwW2Dwu4Mux52FMn3oP2qC"
+          },
+          {
+            "escrow": "62NLAWrqoUFNkyjbEWCaCd1X8UmFAdJTc3zkEH6KxRVL",
+            "label": "Lock #2 (Auto-Synced Escrow)",
+            "locked_tokens": 3005242.655808,
+            "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+            "status": "LOCKED",
+            "vault_ata": "3nRDXv2KmzYV97tEPsGenPQujtkqvfvZ4D5wBKeUnv3E"
+          },
+          {
+            "created_at": "2026-11-11T06:15:51Z",
+            "creation_tx": "5ksTfcNBg9aCdWLpSCAnCzQg9WMWP9D6kQrbHXPJpoKMSVXCxjUSCn3WLCYSR82hBgQ3o1cztrntN7Hf6PGFbfYQ",
+            "escrow": "F26NGeFmsgUecKw381JY2cz9cJptJSMnZiPoApFL2XQG",
+            "label": "Lock #3",
+            "locked_tokens": 1592563.723379,
+            "metadata": "CKjyGkSrLESVoLEiETDp2t72ESjptA71AVkBHGCJgCrB",
+            "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+            "status": "LOCKED",
+            "vault_ata": "9v5n5f5JQGZE2hRSbyPJmTrXq7DsyjZBcbfcErJFE6zo"
+          },
+          {
+            "escrow": "ETaQ6o6ePpuJPA2ng3BWB665rsgA1s1W8XWNaMRcaZPu",
+            "label": "Lock #4 (Auto-Synced Escrow)",
+            "locked_tokens": 1458383.373283,
+            "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+            "status": "LOCKED",
+            "vault_ata": "6iQGP4oaETPBK1NohFQzqJ3ULWyYjBBeuiunKUXTpyjm"
+          },
+          {
+            "created_at": "2026-11-18T20:21:15Z",
+            "creation_tx": "5J8zBY55WKGEGCBbNcCVtkS4VoEYRsSDfByTqDYCXawCHVotx9AnVEhpz7Ja2m9jC3p2vDuiR59SLbcdoVqdxf9E",
+            "escrow": "HAmuUxNt3jBK9ZYPiF11yoL4QeCQiSnB6YYQfq8uBBBx",
+            "label": "Lock #5",
+            "locked_tokens": 1395442.961111,
+            "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+            "status": "LOCKED",
+            "vault_ata": "ASwKogC7ByFRaT5GQkqDcDrhiQxtYyeKb8kYFK8jm7bj"
+          }
+        ],
+        "locks_count": 5,
+        "metadata": "8dMuaWVMx5wEu7wR889rfbkVUQ6sWfyJRM8EQHGgc1Gk",
+        "program": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "status": "LOCKED",
+        "total_locked_tokens": 11998217.104469,
+        "vault_ata": "EJeTu2sCKebJBS2sjwf35EGwW2Dwu4Mux52FMn3oP2qC"
+      },
+      "mined_xmr": 0.0,
+      "pump_creator_harvester": {
+        "address": "6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt",
+        "ata": "66wik6FUCJRiRBtNB2d22o6Kth6jf4EDBC1SEWKAEbdk",
+        "reacquired_conway_sol": null,
+        "role": "PUMP_CREATOR_FEE_COLLECTOR"
+      },
+      "removed_pct": 4.75,
+      "self_updating": true,
+      "token_ca": "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
+      "total_removed_from_circulation": 47523592.02,
+      "total_supply_burned": 35525374.92,
+      "x402_rails": [
+        "solana-usdc",
+        "bitcoin-lightning"
+      ]
+    }
+  },
+  "status_code": 200
+}

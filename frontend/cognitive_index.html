@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognitive Reasoning Index</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --border: #263354;
+      --text: #eef2ff;
+      --muted: #9aa8c7;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --live: #22c55e;
+      --pre: #f59e0b;
+      --planned: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 1.35rem; margin: 0; font-weight: 700; }
+    .lang-toggle { display: flex; gap: 6px; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 600;
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    button.active-lang { border-color: var(--accent); color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #0f172a;
+      border-left: 3px solid var(--pre);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .progress-wrap {
+      background: #0f172a;
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .stimulus-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+      min-height: 90px;
+    }
+    .stimulus-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      background: #0f172a;
+      padding: 14px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+      width: 100%;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 560px) {
+      .options-grid.svg-opts { grid-template-columns: 1fr 1fr; }
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      padding: 12px 14px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 100%;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-key {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 22px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.LIVE { border-color: var(--live); color: var(--live); }
+    .badge.PRE-LAUNCH { border-color: var(--pre); color: var(--pre); }
+    .badge.PLANNED { border-color: var(--planned); color: var(--planned); }
+    .score-big { font-size: 2.6rem; font-weight: 800; color: var(--accent); margin: 4px 0; }
+    .domain-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .hidden { display: none; }
+    canvas#shareCanvas { width: 100%; max-width: 560px; border-radius: 10px; border: 1px solid var(--border); margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Cognitive Reasoning Index <span class="badge PRE-LAUNCH" style="vertical-align: middle;">BETA</span></h1>
+      <div class="lang-toggle">
+        <button id="btn-pt" class="active-lang" onclick="setLang('pt')">PT</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <div id="disclaimer-box" class="disclaimer">
+      Estimativa não clínica. Pontuação em escala 100/15 só vira percentil quando houver dados de calibração suficientes.
+    </div>
+    <div id="beta-note-box" class="disclaimer" style="border-left-color: var(--accent);">
+      BETA: mais preciso na faixa intermediária; extremos têm menos precisão.
+    </div>
+
+    <div id="intro-view" class="card">
+      <p id="intro-copy">
+        Avaliação adaptativa gratuita (CAT / IRT 2PL, sem exigência de pagamento x402) em 7 domínios cognitivos com geração procedural no servidor.
+      </p>
+      <p id="privacy-copy" style="font-size: 0.8rem; color: var(--muted); margin-top: 8px;">
+        Privacy: we store only a random session ID, SHA-256 token hash, language, mode (human/agent — declared), answers and per-item times. Anonymous calibration does not record IP, name, email or wallet. Retention: sessions (&gt;30 days) and rate-limit records (&gt;60s) are deleted automatically on server startup and at each new session; anonymous calibration data remains until administrative cleanup.
+      </p>
+      <p id="respondent-declared-note" style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">
+        Tipo de respondente (declarado): human (sem verificação criptográfica).
+      </p>
+      <div class="badges" id="status-badges">
+        <span class="badge LIVE">LIVE: Adaptive CAT (7 Domains)</span>
+        <span class="badge LIVE">LIVE: Free Agent JSON API</span>
+        <span class="badge PRE-LAUNCH">PRE-LAUNCH: Anonymous Calibration</span>
+        <span class="badge PLANNED">PLANNED: Population Norms</span>
+      </div>
+      <button id="start-btn" class="primary" onclick="startSession()">Iniciar Avaliação</button>
+    </div>
+
+    <div id="item-view" class="card hidden">
+      <div class="meta-row">
+        <span id="domain-label">-</span>
+        <span id="progress-label">0 / 21</span>
+        <span id="timer-label">00s</span>
+      </div>
+      <div class="progress-wrap"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="prompt-text" style="font-weight:600; margin-bottom: 8px;"></div>
+      <div id="stimulus-box" class="stimulus-box"></div>
+      <div id="options-grid" class="options-grid"></div>
+    </div>
+
+    <div id="result-view" class="card hidden">
+      <div class="meta-row">
+        <span id="result-title">Resultado Estimado</span>
+        <span class="badge LIVE">LIVE</span>
+      </div>
+      <div class="score-big" id="score-value">--</div>
+      <div id="ci-line" style="color: var(--muted); font-size: 0.92rem; margin-bottom: 12px;"></div>
+      <div id="summary-stats" style="font-size: 0.9rem; margin-bottom: 14px;"></div>
+      <div id="domain-breakdown"></div>
+      <canvas id="shareCanvas" width="640" height="340"></canvas>
+      <div id="cri-attestation-box" style="margin-top:10px;font-size:0.82rem;color:#9aa8c7;word-break:break-all;"></div>
+      <button id="download-btn" class="primary" onclick="downloadCard()">Baixar Cartão de Resultado</button>
+      <button id="bind-passport-btn" class="primary" style="background:linear-gradient(135deg,#14f195,#38bdf8);color:#030712;margin-top:8px;" onclick="bindCriToPassport()">Certificar no Passaporte &amp; Cartão AAC-402 →</button>
+      <button id="new-session-btn" style="width:100%; margin-top:8px;" onclick="location.reload()">Nova Sessão</button>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      pt: {
+        disclaimer: "Estimativa não clínica. Pontuação em escala 100/15 só vira percentil quando houver dados de calibração suficientes.",
+        betaNote: "BETA: mais preciso na faixa intermediária; extremos têm menos precisão.",
+        intro: "Avaliação adaptativa gratuita (CAT / IRT 2PL, sem exigência de pagamento x402) em 7 domínios cognitivos com geração procedural no servidor.",
+        privacy: "Privacy: we store only a random session ID, SHA-256 token hash, language, mode (human/agent — declared), answers and per-item times. Anonymous calibration does not record IP, name, email or wallet. Retention: sessions (>30 days) and rate-limit records (>60s) are deleted automatically on server startup and at each new session; anonymous calibration data remains until administrative cleanup.",
+        respondentNote: "Tipo de respondente (declarado): human (sem verificação criptográfica).",
+        start: "Iniciar Avaliação",
+        resultTitle: "Resultado Estimado (Cognitive Reasoning Index)",
+        ciPrefix: "Intervalo provisório (nominal) 95% (não calibrado empiricamente):",
+        avgTime: "Tempo médio por item:",
+        itemsAnswered: "Itens respondidos:",
+        strengths: "Tendência indicativa (1–3 itens/domínio):",
+        download: "Baixar Cartão de Resultado",
+        bindPassport: "Certificar no Passaporte & Cartão AAC-402 →",
+        newSession: "Nova Sessão",
+        scaleNote: "Escala 100/15 (sem norma populacional)"
+      },
+      en: {
+        disclaimer: "Non-clinical estimate. Score on a 100/15 scale only becomes a percentile once sufficient calibration data is collected.",
+        betaNote: "BETA: most accurate in the mid-range; extreme scores have lower precision.",
+        intro: "Free adaptive evaluation (CAT / 2PL IRT, no x402 payment required) across 7 cognitive domains with server-side procedural generation.",
+        privacy: "Privacy: we store only a random session ID, SHA-256 token hash, language, mode (human/agent — self-declared), item responses, and response times. Anonymous calibration stores no IP, name, email, or wallet. Retention & purge: sessions (>30 days) and rate-limit records (>60s) are automatically purged on server startup and on each new session (no external cron); anonymous calibration data remains until administrative purge.",
+        respondentNote: "Respondent type (self-declared): human (without cryptographic verification).",
+        start: "Start Assessment",
+        resultTitle: "Estimated Result (Cognitive Reasoning Index)",
+        ciPrefix: "Provisional (nominal) 95% interval (not empirically calibrated):",
+        avgTime: "Average time per item:",
+        itemsAnswered: "Items answered:",
+        strengths: "Indicative trend (1–3 items/domain):",
+        download: "Download Result Card",
+        bindPassport: "Certify on AAC-402 Passport & Card →",
+        newSession: "New Session",
+        scaleNote: "100/15 scale (non-normed)"
+      }
+    };
+
+    let currentLang = "pt";
+    let sessionId = null;
+    let sessionToken = null;
+    let currentItem = null;
+    let timerHandle = null;
+    let deadlineMs = 0;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+      document.getElementById("btn-pt").classList.toggle("active-lang", lang === "pt");
+      document.getElementById("btn-en").classList.toggle("active-lang", lang === "en");
+      document.getElementById("disclaimer-box").textContent = I18N[lang].disclaimer;
+      document.getElementById("beta-note-box").textContent = I18N[lang].betaNote;
+      document.getElementById("intro-copy").textContent = I18N[lang].intro;
+      document.getElementById("privacy-copy").textContent = I18N[lang].privacy;
+      document.getElementById("respondent-declared-note").textContent = I18N[lang].respondentNote;
+      document.getElementById("start-btn").textContent = I18N[lang].start;
+      document.getElementById("result-title").textContent = I18N[lang].resultTitle;
+      document.getElementById("download-btn").textContent = I18N[lang].download;
+      const bindBtn = document.getElementById("bind-passport-btn");
+      if (bindBtn) bindBtn.textContent = I18N[lang].bindPassport;
+      const newBtn = document.getElementById("new-session-btn");
+      if (newBtn) newBtn.textContent = I18N[lang].newSession;
+    }
+
+    async function startSession() {
+      const res = await fetch("/api/cri/sessions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang: currentLang, mode: "human" })
+      });
+      const data = await res.json();
+      sessionId = data.session_id;
+      sessionToken = data.session_token;
+      document.getElementById("intro-view").classList.add("hidden");
+      document.getElementById("item-view").classList.remove("hidden");
+      await loadNextItem();
+    }
+
+    async function loadNextItem() {
+      clearInterval(timerHandle);
+      const res = await fetch(`/api/cri/sessions/${sessionId}/next?lang=${currentLang}`, {
+        headers: { "X-CRI-Token": sessionToken }
+      });
+      const data = await res.json();
+      if (data.status === "completed" || !data.item) {
+        await showResult();
+        return;
+      }
+      currentItem = data.item;
+      const p = data.progress || { answered: 0, max_items: 21 };
+      document.getElementById("domain-label").textContent = currentItem.domain_label;
+      document.getElementById("progress-label").textContent = `${p.answered + 1} / ${p.max_items}`;
+      document.getElementById("progress-bar").style.width = `${Math.min(100, ((p.answered + 1) / p.max_items) * 100)}%`;
+      document.getElementById("prompt-text").textContent = currentItem.prompt;
+
+      const stim = document.getElementById("stimulus-box");
+      stim.innerHTML = "";
+      if (currentItem.stimulus_svg) {
+        stim.innerHTML = currentItem.stimulus_svg;
+      } else if (currentItem.stimulus_text) {
+        const div = document.createElement("div");
+        div.className = "stimulus-text";
+        div.textContent = currentItem.stimulus_text;
+        stim.appendChild(div);
+      }
+
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+      grid.classList.toggle("svg-opts", Boolean(currentItem.options_are_svg));
+      const keys = ["A", "B", "C", "D"];
+      currentItem.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.onclick = () => submitAnswer(idx);
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = keys[idx];
+        btn.appendChild(keySpan);
+        const contentSpan = document.createElement("span");
+        if (currentItem.options_are_svg) {
+          contentSpan.innerHTML = opt;
+        } else {
+          contentSpan.textContent = opt;
+        }
+        btn.appendChild(contentSpan);
+        grid.appendChild(btn);
+      });
+
+      deadlineMs = Date.now() + (currentItem.remaining_sec || currentItem.target_time_sec) * 1000;
+      updateTimer();
+      timerHandle = setInterval(updateTimer, 500);
+    }
+
+    function updateTimer() {
+      const rem = Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
+      document.getElementById("timer-label").textContent = `${rem}s`;
+    }
+
+    async function submitAnswer(idx) {
+      clearInterval(timerHandle);
+      await fetch(`/api/cri/sessions/${sessionId}/answer`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CRI-Token": sessionToken
+        },
+        body: JSON.stringify({ item_id: currentItem.item_id, selected_index: idx })
+      });
+      await loadNextItem();
+    }
+
+    async function showResult() {
+      document.getElementById("item-view").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+      const res = await fetch(`/api/cri/sessions/${sessionId}/result?lang=${currentLang}`, {
+        headers: { "X-CRI-Token": sessionToken }
+      });
+      const r = await res.json();
+      const t = I18N[currentLang];
+      document.getElementById("score-value").textContent = `${r.index_score}`;
+      document.getElementById("ci-line").textContent =
+        `${t.ciPrefix} [${r.confidence_interval_95[0]} – ${r.confidence_interval_95[1]}] | SE=${r.standard_error}`;
+      document.getElementById("summary-stats").textContent =
+        `${t.itemsAnswered} ${r.items_answered} | ${t.avgTime} ${r.avg_time_sec}s | ${t.strengths} ${(r.indicative_top_domains || []).join(", ")}`;
+
+      const bd = document.getElementById("domain-breakdown");
+      bd.innerHTML = "";
+      r.domain_breakdown.forEach((d) => {
+        const row = document.createElement("div");
+        row.className = "domain-row";
+        const idxVal = d.domain_index !== null ? d.domain_index : "--";
+        const lblSpan = document.createElement("span");
+        lblSpan.textContent = String(d.label ?? "");
+        const valSpan = document.createElement("span");
+        valSpan.textContent = `${idxVal} (${d.correct_count}/${d.items_answered})`;
+        row.appendChild(lblSpan);
+        row.appendChild(valSpan);
+        bd.appendChild(row);
+      });
+      drawShareCard(r);
+      const proofHash = r.cri_attestation && r.cri_attestation.cri_proof_hash ? r.cri_attestation.cri_proof_hash : "";
+      try {
+        localStorage.setItem("conway_cri_attestation", JSON.stringify({
+          session_id: sessionId,
+          session_token: sessionToken,
+          index_score: r.index_score,
+          cri_proof_hash: proofHash
+        }));
+      } catch (e) {}
+      const attBox = document.getElementById("cri-attestation-box");
+      if (attBox && proofHash) {
+        attBox.textContent = `CRI Proof Hash (SHA-256): ${proofHash}`;
+      }
+    }
+
+    function bindCriToPassport() {
+      const q = new URLSearchParams({
+        cri_session_id: sessionId || "",
+        cri_token: sessionToken || ""
+      });
+      window.location.href = `/?${q.toString()}#cartorio`;
+    }
+
+    function drawShareCard(r) {
+      const c = document.getElementById("shareCanvas");
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0b1020";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(12, 12, c.width - 24, c.height - 24);
+      ctx.fillStyle = "#eef2ff";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("Cognitive Reasoning Index", 36, 58);
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 64px sans-serif";
+      ctx.fillText(`${r.index_score}`, 36, 138);
+      ctx.fillStyle = "#9aa8c7";
+      ctx.font = "16px sans-serif";
+      ctx.fillText(`95% CI: [${r.confidence_interval_95[0]} - ${r.confidence_interval_95[1]}]  |  Items: ${r.items_answered}`, 36, 178);
+      ctx.fillText(I18N[currentLang].scaleNote, 36, 210);
+      ctx.fillStyle = "#f59e0b";
+      ctx.font = "13px sans-serif";
+      ctx.fillText(I18N[currentLang].disclaimer.slice(0, 74), 36, 286);
+      ctx.fillText(I18N[currentLang].disclaimer.slice(74), 36, 306);
+    }
+
+    function downloadCard() {
+      const c = document.getElementById("shareCanvas");
+      const a = document.createElement("a");
+      a.download = "cognitive-reasoning-index.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+    }
+  </script>
+</body>
+</html>
+
