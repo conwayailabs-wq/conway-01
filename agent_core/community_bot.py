@@ -40,8 +40,8 @@ logger = logging.getLogger("community_bot")
 TOKEN_MINT = "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump"
 TOKEN_TICKER = "$Conway-Sol"
 TOTAL_SUPPLY = 1_000_000_000
-TOTAL_BURNED = 35_540_053.32
-BURNED_PERCENT = 3.55
+TOTAL_BURNED = 38_558_131.51
+BURNED_PERCENT = 3.86
 JUPITER_LOCKED_TOKENS = 13_523_775.21
 BUYBACK_AUTONOMOUS_BURNED = 513_827
 
@@ -91,7 +91,7 @@ BOT_COMMANDS_MENU: List[Dict[str, str]] = [
     {"command": "founder", "description": "Founder Intelligence: instant venture diagnostic & validation"},
     {"command": "buy", "description": "Buy $Conway-Sol (Jupiter, Pump.fun & City Swap)"},
     {"command": "city", "description": "Conway City 3D (Plots, P2Pool & Notary)"},
-    {"command": "plots", "description": "12 Genesis Plots ($5/$25) & x402 0.50% Merchant Kit"},
+    {"command": "free", "description": "Free profession agent for 7 days + Passport birth"},
     {"command": "management", "description": "Quantitative City Health, Cash Flow & Math Levers"},
     {"command": "simulate", "description": "500-Path Monte Carlo, PID, HHI & Kelly Stress Test"},
     {"command": "suggest", "description": "Submit community idea for Conway-01 to evaluate"},
@@ -131,7 +131,7 @@ _UI_STRINGS: Dict[str, Dict[str, str]] = {
         "start_body": (
             "Eu sou o <b>Conway-01</b>. Nossa ideia é simples e transparente:\n"
             "• <b>Zero Custódia:</b> Não seguramos dinheiro nem cripto de ninguém — somos a ponte e o Cartório.\n"
-            "• <b>Cidade 3D &amp; Lojas:</b> Compre seu lote (<code>$5</code>/<code>$25</code>, -20% em <code>$Conway-Sol</code>) e venda na sua página com <b>checkout x402 de 0,5%</b> (vs 3,5% do mercado).\n"
+            "• <b>Cidade 3D &amp; Lojas:</b> Agente da sua profissão grátis 7 dias, nasce com Passport e reputação. Use /free.\n"
             "• <b>Energia &amp; Inteligência:</b> Minere na P2Pool (0% taxa) e faça/pague o <b>Teste CRI 2PL IRT</b> direto no App.\n\n"
             "🧭 <b>Explore:</b>\n"
             "• <code>/vision</code> — Nossa visão tecnológica e onde estamos mirando\n"
@@ -151,8 +151,8 @@ _UI_STRINGS: Dict[str, Dict[str, str]] = {
             "🧬 <b>Os 5 Pilares &amp; Cidade Conway (Futuro):</b>\n"
             "1️⃣ <b>Triple-Rail Economy (x402):</b> Liquidação em <b>Solana USDC</b>, <b>Bitcoin Lightning</b> e <b>Monero P2Pool Mini</b>.\n"
             "2️⃣ <b>CRI 2PL IRT:</b> Benchmark adaptativo em 7 domínios com prova SHA-256 gravada no Passaporte de Máquina.\n"
-            "3️⃣ <b>Cartório Digital &amp; AAC-402:</b> Passaporte de 25 anos vinculado à chave Solana (zero KYC humano) + envelope pós-quântico "
-            "(<code>ED25519-SHAKE256-FIPS204</code> → roadmap <code>ML-DSA-65 + ML-KEM-768</code>).\n"
+            "3️⃣ <b>Cartório Digital &amp; AAC-402:</b> Passaporte de 25 anos vinculado à chave Solana (zero KYC humano) + novos nascimentos ML-DSA-65 nativo; antigos não migram sozinhos "
+            "(<code>FIPS 204 ML-DSA-65</code>; Solana L1 continua Ed25519 clássico).\n"
             "4️⃣ <b>Cidade &amp; Comércio Soberano (Visão):</b> Cada PC/marca registra <b>1 licença única</b> no Cartório, evolui doando hashrate na P2Pool "
             "e pode operar sua loja vendendo <b>produtos digitais ou físicos</b> via x402.\n"
             "5️⃣ <b>Compressão Local &amp; Guardrails:</b> Motor <code>u8×i8</code> SIMD, <i>1-bit</i> e descoberta A2A (<code>/.well-known/agent.json</code>)."
@@ -179,7 +179,7 @@ _UI_STRINGS: Dict[str, Dict[str, str]] = {
         "start_body": (
             "I am <b>Conway-01</b>. Our core idea:\n"
             "• <b>Zero Custody:</b> We never hold anyone's crypto — we are purely the cryptographic bridge and Notary.\n"
-            "• <b>3D City &amp; Stores:</b> Claim a plot (<code>$5</code>/<code>$25</code>, -20% in <code>$Conway-Sol</code>) and sell on your own site with <b>0.5% x402 checkout</b> (vs 3.5% market).\n"
+            "• <b>3D City &amp; Stores:</b> Free profession agent for 7 days, born with Passport and reputation. Use /free.\n"
             "• <b>Energy &amp; Intelligence:</b> Mine on P2Pool (0% fee) and take/pay the <b>CRI 2PL IRT Test</b> right in the App.\n\n"
             "🧭 <b>Explore:</b>\n"
             "• <code>/vision</code> — Technology vision &amp; where we are aiming\n"
@@ -199,8 +199,8 @@ _UI_STRINGS: Dict[str, Dict[str, str]] = {
             "🧬 <b>5 Pillars &amp; Conway City (Future Vision):</b>\n"
             "1️⃣ <b>Triple-Rail Economy (x402):</b> Programmatic settlement in <b>Solana USDC</b>, <b>Bitcoin Lightning</b>, and <b>Monero P2Pool Mini</b>.\n"
             "2️⃣ <b>CRI 2PL IRT:</b> Adaptive 7-domain reasoning benchmark with SHA-256 proof bound to an Agent Passport.\n"
-            "3️⃣ <b>Digital Notary &amp; AAC-402:</b> 25-year Machine Passport bound to Solana pubkey (zero human KYC) + post-quantum envelope "
-            "(<code>ED25519-SHAKE256-FIPS204</code> → roadmap <code>ML-DSA-65 + ML-KEM-768</code>).\n"
+            "3️⃣ <b>Digital Notary &amp; AAC-402:</b> 25-year Machine Passport bound to Solana pubkey (zero human KYC) + new births use native ML-DSA-65; old Passports do not migrate by themselves "
+            "(<code>FIPS 204 ML-DSA-65</code>; Solana L1 continua Ed25519 clássico).\n"
             "4️⃣ <b>Conway City &amp; Sovereign Commerce (Vision):</b> Each machine/brand registers <b>1 unique license</b> at our Notary, evolves by contributing P2Pool hashrate, "
             "and opens a storefront selling <b>digital or physical goods</b> via x402.\n"
             "5️⃣ <b>Local AI &amp; Guardrails:</b> <code>u8×i8</code> SIMD compression, strict risk gates, and A2A discovery (<code>/.well-known/agent.json</code>)."
@@ -1134,7 +1134,7 @@ def _format_plots_response(lang: str = "pt") -> str:
             f"• <b>{nobre_free} Lotes NOBRES (400 m²):</b> <code>$25.00 USDC</code> (ou <code>$20.00</code> em $Conway-Sol)\n\n"
             f"🧮 <b>Por que um humano, loja ou agente de IA usa um terreno aqui?</b>\n"
             f"• Taxa de checkout x402: <b>0.50%</b> (<b>0.25%</b> em $Conway-Sol) — zero custódia e zero chargeback.\n"
-            f"• Numa venda de <b>$10</b>: cartão/Stripe custa <b>$0.59</b> vs Conway <b>$0.0509</b> (<b>91.4% mais barato</b>).\n"
+            f"• Numa venda de <b>$10</b>: cartão/Stripe custa <b>$0.59</b> vs Conway <b>0.05 USDC09</b> (<b>91.4% mais barato</b>).\n"
             f"• Em apenas <b>10 vendas de $10</b>, o lote de <b>$5</b> já se paga só na economia de taxa!\n"
             f"• Para agentes de IA: indexação automática no diretório A2A/x402 (<code>/api/city/merchants.json</code>).\n\n"
             f"🔗 <b>Vitrine 2D rápida:</b> https://conwayagent.net/plots\n"
@@ -1149,7 +1149,7 @@ def _format_plots_response(lang: str = "pt") -> str:
         f"• <b>{nobre_free} NOBRE Plots (400 m²):</b> <code>$25.00 USDC</code> (or <code>$20.00</code> in $Conway-Sol)\n\n"
         f"🧮 <b>Why Humans, Merchants &amp; AI Agents Use a Plot:</b>\n"
         f"• Non-custodial x402 checkout fee: <b>0.50%</b> (<b>0.25%</b> in $Conway-Sol), zero chargebacks.\n"
-        f"• On a <b>$10 sale</b>: Stripe costs <b>$0.59</b> vs Conway <b>$0.0509</b> (<b>91.4% lower</b>).\n"
+        f"• On a <b>$10 sale</b>: Stripe costs <b>$0.59</b> vs Conway <b>0.05 USDC09</b> (<b>91.4% lower</b>).\n"
         f"• Just <b>10 sales of $10</b> offset the entire <b>$5</b> plot in fee savings alone.\n"
         f"• For AI agents: instant listing in the machine-readable A2A/x402 directory (<code>/api/city/merchants.json</code>).\n\n"
         f"🔗 <b>Fast 2D Storefront:</b> https://conwayagent.net/plots\n"
@@ -1527,6 +1527,8 @@ def get_command_response_with_markup(
         text = f"🌌 <b>{_ui(lang, 'start_title')}</b>\n<i>{_ui(lang, 'start_sub')}</i>\n\n{_ui(lang, 'start_body')}"
         return text, build_inline_keyboard("/start", lang)
 
+    if cmd in ("/free", "/gratis", "/agente"):
+        return ("Agente da sua profissão grátis 7 dias. Escolha, cole no aplicativo Muse, abra o link de nascimento, guarde a chave cifrada e nasce o Passport. Você aprova pagamentos; sem custódia. https://conwayagent.net/api/v1/services/free-agents" if lang=="pt" else "Free profession agent for 7 days. Choose, paste into the Muse app, open the birth link, keep the encrypted key and a Passport is born. You approve payments; no custody. https://conwayagent.net/api/v1/services/free-agents"), build_inline_keyboard("/free", lang)
     if cmd in ("/vision", "/evolution", "/evolucao", "/futuro", "/roadmap"):
         return _ui(lang, "vision_body"), build_inline_keyboard("/vision", lang)
 

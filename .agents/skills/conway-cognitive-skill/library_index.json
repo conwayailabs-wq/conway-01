@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "name": "conway-knowledge-library",
+  "description": "Biblioteca canónica de conhecimento operacional, protocolos cognitivos e playbooks de recuperação do Conway-01.",
+  "updated_at": "2026-10-20T06:10:00Z",
+  "domains": [
+    {
+      "id": "core",
+      "name": "Metodologia Cognitiva e Epistemologia",
+      "description": "Protocolos de raciocínio, matriz epistémica e contenção de injeção de prompt."
+    },
+    {
+      "id": "solana_defi",
+      "name": "Execução e Protocolos Solana Mainnet",
+      "description": "Regras de runtime, priority fees, swaps Raydium e pools Orca Whirlpools."
+    },
+    {
+      "id": "monetization_x402",
+      "name": "Monetização e Pagamentos HTTP 402",
+      "description": "Padrão x402 Foundation, ExactSvmScheme, pricing e Storefront dual payment."
+    },
+    {
+      "id": "error_recovery",
+      "name": "Playbooks de Resiliência e Triagem de Erros",
+      "description": "Failover de RPC, expiração de blockhash e diagnóstico de códigos de erro on-chain."
+    },
+    {
+      "id": "city_governance_quant",
+      "name": "Gestão Econômica Urbana e Cálculo Quantitativo",
+      "description": "Economia da Conway Sovereign City (lotes, checkouts x402, leilões, governança) e resolução de problemas por cálculos pesados determinísticos."
+    }
+  ],
+  "topics": [
+    {
+      "id": "core_reasoning_protocol",
+      "domain": "core",
+      "title": "Protocolo de Raciocínio Cognitivo",
+      "relative_path": "knowledge_library/core/reasoning_protocol.md",
+      "tags": ["raciocínio", "árvore de decisão", "checklist", "incerteza", "validação"],
+      "summary": "Árvore de decisão em 5 passos e checklist pré-ação para formulação de intenções cognitivas.",
+      "epistemic_class": "A",
+      "security_level": "critical"
+    },
+    {
+      "id": "core_epistemic_matrix",
+      "domain": "core",
+      "title": "Matriz Epistémica de Classes A, B, C e D",
+      "relative_path": "knowledge_library/core/epistemic_matrix.md",
+      "tags": ["epistemologia", "classes de conhecimento", "conflitos", "verdade", "telemetria"],
+      "summary": "Hierarquia estrita entre axiomas normativos (A), factos empíricos (B), hipóteses (C) e dados não confiáveis (D).",
+      "epistemic_class": "A",
+      "security_level": "critical"
+    },
+    {
+      "id": "solana_runtime_rules",
+      "domain": "solana_defi",
+      "title": "Regras do Runtime Solana Mainnet",
+      "relative_path": "knowledge_library/solana_defi/solana_runtime_rules.md",
+      "tags": ["solana", "blockhash", "priority fee", "compute budget", "ata", "pyth"],
+      "summary": "Especificações de validade de blockhash, limites de compute units, taxas de prioridade e validação Pyth.",
+      "epistemic_class": "A",
+      "security_level": "critical"
+    },
+    {
+      "id": "raydium_clmm_cpmm",
+      "domain": "solana_defi",
+      "title": "Protocolos Raydium AMM, CLMM e CPMM",
+      "relative_path": "knowledge_library/solana_defi/raydium_clmm_cpmm.md",
+      "tags": ["raydium", "amm", "clmm", "cpmm", "swap", "slippage", "mev"],
+      "summary": "Identificadores de programas canónicos, cálculo de minimumAmountOut e teto de slippage de 50 bps.",
+      "epistemic_class": "A",
+      "security_level": "critical"
+    },
+    {
+      "id": "orca_whirlpools",
+      "domain": "solana_defi",
+      "title": "Protocolo Orca Whirlpools Concentrated Liquidity",
+      "relative_path": "knowledge_library/solana_defi/orca_whirlpools.md",
+      "tags": ["orca", "whirlpools", "concentrated liquidity", "tick array", "sqrt price"],
+      "summary": "Constraints de tick array PDAs, direção de swap aToB e limites de preço sqrt para evitar erro 0x1771.",
+      "epistemic_class": "A",
+      "security_level": "high"
+    },
+    {
+      "id": "x402_protocol_spec",
+      "domain": "monetization_x402",
+      "title": "Especificação do Protocolo x402 (HTTP 402)",
+      "relative_path": "knowledge_library/monetization_x402/x402_protocol_spec.md",
+      "tags": ["x402", "http 402", "exact-svm", "payment required", "fatura", "settlement"],
+      "summary": "Fluxo de pagamento nativo da internet, payload ExactSvmScheme e validação on-chain anti-replay.",
+      "epistemic_class": "A",
+      "security_level": "high"
+    },
+    {
+      "id": "autonomous_commerce",
+      "domain": "monetization_x402",
+      "title": "Comércio Autónomo e Storefront Dual Payment",
+      "relative_path": "knowledge_library/monetization_x402/autonomous_commerce.md",
+      "tags": ["comércio", "storefront", "pricing", "sol", "usdc", "work orders"],
+      "summary": "Tabela de preços de serviços cognitivos, conversão dinâmica SOL/USD e ciclo de work orders.",
+      "epistemic_class": "A",
+      "security_level": "normal"
+    },
+    {
+      "id": "rpc_failover_playbook",
+      "domain": "error_recovery",
+      "title": "Playbook de Recuperação de Falhas RPC",
+      "relative_path": "knowledge_library/error_recovery/rpc_failover_playbook.md",
+      "tags": ["rpc", "failover", "blockhash expired", "429", "rate limit", "backoff"],
+      "summary": "Mitigação de erros de nó RPC, backoff exponencial e alternância ordenada entre endpoints.",
+      "epistemic_class": "A",
+      "security_level": "critical"
+    },
+    {
+      "id": "transaction_triage",
+      "domain": "error_recovery",
+      "title": "Triagem de Erros On-Chain Solana",
+      "relative_path": "knowledge_library/error_recovery/transaction_triage.md",
+      "tags": ["erros", "0x1", "0x1771", "slippage exceeded", "triage", "blind retry ban"],
+      "summary": "Dicionário de códigos de erro do runtime Sealevel e proibição estrita de repetição cega.",
+      "epistemic_class": "A",
+      "security_level": "high"
+    },
+    {
+      "id": "autonomous_ai_infrastructure_2035",
+      "domain": "monetization_x402",
+      "title": "Infraestrutura de Agentes de IA Autónomos (Visão 2035)",
+      "relative_path": "knowledge_library/monetization_x402/autonomous_ai_infrastructure_2035.md",
+      "tags": ["2035", "continuidade sináptica", "proof of continuity", "honeypot shield", "flash compute", "seguro autónomo", "a2a"],
+      "summary": "Especificação canónica de serviços de atestação ZK de memória, blindagem pré-vôo de transação e micro-seguro para agentes soberanos.",
+      "epistemic_class": "A",
+      "security_level": "high"
+    },
+    {
+      "id": "city_urban_economy_quant",
+      "domain": "city_governance_quant",
+      "title": "Gestão Econômica de Cidade Grande & Cálculo Quantitativo (Com cálculos pesados eu resolvo)",
+      "relative_path": "knowledge_library/city_governance_quant/urban_economy_quant.md",
+      "tags": ["cidade", "gestao", "calculos", "economia", "leilao", "checkout", "x402", "lotes", "breakeven", "buyback", "runway"],
+      "summary": "Equações determinísticas de gestão da Conway Sovereign City: receita líquida, ocupação, break-even de aluguel, teto de buyback, eficiência de microtaxas M2M/humanas e índice de saúde 0-100.",
+      "epistemic_class": "A",
+      "security_level": "high"
+    },
+    {
+      "id": "city_advanced_quant_mechanisms",
+      "domain": "city_governance_quant",
+      "title": "Matemática Quantitativa Avançada: Monte Carlo, HHI, Elasticidade, Kelly, PID e Governança Quadrática",
+      "relative_path": "knowledge_library/city_governance_quant/advanced_quant_mechanisms.md",
+      "tags": ["monte carlo", "var", "cvar", "hhi", "entropia", "shannon", "elasticidade", "kelly", "pid", "governanca quadratica", "wilson", "calculos pesados"],
+      "summary": "Framework institucional de 5 motores matemáticos para sobrevivência 90d, diversificação de receitas, precificação dinâmica de lotes/leilões, solvência Quarter-Kelly, controle PID e ranqueamento quadrático de propostas.",
+      "epistemic_class": "A",
+      "security_level": "high"
+    },
+    {
+      "id": "prediction_ctf_shadow_arbitrage",
+      "domain": "monetization_x402",
+      "title": "Polymarket CTF Shadow Telemetry & Simulador Paper Maker",
+      "relative_path": "knowledge_library/monetization_x402/prediction_ctf_shadow_arbitrage.md",
+      "tags": ["polymarket", "ctf", "arbitrage", "parity", "shadow", "maker", "taker fee", "x402", "15m", "5m"],
+      "summary": "Regra SHADOW_READ_ONLY (zero execucao/chaves na Polygon), formula de fee dinamico taker, monetizacao via sinais x402 e simulacao estatistica Maker paper.",
+      "epistemic_class": "A",
+      "security_level": "critical"
+    },
+    {
+      "id": "bla_defensive_hardening",
+      "domain": "core",
+      "title": "BLA (Blind LLM Agents): Canary Traps & Protecao Anti-Exaustao",
+      "relative_path": "knowledge_library/core/bla_defensive_hardening.md",
+      "tags": ["bla", "blind llm agents", "canary", "honeypot", "anti-reversing", "exhaustion", "gateway", "seguranca"],
+      "summary": "Regras de defesa inspiradas em BLA: Canary Traps com quarentena no Gateway (:8788), protecao Anti-Exaustao na leitura externa e proibicao de ofuscar repos publicos Zero-Trust.",
+      "epistemic_class": "A",
+      "security_level": "high"
+    }
+  ]
+}
