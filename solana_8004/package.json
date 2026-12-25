@@ -1,0 +1,20 @@
+{
+  "name": "conway-8004-registry",
+  "version": "1.0.0",
+  "description": "8004 Solana AI Agent Registration for Conway-01",
+  "main": "register_8004_conway.ts",
+  "type": "module",
+  "scripts": {
+    "register": "npx tsx register_8004_conway.ts",
+    "generate-metadata": "npx tsx generate_metadata.ts"
+  },
+  "dependencies": {
+    "8004-solana": "^0.8.0",
+    "@solana/web3.js": "^1.95.8"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.2"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_guide": "COMO REGISTRAR O CONWAY-01 ON-CHAIN (devnet → mainnet)",
+  "steps": {
+    "1_devnet_setup": {
+      "description": "Configure a carteira em devnet para testar antes do mainnet",
+      "env": {
+        "SOLANA_CLUSTER": "devnet",
+        "SOLANA_RPC_URL": "https://api.devnet.solana.com",
+        "SOLANA_PRIVATE_KEY": "[SUBSTITUA_PELA_CHAVE_PRIVADA_ARRAY_JSON]",
+        "PINATA_JWT": "[OPCIONAL_PARA_UPLOAD_IPFS_AUTOMATICO]"
+      },
+      "command": "npx tsx register_8004_conway.ts"
+    },
+    "2_mainnet_checklist": {
+      "description": "Antes do mainnet, verifique:",
+      "checks": [
+        "✅ Carteira tem SOL suficiente (~0.01-0.05 SOL para rent + fees)",
+        "✅ Imagem e metadados publicados no IPFS ou URL pública",
+        "✅ Testes em devnet passaram",
+        "✅ SOLANA_PRIVATE_KEY definida como variável de ambiente (nunca em código)"
+      ]
+    },
+    "3_registration_command": {
+      "collection": "npx tsx register_8004_conway.ts --step collection",
+      "agent": "npx tsx register_8004_conway.ts --step agent",
+      "full": "npx tsx register_8004_conway.ts --step all"
+    },
+    "4_verify": {
+      "explorer_8004": "https://8004scan.io",
+      "explorer_x402": "https://www.x402scan.com/server/7b35925e-efa2-49a9-a9fd-b7e7a5ebcce8",
+      "explorer_solana": "https://solscan.io/token/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
+      "description": "Aguarde ~2 minutos após o registro e busque pela pubkey ou nome 'Conway-01'"
+    }
+  }
+}
