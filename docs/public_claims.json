@@ -3,6 +3,7 @@
   "_note": "Single source of truth for public claims and conwayagent.net/facts. Only values verifiable on-chain or via live public endpoints are listed. Checked offline by scripts/claims_check.py.",
   "facts_url": "https://conwayagent.net/facts",
   "facts_api_url": "https://conwayagent.net/api/facts",
+  "agent_registries": {"solana_agent_registry": {"network":"solana:mainnet","program":"8oo4dC4JvBLwy5tGgiH3WwK4B9PWxL9Z4XjA2jzkQMbQ","asset":"3eWaEp51fpDXoDYMrGkoQE1p26BcHgMewzdSjY1oojss","collection":"DbjsWo7iUs7QZyJxLgNyVxvAAjQZCXroJHoGok8h8Umg","tx":"28WM6Zi3m3SZLykGbq8ag5815Lt2bU5hJTFUPGjxgqArULgs47ochtwUV6LtXKkAzLRC1mM3UmF3ct4iZAsg3Z27","tx_url":"https://solscan.io/tx/28WM6Zi3m3SZLykGbq8ag5815Lt2bU5hJTFUPGjxgqArULgs47ochtwUV6LtXKkAzLRC1mM3UmF3ct4iZAsg3Z27","registered_utc":"2026-12-24T18:43:39Z"},"erc8004_ethereum": {"agent_id":58140,"registry":"0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"}},
   "spend_limits_usd": {
     "per_tx": 5.0,
     "hourly": 50.0,
@@ -22,11 +23,11 @@
     "note": "~21W is an estimated edge power draw, not a metered hardware reading."
   },
   "services_summary": {
-    "total_services": 26,
+    "total_services": 55,
     "paid_x402_work_apis": 15,
-    "paid_founder_and_security_services": 9,
+    "paid_founder_and_security_services": 38,
     "identity_and_notary_rails": 2,
-    "definition": "26 total services = 15 paid x402 work APIs (0.05 USDC) + 9 paid Founder & Security services (0.05-35.00 USDC) + 2 identity/notary endpoints."
+    "definition": "55 total services = 15 paid x402 work APIs (0.05 USDC) + 38 paid Founder & Security services (0.05-35.00 USDC) + 2 identity/notary endpoints. Plus profession agents 79-199 USDC, free 7-day trials, chain reads 0.001-0.002 USDC. Agent credentials are part of the identity rails, not extra services beyond the 55."
   },
   "token": {
     "symbol": "$Conway-Sol",
@@ -35,16 +36,16 @@
     "decimals": 6,
     "dex": "PumpSwap (via Pump.fun)",
     "pair_address": "2eSRwnu4GwZAukXtz4k3W2BSeUuZcMC3ZVAEoK3jb7MM",
-    "dexscreener_url": "https://dexscreener.com/solana/2esrwnu4gwzaukxtz4k3w2bseuuzcmc3zvaeok3jb7mm",
+    "dexscreener_url": "https://dexscreener.com/solana/2eSRwnu4GwZAukXtz4k3W2BSeUuZcMC3ZVAEoK3jb7MM",
     "solscan_mint_url": "https://solscan.io/token/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump"
   },
   "burns": {
-    "total_tokens": 38558131,
-    "total_supply_burned": 38558131.32,
+    "total_tokens": 38558131.51,
+    "total_supply_burned": 38558131.51,
     "autonomous_buyback_tokens": 513827,
-    "unitemized_supply_reduction_tokens": 35026226.32,
+    "unitemized_supply_reduction_tokens": 38044304.51,
     "initial_supply": 1000000000,
-    "current_supply": 964459946.68,
+    "current_supply": 961441868.49,
     "explanation": "513,827 tokens are itemized in 6 verifiable BurnChecked transactions below. The remaining supply reduction (see unitemized_supply_reduction_tokens and current_supply in this file) is reflected in the live on-chain mint supply vs 1,000,000,000 initial from historical/pre-ledger burns and is NOT claimed as itemized autonomous buyback.",
     "transactions": [
       {
@@ -157,7 +158,7 @@
       "ED25519-SHAKE256-FIPS204-ENVELOPE"
     ],
     "declared_envelope_algorithm": "ED25519-SHAKE256-FIPS204-ENVELOPE",
-    "pqc_summary": "Active: ED25519-SHAKE256-FIPS204-ENVELOPE passport wire format + pure-Python WOTS+-SHA3-256 / SHA3-256 Merkle notary anchoring + automated PQ Readiness Assessment (quantum_audit). Native lattice ML-DSA-65 + ML-KEM-768 compiled on live Linux VPS (has_native_pq() == True). Solana L1 settlement remains classical Ed25519.",
+    "pqc_summary": "New Passport births are native ML-DSA-65 (secret delivered once to the owner, not stored); older Passports remain ED25519-SHAKE256 envelope. ML-KEM-768 compiled on live Linux VPS, not yet Passport issuance. Notary is WOTS+-SHA3-256 / SHA3-256 Merkle. Solana L1 settlement remains classical Ed25519.",
     "roadmap_target": "ML-DSA-65+ML-KEM-768",
     "public_seal_hash": "SHA3-256",
     "public_validity_years": 25,
@@ -175,7 +176,7 @@
     "zenodo": "https://doi.org/10.5281/zenodo.24842494",
     "zenodo_v1_record": "https://zenodo.org/records/24842495",
     "doi": "10.5281/zenodo.24842494",
-    "zenodo_note": "Open-access Zenodo preprint repository (Concept DOI resolving to v1 24842495); repository archive only, not peer-reviewed.",
+    "zenodo_note": "Open-access Zenodo preprint repository (latest archive DOI 25431562); repository archive only, not peer-reviewed.",
     "colosseum": "https://colosseum.com/arena/projects/conway-01",
     "reddit": "https://www.reddit.com/user/Conway-01/",
     "telegram": "https://t.me/conway_alerts_bot"

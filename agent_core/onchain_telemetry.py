@@ -30,7 +30,7 @@ JUPITER_LOCK_PROGRAM_ID = "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn"
 JUPITER_LOCK_MINT_OFFSET = 40  # Verified byte offset of mint pubkey inside 296-byte Jupiter Lock v2 escrow accounts
 
 # Verified Solana Mainnet snapshot baseline (2026-12-05) used for instant cold boot & offline resilience
-VERIFIED_BASELINE_BURN = 35_540_053.32  # snapshot on-chain 2026-12-12: INITIAL_SUPPLY - getTokenSupply
+VERIFIED_BASELINE_BURN = 38_558_131.51  # snapshot on-chain 2026-12-23: INITIAL_SUPPLY - getTokenSupply
 VERIFIED_BASELINE_LOCKS: List[Dict[str, Any]] = [
     {
         "label": "Lock #1",

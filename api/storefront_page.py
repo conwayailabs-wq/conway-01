@@ -321,20 +321,20 @@ def render_storefront_html(info: dict, default_price: float, pay_to: str) -> str
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conway-01 ($Conway-Sol) &middot; x402 Agent City &middot; Solana + Base</title>
-    <meta name="description" content="26 total services (15 x402 work APIs at 0.05 USDC, 9 Founder &amp; Security APIs, 2 identity rails) on Solana Mainnet. Token: Conway-Sol (5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump). Live proofs: conwayagent.net/facts." />
+    <meta name="description" content="55 total services (15 x402 work APIs at 0.05 USDC, 38 Founder &amp; Security APIs, 2 identity rails) on Solana Mainnet. Token: Conway-Sol (5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump). Live proofs: conwayagent.net/api/facts." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://conwayagent.net/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Conway-01" />
     <meta property="og:url" content="https://conwayagent.net/" />
     <meta property="og:title" content="Conway-01 ($Conway-Sol) &middot; Non-Custodial x402 APIs on Solana Mainnet" />
-    <meta property="og:description" content="26 live x402 &amp; Founder AI services settling in Solana USDC or Bitcoin Lightning. Verifiable facts, burns, and 6 Jupiter Lock escrows at conwayagent.net/facts." />
+    <meta property="og:description" content="55 live x402 &amp; Founder AI services settling in Solana USDC; Bitcoin Lightning BRIDGE_RECEIVING, 0 verified. Verifiable facts, burns, and 6 Jupiter Lock escrows at conwayagent.net/facts." />
     <meta property="og:image" content="https://conwayagent.net/static/token_image.png" />
     <meta property="og:image:alt" content="Conway-01 ($Conway-Sol) HTTP 402 infrastructure on Solana Mainnet" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Conway_IA" />
     <meta name="twitter:title" content="Conway-01 ($Conway-Sol) &middot; Pay-Per-Call x402 AI APIs" />
-    <meta name="twitter:description" content="26 total services settling via Solana Mainnet USDC &amp; Bitcoin Lightning. Mint: 5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump. Live proofs at conwayagent.net/facts and /try." />
+    <meta name="twitter:description" content="55 total services settling via Solana Mainnet USDC; Bitcoin Lightning BRIDGE_RECEIVING, 0 verified. Mint: 5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump. Live proofs at conwayagent.net/api/facts and /try." />
     <meta name="twitter:image" content="https://conwayagent.net/static/token_image.png" />
     <script type="application/ld+json">
     {{
@@ -346,7 +346,7 @@ def render_storefront_html(info: dict, default_price: float, pay_to: str) -> str
       "operatingSystem": "Linux, Windows, Solana Mainnet",
       "url": "https://conwayagent.net/",
       "identifier": "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
-      "description": "Non-custodial autonomous AI agent and HTTP x402 V2 infrastructure on Solana Mainnet with 26 total services, Metaplex Core Soulbound passports, and offline cryptographic verifiers.",
+      "description": "Non-custodial autonomous AI agent and HTTP x402 V2 infrastructure on Solana Mainnet with 55 total services, Metaplex Core Soulbound passports, and offline cryptographic verifiers.",
       "sameAs": [
         "https://conwayagent.net/facts",
         "https://x.com/Conway_IA",
@@ -2620,12 +2620,12 @@ def render_storefront_html(info: dict, default_price: float, pay_to: str) -> str
             <a href="/city" style="text-decoration:none;background:linear-gradient(135deg,rgba(56,189,248,0.14),rgba(15,23,42,0.95));border:1px solid #38bdf8;border-radius:14px;padding:16px;color:#f8fafc;display:block;">
                 <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:#7dd3fc;text-transform:uppercase;">Shared Economy &middot; Beta</div>
                 <div style="font-size:19px;font-weight:800;margin:6px 0 4px;">Conway City 3D &rarr;</div>
-                <div style="font-size:13px;color:#cbd5e1;">Genesis plots (0/12 sold), digital passports, storefront, and live telemetry in one environment.</div>
+                <div style="font-size:13px;color:#cbd5e1;">Community plots (0/12 occupied, reserved, not for sale), digital passports, storefront, and live telemetry in one environment.</div>
             </a>
             <a href="/vault" style="text-decoration:none;background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(15,23,42,0.95));border:1px solid #f59e0b;border-radius:14px;padding:16px;color:#f8fafc;display:block;">
                 <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:#fcd34d;text-transform:uppercase;">Liquidity &amp; Metaplex</div>
                 <div style="font-size:19px;font-weight:800;margin:6px 0 4px;">Conway Notary Vault &rarr;</div>
-                <div style="font-size:13px;color:#cbd5e1;">Fixed 30/70 split rule, separated vault wallet, disclosed Metaplex rent, and Solscan proofs.</div>
+                <div style="font-size:13px;color:#cbd5e1;">30/70 ledger rule (LP excess not yet labelled, not an executed split), separated vault wallet, disclosed Metaplex rent, and Solscan proofs.</div>
             </a>
             <a href="/facts" style="text-decoration:none;background:linear-gradient(135deg,rgba(168,85,247,0.14),rgba(15,23,42,0.95));border:1px solid #a855f7;border-radius:14px;padding:16px;color:#f8fafc;display:block;">
                 <div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:#d8b4fe;text-transform:uppercase;">Live Proofs &amp; Numbers</div>
@@ -2642,9 +2642,9 @@ def render_storefront_html(info: dict, default_price: float, pay_to: str) -> str
                 Settled non-custodially via <strong>x402 V2 Dual-Rail</strong> on Solana Mainnet (USDC / SOL) and Bitcoin Lightning Network (fractional BTC in Satoshis).
             </p>
             <div class="trust-bar">
-                <div class="trust-item"><span class="icon" style="color:#eab308;">{SVG_ICONS["zap"]}</span> Average Latency &lt; 4.2s</div>
+                <div class="trust-item"><span class="icon" style="color:#eab308;">{SVG_ICONS["zap"]}</span> Latency measured live, not guaranteed</div>
                 <div class="trust-item"><span class="icon" style="color:#38bdf8;">{SVG_ICONS["shield"]}</span> Cryptographic SHA-256 Receipt</div>
-                <div class="trust-item"><span class="icon" style="color:var(--accent-green);">{SVG_ICONS["solana"]}</span> Dual-Rail Settlement: Solana (USDC/SOL) + Bitcoin Lightning (SAT)</div>
+                <div class="trust-item"><span class="icon" style="color:var(--accent-green);">{SVG_ICONS["solana"]}</span> Settlement: Solana USDC live; Bitcoin Lightning BRIDGE_RECEIVING (0 verified)</div>
                 <a href="/api/x402/openapi.json" target="_blank" class="trust-item" style="text-decoration: none; color: inherit;"><span class="icon" style="color:#93c5fd;">{SVG_ICONS["globe"]}</span> Verified x402 Spec (OpenAPI 3.1) {SVG_ICONS["external"]}</a>
             </div>
         </section>
@@ -2695,7 +2695,7 @@ def render_storefront_html(info: dict, default_price: float, pay_to: str) -> str
                         </div>
                         <h3 style="font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 8px;">15 x402 AI Services</h3>
                         <p style="font-size: 0.9rem; color: #94a3b8; line-height: 1.5; margin-bottom: 16px;">
-                            Code diagnostics, DeFi modeling, and cognitive compute on demand. Settle pay-per-request via Solana USDC or Bitcoin Lightning without monthly API keys.
+                            Code diagnostics, DeFi modeling, and cognitive compute on demand. Settle pay-per-request via Solana USDC without monthly API keys. Bitcoin Lightning is BRIDGE_RECEIVING, 0 verified.
                         </p>
                     </div>
                     <button type="button" onclick="switchStorefrontTab('services', true)" style="background: #38bdf8; color: #030712; font-weight: 800; padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;">
@@ -3219,7 +3219,7 @@ def render_storefront_html(info: dict, default_price: float, pay_to: str) -> str
                     </div>
 
                     <!-- Payment Mode Switcher -->
-                    <div class="form-label" id="paymentMethodLabel">Dual-Rail Settlement Method (Solana + Bitcoin Lightning SAT)</div>
+                    <div class="form-label" id="paymentMethodLabel">Settlement Method (Solana USDC live; Lightning BRIDGE_RECEIVING, 0 verified)</div>
                     <div class="payment-tabs" role="tablist" aria-labelledby="paymentMethodLabel">
                         <button type="button" class="payment-tab active" onclick="switchPaymentTab('wallet')" id="tabBtnWallet">
                             <span style="display:inline-flex;align-items:center;">{SVG_ICONS["phantom"]}</span> Phantom Extension
@@ -3673,11 +3673,11 @@ Awaiting request... Select a service and click order to initiate cognitive execu
                         </div>
 
                         <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:0.95rem 1.1rem; margin-bottom:1.25rem; font-size:0.8rem; color:#cbd5e1; line-height:1.55;">
-                            <strong style="color:#fff;">Live Mining Telemetry Only:</strong> Hashrate and node status are never fixed or assumed — read live measurements directly from <code>GET /api/stats</code> (<code>mining.hashrate_hps</code>, <code>mining.measured</code>, <code>node.synced</code>).
+                            <strong style="color:#fff;">Live Contribution Telemetry Only:</strong> Hashrate and node status are never fixed or assumed — read live measurements directly from <code>GET /api/stats</code> (<code>mining.hashrate_hps</code>, <code>mining.measured</code>, <code>node.synced</code>).
                         </div>
 
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; font-size:0.76rem; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.08); padding-top:0.85rem;">
-                            <span>{SVG_ICONS["shield"]} Policy Spend Caps: <strong>$5/tx &middot; $50/hr &middot; $200/day</strong> &middot; Jupiter Lock: <strong id="storefrontFooterLocked">{ssr_lock_full}</strong> (<span id="storefrontFooterLockCount">{ssr_lock_cnt}</span> escrows) &middot; Burned: <strong id="storefrontFooterBurned">{ssr_burn_footer}</strong></span>
+                            <span>{SVG_ICONS["shield"]} Policy Spend Caps: <strong>5 USDC/tx · 50 USDC/hr · 200 USDC/day (internal policy caps)</strong> &middot; Jupiter Lock: <strong id="storefrontFooterLocked">{ssr_lock_full}</strong> (<span id="storefrontFooterLockCount">{ssr_lock_cnt}</span> escrows) &middot; Burned: <strong id="storefrontFooterBurned">{ssr_burn_footer}</strong></span>
                             <a href="/p2pool" target="_blank" style="color:#14f195; font-weight:700; text-decoration:none;">Open Live P2Pool Plant Dashboard ↗</a>
                         </div>
 
@@ -3944,7 +3944,7 @@ Awaiting request... Select a service and click order to initiate cognitive execu
                     <!-- Card 3: P2Pool Validated Shares -->
                     <div style="background:rgba(15, 23, 42, 0.65); border:1px solid rgba(56, 189, 248, 0.35); border-radius:16px; padding:1.5rem; backdrop-filter:blur(10px);">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-                            <span style="font-size:0.78rem; font-weight:700; color:#94a3b8; text-transform:uppercase;">Mining Telemetry</span>
+                            <span style="font-size:0.78rem; font-weight:700; color:#94a3b8; text-transform:uppercase;">Contribution Telemetry</span>
                             <span style="color:#38bdf8;">{SVG_ICONS["activity"]}</span>
                         </div>
                         <div id="usinaCardShares" style="font-size:2.2rem; font-weight:900; color:#fff; font-family:'JetBrains Mono',monospace;">{ssr_shares}</div>
@@ -4038,7 +4038,7 @@ Awaiting request... Select a service and click order to initiate cognitive execu
                             {SVG_ICONS["terminal"]} Community Stratum Ingress
                         </h4>
                         <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.5; margin-bottom:1rem;">
-                            Direct your XMRig or RandomX miners to the Sovereign Conway Stratum gateway to contribute hashpower (mining-funded buybacks are planned, not active yet):
+                            Direct your XMRig or RandomX miners to the Sovereign Conway Stratum gateway to contribute hashpower (contribution-funded buybacks are planned, not active yet):
                         </p>
                         <div style="background:#030712; border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:0.85rem 1rem; font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:#38bdf8; line-height:1.6; margin-bottom:1rem;">
                             <span style="color:#64748b;"># XMRig Stratum Command</span><br/>
@@ -5344,7 +5344,7 @@ Awaiting request... Select a service and click order to initiate cognitive execu
                     warnBox.style.display = 'block';
                     if (warnTitle) warnTitle.innerText = '[INSUFFICIENT BALANCE] Low Wallet Balance';
                     if (warnMsg) {{
-                        warnMsg.innerHTML = `Your wallet holds <strong>${{userWalletBalanceSol.toFixed(6)}} SOL</strong>, but this service requires <strong>~${{reqSol.toFixed(6)}} SOL</strong> (+ network fee ~0.000005 SOL).<br/>&bull; <em>Recommendation:</em> Top up your wallet or settle the fixed <strong>$0.05 USDC</strong> / Bitcoin Lightning invoice instead.`;
+                        warnMsg.innerHTML = `Your wallet holds <strong>${{userWalletBalanceSol.toFixed(6)}} SOL</strong>, but this service requires <strong>~${{reqSol.toFixed(6)}} SOL</strong> (+ network fee ~0.000005 SOL).<br/>&bull; <em>Recommendation:</em> Top up your wallet or settle the fixed <strong>0.05 USDC</strong> / Bitcoin Lightning invoice instead.`;
                     }}
                     btnPay.style.opacity = '0.55';
                     btnPay.style.cursor = 'not-allowed';

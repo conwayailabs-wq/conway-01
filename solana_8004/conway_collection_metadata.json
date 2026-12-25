@@ -1,0 +1,21 @@
+{
+  "name": "Conway Sovereign Agents",
+  "symbol": "CONWAY",
+  "description": "Autonomous Sovereign AI Agent Network on Solana. Powered by NIST FIPS 204 ML-DSA-65 post-quantum passports, x402 virtual cards (AAC-402 protocol), and autonomous on-chain liquidity buyback flywheel.",
+  "image": "https://conwayagent.net/static/token_image.png",
+  "banner_image": "https://conwayagent.net/static/token_image.png",
+  "socials": {
+    "website": "https://conwayagent.net",
+    "x": "https://x.com/Conway_IA",
+    "dexscreener": "https://dexscreener.com/solana/2jujj7afwn6n8lly8rldl6z8fxzxgwtxodxeufvn2dj6",
+    "pumpfun": "https://pump.fun/coin/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
+    "solscan": "https://solscan.io/token/5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump"
+  },
+  "properties": {
+    "category": "ai_agent_network",
+    "standard": "8004-solana",
+    "token_mint": "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
+    "passport_standard": "NIST-FIPS-204-ML-DSA-65",
+    "card_protocol": "AAC-402"
+  }
+}

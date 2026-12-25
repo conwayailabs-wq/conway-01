@@ -1,0 +1,258 @@
+{
+  "wallet": "2FhKaXvLRysMRzPMRYGMGqK1hBSSLqvkgDsL6YKB8Vr7",
+  "sol_balance": 0.171030262,
+  "usdc_balance": 40.050463,
+  "token_accounts": 1,
+  "transactions": [
+    {
+      "index": 1,
+      "signature": "4RzxH1HxTHAHkXgcA7ZZ57y2Fj1YSTkNDjTVXSqf86ufsywzPM3SW5q8cwhFZtNY7HYomUT7bKxpS3QU6Wcyqk2g",
+      "datetime": "2026-10-20 13:22:54 UTC",
+      "status": "FAILED: {'InstructionError': [2, {'Custom': 1}]}",
+      "sol_delta": -1.5001e-05,
+      "usdc_delta": 0.0,
+      "fee_sol": 1.5001e-05,
+      "memo": null
+    },
+    {
+      "index": 2,
+      "signature": "5stmGU4WZRjCT5TcUWwCZ4MbRBHM3w1JSfRwdUkWXMctNkaA5uyffx58d2vVyE1D4THS4FyhcG22NzVBN6iydkZx",
+      "datetime": "2026-10-20 13:07:21 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -0.001599841,
+      "usdc_delta": -10.001959,
+      "fee_sol": 8.0001e-05,
+      "memo": null
+    },
+    {
+      "index": 3,
+      "signature": "Z7STpMMobhErEbkqk5RsmgLYkkeqDnLuFiWKpQYFz7fHCQAHpC1xQ3z7YK7cdPQYHwsocPbRkbYiEcY65qDquzB",
+      "datetime": "2026-10-20 13:05:56 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -0.340461435,
+      "usdc_delta": 0.0,
+      "fee_sol": 1e-05,
+      "memo": null
+    },
+    {
+      "index": 4,
+      "signature": "5RwPUVtX4ocYxD1gKPFcmRMVq2JniXWfxRGyHWBYMhBEJUj1KfpamZGjWYfE6h2ZaV3YoUQcovBPJKMpWBUXrVWU",
+      "datetime": "2026-10-20 13:05:56 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -0.02530324,
+      "usdc_delta": 0.0,
+      "fee_sol": 5e-06,
+      "memo": null
+    },
+    {
+      "index": 5,
+      "signature": "5eYg65tocmGUMprVJf2DLP3HbRxcodybgxQS5K3z69i4orE7R7WoRgHskGhXswi4ZAzWC9wnGm94vdShawEDWUJ1",
+      "datetime": "2026-10-20 13:03:56 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -0.00010499,
+      "usdc_delta": -10.002066,
+      "fee_sol": 8.56e-05,
+      "memo": null
+    },
+    {
+      "index": 6,
+      "signature": "2eLJimjkhqC5iizv37YuUntrro3MBduq7NFFVZZwTBpGCX1cvxznQyYxGoHAENbSwKpmj8g9GRrr47tq64mKs6Ro",
+      "datetime": "2026-10-20 12:05:40 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -7.9938e-05,
+      "usdc_delta": -20.013498000000006,
+      "fee_sol": 7.9938e-05,
+      "memo": null
+    },
+    {
+      "index": 7,
+      "signature": "D8s35V9AkyScUDy49uDJje1W6jpPhGzqn4BXVqA3Vvq6EtuwQ9vNct1XGJ2ughiJsNpsVnzstv9g8WpvcTKnPBA",
+      "datetime": "2026-10-20 11:56:24 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -0.673368901,
+      "usdc_delta": 69.392013,
+      "fee_sol": 1.64e-05,
+      "memo": null
+    },
+    {
+      "index": 8,
+      "signature": "5gNKSA9JCKyGcoDHCxWHyheY5KXoV9uY6WEuuhdpETytbMaFf1EChJZUE7GEfYw5UJsw9EnamiDkR7SsBCQprcnq",
+      "datetime": "2026-10-20 10:30:02 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.477503931,
+      "usdc_delta": 0.0,
+      "fee_sol": 8.304e-06,
+      "memo": null
+    },
+    {
+      "index": 9,
+      "signature": "43GhxBhiDgkR3sCNMg99qtcvy19X8Mvh8WqyWGNmXSJ1scENmNgESwivnsXum53az2RsJYBytiTTLbhCm8JYF7Wa",
+      "datetime": "2026-10-20 01:41:40 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.025e-06,
+      "memo": null
+    },
+    {
+      "index": 10,
+      "signature": "wPL2BcfvvEs1Es7bTyNEaPT8Fh4rJxSv6q2YXZYKzksKig59e8JtFx6n7v9LwS2SUzkGnDCruaH2tkVsYzXejYQ",
+      "datetime": "2026-10-20 01:39:02 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 1e-05,
+      "memo": null
+    },
+    {
+      "index": 11,
+      "signature": "2fkXorGdwFWe75rHzqGAnUwAtvpQzYJmBfsBgmF8HPXoJtfQmi5y82LQ8f57pxKv6DjQjThjzjtx6nUxEqsuvS1x",
+      "datetime": "2026-10-20 01:35:02 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 0.0,
+      "memo": null
+    },
+    {
+      "index": 12,
+      "signature": "2eHXTU5D1JKDcLgbc4fAUxuXoUkmVGNVvbUV3ZUi7edfGZFsciJ5HfCRZmYr7j7FQ6S4WaNjomy6igkp9Ls9MU3e",
+      "datetime": "2026-10-20 01:27:07 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.014e-06,
+      "memo": null
+    },
+    {
+      "index": 13,
+      "signature": "3yc5YHkAx4e9jUW7yUWZtBgwSa3zE8J3gtWHnUkoowQ1xexsRArStizBDbZ9wZDbPgzr8cPHLM8kuXebzsMu7Lxo",
+      "datetime": "2026-10-20 01:18:13 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.315e-06,
+      "memo": null
+    },
+    {
+      "index": 14,
+      "signature": "5RZqGmfbBxSg45tZu6CJRUPvqfBQUCmzJ8LbpdgJyJfZNJZ3iaruV8MaCQAJqbk8qe1UKcmEfUgJFT1ubWLSto53",
+      "datetime": "2026-10-20 01:14:19 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.365e-06,
+      "memo": null
+    },
+    {
+      "index": 15,
+      "signature": "2rf8yg5UYGvMprbfPrxfVxow739xaqKD5LaLoaYqMtM2UisPFKpXzwam1VQECEdCPhwg28QtXWqMw3YnC2my6r3c",
+      "datetime": "2026-10-20 01:11:13 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.187e-06,
+      "memo": null
+    },
+    {
+      "index": 16,
+      "signature": "cdeDeXrMcDiKLFNvKqtGMWMKPXiZzniz6rfXsqRUe5ufdA7PTEphH9k38qKiztthnxxwrG5fykJfeZ5Frj5FP13",
+      "datetime": "2026-10-20 01:01:51 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.094e-06,
+      "memo": null
+    },
+    {
+      "index": 17,
+      "signature": "Xt73bCRggNvW1iS8dGahUst1FcW3jRDqH4eGvKbJES6asT4wdmxp785iEWnfHcarSzQm48nUwvwCLmtY4kdmdb8",
+      "datetime": "2026-10-20 00:52:34 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.379e-06,
+      "memo": null
+    },
+    {
+      "index": 18,
+      "signature": "4FQCdxEkcQdcYgL8KK5sUfzpF2UQ4TA9wYG7x45tP8ThmycFUavM4KsJdU7qMDqc6aXNyJ4pDN4trJQtSDgqrsij",
+      "datetime": "2026-10-20 00:43:33 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.284e-06,
+      "memo": null
+    },
+    {
+      "index": 19,
+      "signature": "QT8tJab87JigXwA6VNton5XX8Cvw3Y4pGSbhyUb3p7rhYjZtVVVv3ywoBXLgwPcqVRF3qWv25LeitmVNnvt2mf8",
+      "datetime": "2026-10-20 00:34:15 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.115e-06,
+      "memo": null
+    },
+    {
+      "index": 20,
+      "signature": "5v7LaEA8cpb8EaPVBH7Z95JGrpadXgBVQAhuqjRfZXcbgsMthFYCaVgdaixPeoxp5acMWmR7CvGX93EFzma5ERKs",
+      "datetime": "2026-10-19 21:57:27 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -7.9938e-05,
+      "usdc_delta": -10.001471,
+      "fee_sol": 7.9938e-05,
+      "memo": null
+    },
+    {
+      "index": 21,
+      "signature": "558ZxVUvzsPpN1jkMZ788U4QFmwj7GAqDrzCPC4TWQU8Pp5hU72H4EtKGcHXk9afUpKd2jdhoyW9yrd7Uyf2h45Z",
+      "datetime": "2026-10-19 17:31:08 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 1e-06,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.05e-06,
+      "memo": null
+    },
+    {
+      "index": 22,
+      "signature": "hwwVVYBw3SKquK7VXtvFaqSxvNH4ArKsboCVVj272Sx2Jb9pYVyzJqCw2N4a1cztBPD4vaTVMXDkSMzz7mvpXRv",
+      "datetime": "2026-10-19 17:31:02 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 0.0,
+      "memo": null
+    },
+    {
+      "index": 23,
+      "signature": "592PKAL9h6hvMpHt8wQeBUckXXk7u4Xaoyx7h63FGkdTvgCS4DRkgwuoHXPotbMgXDLfKfofGib5KxeVTmZpf2qk",
+      "datetime": "2026-10-19 17:29:49 UTC",
+      "status": "SUCCESS",
+      "sol_delta": -0.001568439,
+      "usdc_delta": -20.002998,
+      "fee_sol": 7.9999e-05,
+      "memo": null
+    },
+    {
+      "index": 24,
+      "signature": "4T13V5T79gkTzLABgmnAz36AsLQdQnDWbs7Ee8tkVAnKUQZJgyZXFTZRYADrMoNYYeghvggVdvd5aG26q3XiqP3m",
+      "datetime": "2026-10-19 13:16:47 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 5.343e-06,
+      "memo": null
+    },
+    {
+      "index": 25,
+      "signature": "4TiDaVZsW1mnf21ZUSUugXdKoB92wC8J32bfdCLqyyivdCDgCyCMM61a6JdtTZAYKRoXd54bHawfMW3aZbcWDZVY",
+      "datetime": "2026-10-19 13:14:15 UTC",
+      "status": "SUCCESS",
+      "sol_delta": 0.0,
+      "usdc_delta": 0.0,
+      "fee_sol": 9.836e-06,
+      "memo": null
+    }
+  ]
+}

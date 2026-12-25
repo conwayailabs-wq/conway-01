@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conway Founder Intelligence — Autonomous Startup Validation & GTM Terminal</title>
+<link rel="stylesheet" href="/astryx/tokens.css" />
+<style>
+  :root {
+    --bg: var(--astryx-surface-canvas, #070b16);
+    --card: var(--astryx-surface-card, #131b32);
+    --card-elevated: var(--astryx-surface-elevated, #151f38);
+    --border: var(--astryx-border-standard, rgba(148, 163, 184, 0.28));
+    --border-subtle: var(--astryx-border-subtle, rgba(148, 163, 184, 0.16));
+    --text: var(--astryx-text-primary, #f8fafc);
+    --muted: var(--astryx-text-muted, #94a3b8);
+    --accent: var(--astryx-accent-cyan, #38bdf8);
+    --purple: var(--astryx-accent-conway, #a78bfa);
+    --solana: var(--astryx-accent-solana, #14f195);
+    --green: var(--astryx-status-success-text, #4ade80);
+    --gold: var(--astryx-status-warning-text, #fbbf24);
+    --red: var(--astryx-status-danger-text, #f87171);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--astryx-font-sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif);
+    background: radial-gradient(circle at 50% 0%, #161e38 0%, var(--bg) 65%);
+    color: var(--text);
+    padding: var(--astryx-space-xl, 24px) var(--astryx-space-md, 16px);
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: var(--astryx-radius-full, 999px);
+    background: rgba(167, 139, 250, 0.12);
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    color: var(--purple);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: 2rem;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: 1.05fr 1.15fr; }
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--astryx-radius-xl, 16px);
+    padding: 22px;
+    box-shadow: var(--astryx-shadow-card, 0 16px 36px rgba(0, 0, 0, 0.35));
+    backdrop-filter: blur(16px);
+  }
+  .panel-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 12px;
+  }
+  .form-group {
+    margin-bottom: 14px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--astryx-radius-md, 8px);
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border: none;
+    color: #fff;
+    padding: 12px;
+    border-radius: var(--astryx-radius-md, 8px);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    transition: opacity 0.15s ease;
+  }
+  .btn-submit:hover { opacity: 0.92; }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Results styling */
+  .verdict-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-radius: var(--astryx-radius-lg, 12px);
+    margin-bottom: 16px;
+  }
+  .verdict-GO {
+    background: var(--astryx-status-success-bg, rgba(74, 222, 128, 0.14));
+    border: 1px solid var(--astryx-status-success-border, rgba(74, 222, 128, 0.35));
+    color: var(--green);
+  }
+  .verdict-PIVOT {
+    background: var(--astryx-status-warning-bg, rgba(251, 191, 36, 0.14));
+    border: 1px solid var(--astryx-status-warning-border, rgba(251, 191, 36, 0.35));
+    color: var(--gold);
+  }
+  .verdict-KILL {
+    background: var(--astryx-status-danger-bg, rgba(248, 113, 113, 0.14));
+    border: 1px solid var(--astryx-status-danger-border, rgba(248, 113, 113, 0.35));
+    color: var(--red);
+  }
+  .verdict-tag {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }
+  .score-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .metric-card {
+    background: var(--card-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--astryx-radius-md, 8px);
+    padding: 10px 12px;
+  }
+  .metric-lbl {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .metric-num {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--accent);
+  }
+  .box-sec {
+    background: var(--card-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--astryx-radius-md, 8px);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .box-sec h3 {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .list-reasons {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .list-reasons li { margin-bottom: 4px; }
+  .hook-item {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+    border-radius: 0 6px 6px 0;
+  }
+  .launch-cta {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    padding: 12px;
+    border-radius: var(--astryx-radius-md, 8px);
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 14px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  }
+  .launch-cta:hover { opacity: 0.94; }
+  .footer-links {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .footer-links a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-badge">Conway-01 Founder Intelligence Suite</div>
+    <h1>Autonomous Startup Validator &amp; GTM Engine</h1>
+    <p>Eliminate idea failure before burning capital. Rigorous Hormozi/Thiel niche compression, 100-buyer panel simulation, and unit economics.</p>
+  </div>
+
+  <div class="grid">
+    <!-- Input Form -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Venture Blueprint</span>
+        <span style="font-size:0.75rem; color:var(--muted); font-weight:normal;">Step 1 of 2</span>
+      </div>
+      <form id="founder-form">
+        <div class="form-group">
+          <label for="idea">Startup Core Idea *</label>
+          <input type="text" id="idea" required placeholder="e.g. Autonomous arbitrage agent for Raydium pools" value="Autonomous x402 micropayment engine for AI bots on Solana" />
+        </div>
+        <div class="form-group">
+          <label for="target_customer">Target Customer (Hyper-Specific Avatar)</label>
+          <input type="text" id="target_customer" placeholder="e.g. Solana Telegram bot operators & AI dev teams" value="Solana Telegram bot operators & AI agent builders" />
+        </div>
+        <div class="form-group">
+          <label for="proposed_solution">Proposed Solution &amp; Mechanism</label>
+          <input type="text" id="proposed_solution" placeholder="e.g. Non-custodial sub-second HTTP 402 checkout with zero KYC" value="Non-custodial HTTP 402 paywall with instant SPL USDC settlement" />
+        </div>
+        <div class="form-group">
+          <label for="moat">Defensive Moat / Monopoly Advantage</label>
+          <input type="text" id="moat" placeholder="e.g. On-chain notary attestation, proprietary agent skills" value="On-chain notary attestation, zero chargebacks, proprietary agent skills" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="is_painkiller">Problem Type</label>
+            <select id="is_painkiller">
+              <option value="true" selected>Acute Painkiller (Must-have)</option>
+              <option value="false">Vitamin (Nice-to-have)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rev_unit">Expected Price / Unit (USDC)</label>
+            <input type="number" id="rev_unit" step="0.01" value="15.00" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cac">Estimated CAC (USDC)</label>
+            <input type="number" id="cac" step="0.5" value="10.00" />
+          </div>
+          <div class="form-group">
+            <label for="fixed_costs">Monthly Fixed Costs (USDC)</label>
+            <input type="number" id="fixed_costs" step="10" value="150.00" />
+          </div>
+        </div>
+
+        <button type="submit" id="btn-run" class="btn-submit">
+          <span>Run Founder Intelligence Diagnostic</span>
+          <span>⚡</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Live Results Panel -->
+    <div class="panel" id="results-panel">
+      <div class="panel-title">
+        <span>Executive Diagnostic Dossier</span>
+        <span id="status-tag" style="font-size:0.75rem; color:var(--solana); font-weight:700;">READY</span>
+      </div>
+
+      <div id="output-content">
+        <div style="text-align:center; padding: 40px 10px; color: var(--muted);">
+          <div style="font-size: 2.2rem; margin-bottom: 10px;">📊</div>
+          <div>Fill in your venture blueprint and click <strong>Run Diagnostic</strong> to simulate your Board of Directors, 100-buyer panel, and financial projections.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-links">
+    <a href="/city">Conway Sovereign City</a> •
+    <a href="/plots">Commercial Plots</a> •
+    <a href="/llms.txt">Agent llms.txt</a> •
+    <a href="/astryx/tokens.css">Astryx Tokens</a>
+  </div>
+</div>
+
+<script>
+function escHtml(v) {
+  return String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+document.getElementById('founder-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btn-run');
+  const out = document.getElementById('output-content');
+  const statusTag = document.getElementById('status-tag');
+
+  btn.disabled = true;
+  statusTag.textContent = 'ANALYZING...';
+  statusTag.style.color = 'var(--gold)';
+
+  const payload = {
+    idea: document.getElementById('idea').value.trim(),
+    target_customer: document.getElementById('target_customer').value.trim(),
+    proposed_solution: document.getElementById('proposed_solution').value.trim(),
+    moat: document.getElementById('moat').value.trim(),
+    is_urgent_pain: document.getElementById('is_painkiller').value === 'true',
+    rev_per_unit_usdc: parseFloat(document.getElementById('rev_unit').value) || 15.0,
+    cac_usdc: parseFloat(document.getElementById('cac').value) || 10.0,
+    monthly_fixed_costs_usdc: parseFloat(document.getElementById('fixed_costs').value) || 150.0,
+  };
+
+  try {
+    const res = await fetch('/api/v1/services/founder/quick-validate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || data.error || 'Failed to process assessment');
+
+    statusTag.textContent = 'VALIDATED';
+    statusTag.style.color = 'var(--green)';
+
+    const verdict = data.idea_validation.verdict || 'GO';
+    const verdictClass = /^[A-Za-z0-9_-]+$/.test(String(verdict)) ? String(verdict) : 'GO';
+    const score = data.idea_validation.viability_index || 75;
+    const ltvCac = data.financial_model.unit_economics.ltv_cac_ratio || 4.5;
+    const breakEven = data.financial_model.break_even_month ? `Month ${data.financial_model.break_even_month}` : 'N/A';
+    const panelSent = data.consumer_panel.sentiment_positive_percent || 78;
+    const wtp = data.consumer_panel.average_willingness_to_pay_usdc || payload.rev_per_unit_usdc;
+
+    out.innerHTML = `
+      <div class="verdict-banner verdict-${verdictClass}">
+        <div>
+          <div style="font-size:0.75rem; text-transform:uppercase; font-weight:700;">Board of Directors Verdict</div>
+          <div class="verdict-tag">${escHtml(verdict)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.75rem; text-transform:uppercase; font-weight:700;">Viability Index</div>
+          <div class="score-val">${escHtml(score)} / 100</div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-lbl">LTV : CAC Ratio</div>
+          <div class="metric-num">${escHtml(ltvCac)} : 1</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-lbl">Break-Even</div>
+          <div class="metric-num">${escHtml(breakEven)}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-lbl">Buyer Sentiment</div>
+          <div class="metric-num" style="color:var(--solana);">${escHtml(panelSent)}%</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-lbl">Avg Willingness to Pay</div>
+          <div class="metric-num">$${escHtml(Number(wtp).toFixed(2))} USDC</div>
+        </div>
+      </div>
+
+      <div class="box-sec">
+        <h3>🎯 Niche Compression</h3>
+        <div style="font-size:0.84rem; color:var(--text);">${escHtml(data.idea_validation.niche_compressed)}</div>
+      </div>
+
+      <div class="box-sec">
+        <h3>👥 100-Agent Consumer Panel (Top Objections)</h3>
+        <ul class="list-reasons">
+          ${(data.consumer_panel.top_objections || []).map(o => `<li><strong>${escHtml(o.percentage)}%</strong> raised: ${escHtml(o.objection)}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="box-sec">
+        <h3>🚀 High-Converting GTM Hooks</h3>
+        ${(data.marketing_gtm.hooks || []).slice(0, 3).map(h => `<div class="hook-item">"${escHtml(h)}"</div>`).join('')}
+      </div>
+
+      <a href="/plots" class="launch-cta">
+        Claim Plot in Conway City &amp; Launch x402 Storefront &rarr;
+      </a>
+    `;
+  } catch (err) {
+    statusTag.textContent = 'ERROR';
+    statusTag.style.color = 'var(--red)';
+    const errDiv = document.createElement('div');
+    errDiv.style.cssText = 'color:var(--red); padding:16px;';
+    errDiv.textContent = 'Error: ' + (err && err.message ? err.message : String(err));
+    out.replaceChildren(errDiv);
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
+

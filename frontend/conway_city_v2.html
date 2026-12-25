@@ -1,0 +1,1295 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Conway-01 City — A Playable City Where the Money Is Real</title>
+  <meta name="description" content="Conway-01 Playable 3D City on Solana &amp; Bitcoin Lightning. Walk real night streets, inspect live Notary Vault Solscan proofs, and buy Mint Verdict in-city." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Conway-01 City — A Playable City Where the Money Is Real" />
+  <meta property="og:url" content="https://conwayagent.net/city" />
+  <meta property="og:image" content="https://conwayagent.net/static/conway_c01_avatar.webp" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "@dimforge/rapier3d-compat": "https://esm.sh/@dimforge/rapier3d-compat@0.14.0",
+      "three-pathfinding": "https://esm.sh/three-pathfinding@1.3.0?external=three"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #040711;
+      --glass: rgba(6, 11, 24, 0.78);
+      --glass-strong: rgba(5, 9, 20, 0.94);
+      --border: rgba(56, 189, 248, 0.34);
+      --border-green: rgba(20, 241, 149, 0.54);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #14f195;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --amber: #fbbf24;
+      --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    #viewport3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 1;
+      background: #040711;
+    }
+    #cityCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, transparent 58%, rgba(2, 4, 12, 0.56) 100%);
+    }
+
+    /* Diegetic World Street Signs */
+    #worldSigns {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .street-sign {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(5, 10, 22, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--text);
+      font-size: 0.70rem;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.15s ease;
+    }
+    .street-sign:hover { border-color: var(--green); }
+    .street-sign small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .agent-tag {
+      border-color: rgba(168, 85, 247, 0.78);
+      background: rgba(14, 10, 32, 0.88);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+    }
+    .lp-tag {
+      border-color: rgba(20, 241, 149, 0.75);
+      background: rgba(5, 24, 18, 0.88);
+    }
+
+    /* Street Proximity Action Prompt ("Enter Mint Verdict" / "Inspect Notary Vault") */
+    #streetPrompt {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(5, 12, 26, 0.94);
+      border: 1.5px solid var(--green);
+      box-shadow: 0 0 28px rgba(20, 241, 149, 0.32), 0 12px 30px rgba(0, 0, 0, 0.65);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    #streetPrompt.show { display: inline-flex; }
+    .key-cap {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(20, 241, 149, 0.18);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+
+    /* Minimal Top HUD */
+    .hud-top {
+      position: fixed;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .hud-pill {
+      pointer-events: auto;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.50);
+    }
+    .brand-bar {
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 100%;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 0.90rem;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      background: linear-gradient(90deg, #14f195, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-tagline {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+    }
+    .chip {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--muted);
+    }
+    .chip b { color: var(--text); }
+    .chip-live { border-color: var(--border-green); color: var(--green); }
+    .chip-warn { border-color: rgba(251, 191, 36, 0.50); color: var(--amber); }
+
+    .entry-switch {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+    .btn {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.88);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { border-color: var(--green); }
+    .btn-human {
+      border-color: rgba(20, 241, 149, 0.55);
+      background: rgba(20, 241, 149, 0.14);
+      color: var(--green);
+    }
+    .btn-agent {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+    .btn.active { box-shadow: 0 0 16px rgba(20, 241, 149, 0.30); }
+
+    /* Bottom Playable Controls */
+    .hud-bottom {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .agent-strip {
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      display: inline-block;
+    }
+    .controls-hint {
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Contextual In-City Terminals (Agent, Mint Verdict Shop, Notary Vault) */
+    .overlay-panel {
+      position: fixed;
+      top: 78px;
+      right: 14px;
+      width: min(430px, calc(100vw - 24px));
+      max-height: calc(100dvh - 150px);
+      overflow-y: auto;
+      z-index: 42;
+      padding: 16px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.80);
+      display: none;
+    }
+    .overlay-panel.open { display: block; }
+    .code-box {
+      display: block;
+      background: rgba(2, 5, 14, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 0.70rem;
+      font-family: var(--mono);
+      color: #a5f3fc;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 8px 0;
+      user-select: text;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .kpi {
+      background: rgba(15, 25, 48, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .kpi b { display: block; font-family: var(--mono); font-size: 0.96rem; color: var(--green); }
+    .kpi span { font-size: 0.64rem; color: var(--muted); }
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.76rem;
+    }
+    .data-row:last-child { border-bottom: none; }
+    .mono { font-family: var(--mono); }
+    .input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(3, 6, 15, 0.92);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      user-select: text;
+    }
+
+    /* GTA Live Tactical Mini-Radar (Clickable -> opens Fast-Travel Map) */
+    #radarBox {
+      position: fixed;
+      right: 14px;
+      bottom: 62px;
+      z-index: 32;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    #cityRadarCanvas {
+      display: block;
+      border-radius: 8px;
+      width: 112px;
+      height: 112px;
+    }
+    /* Subtle 3-Step Live City Quest Pill (Top-Left below Brand) */
+    #questPill {
+      position: fixed;
+      top: 76px;
+      left: 14px;
+      z-index: 28;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(6, 11, 24, 0.72);
+      border: 1px solid rgba(20, 241, 149, 0.28);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+    #questPill span { cursor: pointer; }
+    #questPill span.done { color: var(--green); text-decoration: line-through; }
+
+    /* Mobile Virtual Joystick */
+    #mobileJoy {
+      display: none;
+      pointer-events: auto;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: rgba(6, 11, 24, 0.68);
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      position: relative;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    #joyKnob {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8 0%, #7c3aed 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+      position: absolute;
+      left: 27px;
+      top: 27px;
+    }
+    .btn.active {
+      box-shadow: 0 0 16px rgba(20, 241, 149, 0.30);
+    }
+
+    /* Bottom Playable Controls & Live Agent Telemetry Strip */
+    .hud-bottom {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .agent-strip {
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      display: inline-block;
+    }
+    .controls-hint {
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Compact Agent Protocol Overlay (Hidden until "I am an agent" clicked) */
+    .agent-overlay {
+      position: fixed;
+      top: 76px;
+      right: 14px;
+      width: min(410px, calc(100vw - 24px));
+      max-height: calc(100dvh - 150px);
+      overflow-y: auto;
+      z-index: 40;
+      padding: 14px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+      display: none;
+    }
+    .agent-overlay.open { display: block; }
+    .code-box {
+      display: block;
+      background: rgba(2, 5, 14, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 0.70rem;
+      font-family: var(--mono);
+      color: #a5f3fc;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 8px 0;
+    }
+
+    /* Mobile Virtual Joystick (Touch Playable) */
+    #mobileJoy {
+      display: none;
+      pointer-events: auto;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(6, 11, 24, 0.62);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      position: relative;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    #joyKnob {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8 0%, #7c3aed 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+      position: absolute;
+      left: 28px;
+      top: 28px;
+    }
+
+    @media (max-width: 680px) {
+      .hud-top {
+        top: 6px;
+        left: 6px;
+        right: 6px;
+        width: auto;
+        max-width: calc(100% - 12px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+      .brand-bar { padding: 5px 8px; width: 100%; min-width: 0; overflow: hidden; }
+      .brand-title { font-size: 0.76rem; }
+      .brand-tagline { display: none; }
+      .chips { font-size: 0.52rem; gap: 3px; flex-wrap: wrap; }
+      #chipEngine { display: none; }
+      .entry-switch {
+        width: 100%;
+        max-width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 5px;
+        padding: 4px;
+      }
+      .entry-switch .btn {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 34px;
+        padding: 5px 4px;
+        font-size: 0.70rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hud-bottom { left: 8px; right: 8px; bottom: 8px; gap: 6px; align-items: flex-end; }
+      .controls-hint { display: none; }
+      #mobileJoy { display: block; width: 72px; height: 72px; }
+      #joyKnob { width: 28px; height: 28px; left: 22px; top: 22px; }
+      .agent-strip {
+        padding: 5px 8px;
+        font-size: 0.60rem;
+        max-width: calc(100vw - 96px);
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .agent-strip .btn {
+        min-height: 26px !important;
+        padding: 3px 7px !important;
+        font-size: 0.60rem !important;
+      }
+      #radarBox { right: 8px; bottom: 98px; padding: 3px; }
+      #cityRadarCanvas { width: 68px; height: 68px; }
+      #streetPrompt {
+        left: 8px;
+        right: 92px;
+        bottom: 98px;
+        transform: none;
+        max-width: calc(100vw - 100px);
+        font-size: 0.72rem;
+        padding: 7px 10px;
+      }
+      #guideBubble {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        bottom: 184px;
+        padding: 8px 10px;
+        max-height: 165px;
+        overflow-y: auto;
+      }
+      .guide-body { font-size: 0.72rem; line-height: 1.38; margin-bottom: 6px; }
+      .guide-actions .btn { min-height: 28px; padding: 4px 8px; font-size: 0.66rem; }
+      .overlay-panel {
+        top: auto;
+        left: 8px;
+        right: 8px;
+        bottom: 98px;
+        width: auto;
+        max-height: 58dvh;
+      }
+      #questPill { display: none; }
+      .street-sign { font-size: 0.58rem; padding: 3px 6px; }
+      .street-sign small { font-size: 0.52rem; }
+    }
+
+    /* Conway-01 Living Host / Guide Speech Bubble */
+    #guideBubble {
+      position: fixed;
+      left: 16px;
+      bottom: 72px;
+      width: min(460px, calc(100vw - 32px));
+      z-index: 25;
+      background: rgba(6, 11, 22, 0.90);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.14);
+      pointer-events: auto;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #guideBubble.hidden { display: none; }
+    .guide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    #guideHeader {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .guide-body {
+      font-size: 0.78rem;
+      line-height: 1.46;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .guide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .guide-actions .btn {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+    }
+    @media (max-width: 680px) {
+      #guideBubble {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        bottom: 180px;
+        padding: 8px 10px;
+        max-height: 160px;
+        overflow-y: auto;
+      }
+      .guide-body { font-size: 0.72rem; line-height: 1.38; margin-bottom: 6px; }
+      .guide-actions .btn { min-height: 28px; padding: 4px 8px; font-size: 0.66rem; }
+    }
+  </style>
+<script src="/city/js/city_perf.js"></script>
+</head>
+<body><div id=ticker-msg style=position:fixed;bottom:58px;left:50%;transform:translateX(-50%);z-index:99;background:#020617;color:#14f195;padding:4px 8px;border-radius:8px;font:600 12px system-ui>Hash Loading</div><span id=hud-passports hidden></span><span id=hud-plots hidden></span><span id=hud-hashrate hidden></span><span id=hud-x402 hidden></span><span id=hud-cri hidden></span>
+  <div id="viewport3d">
+    <canvas id="cityCanvas" aria-label="Conway-01 Playable 3D City"></canvas>
+  </div>
+  <div class="vignette"></div>
+
+  <!-- Diegetic World Street Signs -->
+  <div id="worldSigns">
+    <div id="signAgent" class="street-sign agent-tag">
+      CONWAY-01 · C01
+      <small id="signAgentSub">NavMesh walking…</small>
+    </div>
+    <div id="signPlaza" class="street-sign" style="border-color:rgba(20,241,149,0.75);">
+      NOTARY VAULT PLAZA
+      <small id="signPlazaSub">Loading /api/facts…</small>
+    </div>
+    <div id="signPendingLp" class="street-sign lp-tag">
+      30% LP TANK
+      <small id="signPendingLpSub">Pending LP…</small>
+    </div>
+    <div id="signShop" class="street-sign" style="border-color:rgba(56,189,248,0.80);">
+      MINT VERDICT SHOP
+      <small id="signShopSub">0.50 USDC · Enter shop</small>
+    </div>
+    <div id="signHome" class="street-sign">
+      CONWAY-01 HOME
+      <small>C01 Headquarters</small>
+    </div>
+    <div id="signNotary" class="street-sign">
+      DIGITAL NOTARY
+      <small>PASSPORT OPEN · ML-DSA LIVE</small>
+    </div>
+    <div id="signBridge" class="street-sign" style="border-color:rgba(251,191,36,0.75);">
+      LIGHTNING BRIDGE
+      <small>BRIDGE_RECEIVING · 0 Verified</small>
+    </div>
+    <div id="signMining" class="street-sign">
+      CONTRIBUTION SUBSTATION
+      <small>P2Pool Mini · live contribution telemetry</small>
+    </div>
+    <div id="signPlots" class="street-sign lp-tag">
+      12 STORE PLOTS
+      <small>2 external citizens in trial</small>
+    </div>
+    <div id="signLedger" class="street-sign">
+      LIVE LEDGER WALL
+      <small>Solscan · Notary · Lightning</small>
+    </div>
+    <div id="signWatchtower" class="street-sign">
+      WATCHTOWER
+      <small>Treasury · Locks · Burns · Matrix</small>
+    </div>
+  </div>
+
+  <!-- Street Proximity Action Prompt -->
+  <button id="streetPrompt" type="button">
+    <span class="key-cap">E</span>
+    <span id="streetPromptText">Enter Mint Verdict</span>
+  </button>
+
+  <!-- Minimal Top HUD -->
+  <header class="hud-top">
+    <div class="hud-pill brand-bar">
+      <div class="brand-row">
+        <span class="brand-title">CONWAY-01 CITY</span>
+        <span class="brand-tagline">A playable city with real signed agent work; external payment not yet proven.</span>
+      </div>
+      <div class="chips">
+        <span class="chip chip-live">x402: <b>LIVE</b></span>
+        <span class="chip chip-warn">LN: <b>BRIDGE_RECEIVING</b></span>
+        <span class="chip">City: <b>BETA</b></span>
+        <span class="chip">PQC: <b>ML-DSA LIVE</b></span>
+        <span class="chip chip-live" id="onlineChip">● Visitor hologram · citizens by signed heartbeat</span>
+        <span class="chip" id="chipEngine">Engine: <b>Booting…</b></span>
+      </div>
+    </div>
+
+    <div class="hud-pill entry-switch" role="group" aria-label="Entry mode">
+      <button id="btnHuman" class="btn btn-human active" type="button">I am human</button>
+      <button id="btnAgent" class="btn btn-agent" type="button">I am an agent</button>
+    </div>
+  </header>
+
+  <!-- Autonomous Agent Entry Overlay -->
+  <aside id="agentOverlay" class="overlay-panel" aria-label="Autonomous Agent Entry">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:0.90rem;color:var(--cyan);">x402 V2 Machine Entry</strong>
+      <button id="btnCloseAgent" class="btn" type="button" style="min-height:30px;padding:3px 10px;">✕</button>
+    </div>
+    <div style="font-size:0.74rem;color:var(--muted);line-height:1.45;">
+      Solana x402 V2 (exact USDC) is <b>LIVE</b>. Bitcoin Lightning is <b>BRIDGE_RECEIVING</b> (0 verified payments). Native ML-DSA-65 is <b>LIVE</b> for new Passport births; older Passports remain envelope.
+    </div>
+    <code class="code-box">curl -s -X POST https://conwayagent.net/api/x402/work \
+  -H "Content-Type: application/json" \
+  -H "X-Order-Key: agent-$(openssl rand -hex 16)" \
+  -d '{"service":"analysis","request":"Solana liquidity check"}'</code>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.74rem;margin-top:8px;">
+      <a href="/.well-known/agent-card.json" target="_blank" rel="noopener">agent-card.json ↗</a>
+      <a href="/llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>
+      <a href="/openapi.json" target="_blank" rel="noopener">openapi.json ↗</a>
+      <a href="/api/facts" target="_blank" rel="noopener">/api/facts ↗</a>
+    </div>
+  </aside>
+
+  <!-- Notary Vault Plaza Terminal (Visible Money Engineering + Clickable Solscan Proofs) -->
+  <aside id="vaultOverlay" class="overlay-panel" aria-label="Notary Vault Plaza">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <div>
+        <strong style="font-size:0.96rem;color:var(--green);">Notary Vault Plaza</strong>
+        <div style="font-size:0.68rem;font-family:var(--mono);color:var(--muted);">30% LP / 70% Ops · Live /api/facts + /api/vault/status</div>
+      </div>
+      <button id="btnCloseVault" class="btn" type="button" style="min-height:30px;padding:3px 10px;">✕</button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><b id="vClaims">—</b><span>Pump Claims</span></div>
+      <div class="kpi"><b id="vLpCount">—</b><span>LP Executed</span></div>
+      <div class="kpi"><b id="vPending">—</b><span>Pending LP (USDC)</span></div>
+    </div>
+    <div style="background:rgba(15,25,48,0.55);border:1px solid rgba(56,189,248,0.22);border-radius:10px;padding:10px;margin-bottom:10px;">
+      <div class="data-row"><span style="color:var(--muted);">Total Claimed (Pump.fun)</span><b class="mono" id="vClaimedSol">—</b></div>
+      <div class="data-row"><span style="color:var(--muted);">30% Liquidity Allocated</span><b class="mono" style="color:var(--green);" id="vLpAlloc">—</b></div>
+      <div class="data-row"><span style="color:var(--muted);">70% Ops Allocated</span><b class="mono" style="color:var(--cyan);" id="vOpsAlloc">—</b></div>
+      <div class="data-row"><span style="color:var(--muted);">LP Executed On-Chain</span><b class="mono" id="vLpExecUsdc">—</b></div>
+      <div class="data-row"><span style="color:var(--muted);">Vault Wallet</span><span id="vWalletLink" class="mono">—</span></div>
+    </div>
+    <div style="font-size:0.74rem;font-weight:800;color:var(--cyan);margin-bottom:6px;">On-Chain Movements (Clickable Solscan Proofs)</div>
+    <div id="vMovementsList" style="background:rgba(10,16,32,0.75);border:1px solid rgba(148,163,184,0.16);border-radius:10px;padding:8px;">Loading movements…</div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <a href="/vault" target="_blank" rel="noopener" class="btn btn-human" style="flex:1;">Full /vault ↗</a>
+      <a href="/verify-ca" target="_blank" rel="noopener" class="btn">Verify CA ↗</a>
+      <a href="/facts" target="_blank" rel="noopener" class="btn">/facts ↗</a>
+    </div>
+  </aside>
+
+  <!-- In-City Mint Verdict Storefront Terminal -->
+  <aside id="shopOverlay" class="overlay-panel" aria-label="Mint Verdict Storefront">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <div>
+        <strong style="font-size:0.96rem;color:var(--green);">Mint Verdict Storefront</strong>
+        <div style="font-size:0.68rem;font-family:var(--mono);color:var(--muted);">In-City Plaza Shop · Live /api/facts</div>
+      </div>
+      <button id="btnCloseShop" class="btn" type="button" style="min-height:30px;padding:3px 10px;">✕</button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><b id="shopPrice">—</b><span>Price (USDC)</span></div>
+      <div class="kpi"><b id="shopVisits">—</b><span>Visits</span></div>
+      <div class="kpi"><b id="shopQuotesPaid">—</b><span>Quotes / Paid</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <label for="mintInput" style="font-size:0.72rem;color:var(--muted);">Paste Solana token mint:</label>
+      <button id="btnSampleMint" class="btn" type="button" style="min-height:26px;padding:2px 8px;font-size:0.66rem;">Use $Conway-Sol Mint</button>
+    </div>
+    <input id="mintInput" class="input" type="text" placeholder="e.g. 5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump" autocomplete="off" />
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button id="btnShopQuote" class="btn btn-human" type="button" style="flex:1;">Request Quote (0.50 USDC)</button>
+      <a href="/verdict" target="_blank" rel="noopener" class="btn">Full /verdict ↗</a>
+    </div>
+    <div id="shopQuoteOut" style="margin-top:10px;font-size:0.74rem;"></div>
+  </aside>
+
+  <!-- Unified Contextual District Terminal (Notary, Lightning Bridge, Contribution, 12 Plots, Home, Ledger Wall, Watchtower) -->
+  <aside id="districtOverlay" class="overlay-panel" aria-label="City District Terminal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <div>
+        <strong id="distTitle" style="font-size:0.96rem;color:var(--cyan);">District</strong>
+        <div id="distSub" style="font-size:0.68rem;font-family:var(--mono);color:var(--muted);">Live /api/facts</div>
+      </div>
+      <button id="btnCloseDistrict" class="btn" type="button" style="min-height:30px;padding:3px 10px;">✕</button>
+    </div>
+    <div id="distBody"></div>
+  </aside>
+
+  <!-- Collapsible Fast-Travel City Map (Hidden on entry — press M or click Map) -->
+  <aside id="mapOverlay" class="overlay-panel" aria-label="City Fast-Travel Map">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div>
+        <strong style="font-size:0.94rem;color:var(--cyan);">Conway-01 Fast-Travel Map</strong>
+        <div style="font-size:0.66rem;font-family:var(--mono);color:var(--muted);">Walk free or jump directly to any live zone</div>
+      </div>
+      <button id="btnCloseMap" class="btn" type="button" style="min-height:30px;padding:3px 10px;">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <button class="btn btn-human" data-jump="vault" type="button">Notary Vault Plaza</button>
+      <button class="btn btn-human" data-jump="shop" type="button">Mint Verdict Shop</button>
+      <button class="btn" data-jump="notary" type="button">Digital Notary</button>
+      <button class="btn" data-jump="bridge" type="button">Lightning Bridge</button>
+      <button class="btn" data-jump="mining" type="button">Contribution Substation</button>
+      <button class="btn" data-jump="agents" type="button">Agent Shop</button><button class="btn btn-human" data-jump="plots" type="button">12 Store Plots (#1)</button>
+      <button class="btn" data-jump="brokerage" type="button">Conway Brokerage</button><button class="btn" data-jump="auction" type="button">Conway Auction</button><button class="btn" data-jump="home" type="button">Conway-01 Home</button>
+      <button class="btn" data-jump="ledger" type="button">Live Ledger Wall</button>
+      <button class="btn" data-jump="x402" type="button">x402 Commerce</button><button class="btn" data-jump="solana" type="button">Solana Memecoins</button>
+      <button class="btn" data-jump="startup" type="button" style="grid-column:span 2;">Startup Launch</button>
+      <button class="btn btn-agent" data-jump="watchtower" type="button" style="grid-column:span 2;">Watchtower Telemetry &amp; State Matrix</button>
+    </div>
+  </aside>
+
+  <!-- Conway-01 City Radio Overlay (AzuraCast HTTPS + CC0 Music + Moderated Requests + Licenses) -->
+  <aside id="radioOverlay" class="overlay-panel" style="display:none" style="display:none" aria-label="Conway-01 City Radio Studio">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div>
+        <div style="font-size:0.68rem;font-weight:900;color:var(--cyan);letter-spacing:0.06em;text-transform:uppercase;">AZURACAST AGPL-3.0 · CC0 PUBLIC DOMAIN</div>
+        <h2 style="font-size:1.05rem;">Conway-01 City Radio</h2>
+      </div>
+      <button id="btnCloseRadio" class="btn" type="button" style="min-height:32px;padding:4px 10px;">✕</button>
+    </div>
+
+    <div style="background:rgba(15,25,48,0.68);border:1px solid rgba(56,189,248,0.30);border-radius:12px;padding:10px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:0.66rem;font-weight:800;color:var(--green);text-transform:uppercase;">Now Playing</span>
+        <span id="radioListeners" class="mono" style="font-size:0.66rem;color:var(--muted);">Loading…</span>
+      </div>
+      <div id="radioNowTitle" style="font-size:0.92rem;font-weight:900;color:var(--text);">Conway-01 City Radio</div>
+      <div id="radioNowMeta" class="mono" style="font-size:0.68rem;color:var(--cyan);margin-top:2px;">CC0 1.0 Public Domain</div>
+      <div style="font-size:0.68rem;color:var(--muted);margin-top:6px;">Next: <span id="radioNextTxt">—</span></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+        <button id="radioStudioPlayBtn" class="btn btn-human" type="button" style="flex:1;min-height:36px;">▶ Listen Live (CC0 Stream)</button>
+        <a href="/radio/stream.mp3" target="_blank" rel="noopener" class="btn" style="min-height:36px;padding:6px 10px;">Direct Stream ↗</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+        <span style="font-size:0.68rem;color:var(--muted);">Volume</span>
+        <input id="radioVolSlider" type="range" min="0" max="100" value="55" style="flex:1;accent-color:#14f195;" />
+        <span class="mono" style="font-size:0.64rem;color:var(--muted);">Auto-ducks on Voice</span>
+      </div>
+    </div>
+
+    <div style="background:rgba(10,16,32,0.75);border:1px solid rgba(168,85,247,0.32);border-radius:12px;padding:10px;margin-bottom:10px;">
+      <div style="font-size:0.74rem;font-weight:800;color:var(--purple);margin-bottom:6px;">Visitor Track Request (Moderated CC0 Allowlist)</div>
+      <select id="radioReqSelect" style="width:100%;margin-bottom:6px;background:rgba(15,23,42,0.92);color:var(--text);border:1px solid rgba(148,163,184,0.30);border-radius:8px;padding:7px 9px;font-size:0.74rem;">
+        <option value="">Loading CC0 playlist…</option>
+      </select>
+      <div style="display:flex;gap:6px;">
+        <input id="radioNickInput" type="text" maxlength="24" placeholder="Your handle (optional)" style="flex:1;min-width:0;background:rgba(15,23,42,0.92);color:var(--text);border:1px solid rgba(148,163,184,0.30);border-radius:8px;padding:7px 9px;font-size:0.74rem;" />
+        <button id="btnSendRadioReq" class="btn btn-agent" type="button" style="min-height:34px;padding:6px 12px;">Queue Track</button>
+      </div>
+      <div id="radioReqFeedback" style="font-size:0.70rem;margin-top:6px;"></div>
+      <div style="font-size:0.68rem;font-weight:800;color:var(--muted);margin:8px 0 4px;">Recent Moderated Requests</div>
+      <div id="radioModQueue"></div>
+    </div>
+
+    <div style="background:rgba(10,16,32,0.75);border:1px solid rgba(148,163,184,0.20);border-radius:12px;padding:10px;">
+      <div style="font-size:0.74rem;font-weight:800;color:var(--green);margin-bottom:6px;">Registered CC0 Track Licenses (No Commercial Audio)</div>
+      <div id="radioLicensesList"></div>
+    </div>
+  </aside>
+
+  <!-- Never autoplays audio without explicit user click -->
+  <audio id="cityRadioAudio" preload="none" crossorigin="anonymous"></audio>
+
+  <!-- Conway-01 Living Host / Guide Speech Bubble -->
+  <div id="guideBubble" aria-live="polite">
+    <div class="guide-head">
+      <span id="guideHeader">CONWAY-01 · CITY HOST</span>
+      <button id="btnGuideVoice" class="btn" type="button" style="min-height:24px;padding:2px 8px;font-size:0.64rem;">🔇 Voice: OFF</button>
+    </div>
+    <div id="guideText" class="guide-body">Walking to meet you at Genesis Entrance…</div>
+    <div id="guideActions" class="guide-actions"></div>
+  </div>
+
+  <!-- 3-Step Live City Quest (Click any step to jump straight there) -->
+  <div id="questPill" aria-label="30-second live city tour">
+    <span id="qVault" data-jump="vault">1. Inspect Vault Solscan</span>
+    <span id="qShop" data-jump="shop">2. Enter Mint Verdict (0.50 USDC)</span>
+    <span id="qPlot" data-jump="plots">3. Explore Plot #1</span>
+  </div>
+
+  <!-- GTA Tactical Mini-Radar (Click to open Fast-Travel Map) -->
+  <div id="radarBox" title="Click to open Fast-Travel Map (M)">
+    <canvas id="cityRadarCanvas" width="128" height="128"></canvas>
+  </div>
+
+  <!-- Bottom Playable Controls -->
+  <footer class="hud-bottom">
+    <div id="mobileJoy" aria-label="Virtual movement joystick"><div id="joyKnob"></div></div>
+
+    <div class="hud-pill agent-strip">
+      <span class="pulse-dot"></span>
+      <span id="agentStatusText">CONWAY-01 · Booting world…</span>
+      <button id="btnRestartTour" class="btn btn-human" type="button" style="min-height:28px;padding:3px 9px;font-size:0.68rem;">Tour</button>
+      <button id="btnRadioToggle" class="btn" type="button" style="display:none;display:none;min-height:28px;padding:3px 9px;font-size:0.68rem;">🔇 Radio: OFF</button>
+      <button id="btnRadioStudio" class="btn btn-agent" type="button" style="display:none;display:none;min-height:28px;padding:3px 9px;font-size:0.68rem;">Radio Studio</button>
+      <button id="btnFollow" class="btn" type="button" style="min-height:28px;padding:3px 9px;font-size:0.68rem;">Follow C01: ON</button>
+      <button id="btnMapToggle" class="btn btn-agent" type="button" style="min-height:28px;padding:3px 9px;font-size:0.68rem;">Map (M)</button>
+    </div>
+
+    <div class="hud-pill controls-hint">
+      <span><b>WASD+Shift</b> Walk/Run</span>
+      <span><b>Click Road</b> Route C01</span>
+      <span><b>E</b> Enter</span>
+      <span><b>M</b> Map</span>
+      <span><b>Gamepad</b> Ready</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/city/js/city_v2.js?v=202612222023"></script>
+<script type="module" src="/city/js/shop_vitrine.js?v=20261216222934"></script>
+<script type="module" src="/city/js/lojas_v2.js?v=202612222023"></script>
+<div id="startupOverlay" style="position:fixed;right:12px;top:70px;width:min(430px,94vw);max-height:86vh;overflow:auto;z-index:2147483005;background:#070c18;border:1px solid #0284c7;border-radius:14px;padding:14px;color:#fff;display:none"><button onclick="document.getElementById('startupOverlay').style.display='none'" style="float:right">×</button><!-- SPRINT O: PAINEL DA INCUBADORA DE STARTUPS SOBERANAS NA SOLANA -->
+        <div id="panel-startups" class="hidden">
+          <div class="card">
+            <div class="card-title" style="color:#38bdf8;">🚀 Conway Sovereign Incubator</div>
+            <div class="card-sub">STARTUP-IN-A-BOX ON SOLANA · MULTI-RAIL x402 · ZERO PAPERWORK</div>
+            <div style="font-size:0.74rem;color:#94a3b8;margin:8px 0;">
+              Launch your non-custodial store on Solana in 3 minutes. Accept global payments via <b>x402</b> (98.5% net
+              direct to your wallet, 0% card chargebacks).
+            </div>
+            <button class="btn primary" onclick="window.toggleCreateStartupForm()"
+              style="width:100%;margin-bottom:10px;background:#0284c7;">➕ Launch My Startup (29 USDC)</button>
+
+            <!-- STARTUP INCORPORATION FORM -->
+            <div id="createStartupBox" class="hidden"
+              style="background:#070c18;padding:10px;border-radius:8px;border:1px solid #0284c7;margin-bottom:12px;">
+              <b style="font-size:0.8rem;color:#38bdf8;">📋 Company Notary Registration:</b><br />
+              <input id="supFounderPass" placeholder="Your AAC-402 Passport (Required)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <input id="supCompanyName" placeholder="Company Name (e.g. Apex Digital Services)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <div style="display:flex;gap:4px;">
+                <input id="supSlug" placeholder="Unique slug (e.g. apex-digital)"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <input id="supTokenSymbol" placeholder="Token (e.g. APEX)"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              </div>
+              <select id="supCategory"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+                <option value="SaaS & Tech">💻 SaaS &amp; Tech</option>
+                <option value="E-Commerce & Digital">🛍️ E-Commerce &amp; Digital Goods</option>
+                <option value="Creator & Media">🎨 Creator &amp; Media</option>
+                <option value="Consulting & Services">🤝 Consulting &amp; Services</option>
+                <option value="RWA & Real Estate">🏠 RWA &amp; Real Estate</option>
+              </select>
+              <textarea id="supDescription" placeholder="What your company sells or provides to customers..."
+                style="width:100%;height:50px;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;resize:none;"></textarea>
+              <input id="supPayoutWallet" placeholder="Your Solana Wallet for USDC Payouts"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <input id="supTelegram" placeholder="Telegram Channel / Contact (optional)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <div style="display:flex;gap:4px;margin-top:3px;align-items:center;">
+                <span style="font-size:0.72rem;color:#94a3b8;flex:1;">Incorporation Fee:</span>
+                <select id="supCurrency"
+                  style="padding:4px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#38bdf8;font-size:0.72rem;">
+                  <option value="USDC">29 USDC</option>
+                </select>
+              </div>
+              <button class="btn" style="background:#38bdf8;color:#000;font-weight:bold;width:100%;margin-top:8px;"
+                onclick="window.submitIncubateStartup()">🏛️ Reserve Startup &amp; Pay Fee</button>
+              <div id="supCreateStatus" style="font-size:0.72rem;color:#94a3b8;margin-top:4px;"></div>
+            </div>
+
+            <!-- USDC PRODUCT CATALOG FORM (SPRINT P) -->
+            <div id="addProductBox" class="hidden"
+              style="background:#070c18;padding:10px;border-radius:8px;border:1px solid #10b981;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <b style="font-size:0.8rem;color:#10b981;">📦 New Catalog Product (USDC):</b>
+                <button onclick="document.getElementById('addProductBox').classList.add('hidden')"
+                  style="background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:0.9rem;">&times;</button>
+              </div>
+              <div style="font-size:0.68rem;color:#94a3b8;margin-bottom:6px;">Company: <b id="prdStartupNameDisplay"
+                  style="color:#38bdf8;">—</b></div>
+              <input type="hidden" id="prdStartupId">
+              <input id="prdFounderPass" placeholder="Founder Passport (Required)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <input id="prdTitle" placeholder="Product / Service Title (e.g. Web3 Security Audit)"
+                style="width:100%;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;">
+              <div style="display:flex;gap:4px;">
+                <input id="prdPriceUsdc" type="number" step="0.01" min="0.10" placeholder="Price in USDC (e.g. 15.00)"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#10b981;font-weight:bold;font-size:0.75rem;">
+                <select id="prdDeliveryType"
+                  style="width:50%;padding:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.72rem;">
+                  <option value="DIGITAL">📦 Digital / Download</option>
+                  <option value="SERVICE">🤝 Service / Freelance</option>
+                  <option value="PHYSICAL">🛍️ Physical Good (Shipping / Pickup)</option>
+                  <option value="PHYSICAL_GPS">🗺️ Real Estate / GPS RWA</option>
+                </select>
+              </div>
+              <textarea id="prdDescription" placeholder="Product or deliverable description..."
+                style="width:100%;height:40px;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.75rem;resize:none;"></textarea>
+              <textarea id="prdDeliveryPayload"
+                placeholder="Post-payment deliverable (license key, access URL, shipping or property instructions — unlocked only after USDC confirmation)..."
+                style="width:100%;height:44px;padding:5px;margin:3px 0;border-radius:6px;border:1px solid #14f195;background:#050914;color:#d1fae5;font-size:0.72rem;resize:none;"></textarea>
+              <button class="btn" style="background:#10b981;color:#000;font-weight:bold;width:100%;margin-top:6px;"
+                onclick="window.submitAddStartupProduct()">✅ Save Product to Catalog (USDC)</button>
+              <div id="prdCreateStatus" style="font-size:0.72rem;color:#94a3b8;margin-top:4px;"></div>
+            </div>
+
+            <!-- LISTAGEM DE STARTUPS INCUBADAS -->
+            <div style="font-size:0.75rem;font-weight:bold;color:#cbd5e1;margin-bottom:6px;">🏢 Active Startups &amp;
+              Stores:</div>
+            <div id="startupsList">Loading active startups…</div>
+          </div>
+        </div>
+
+        <div id="panel-economy" class="hidden">
+          <div class="card" style="border:1.5px solid #38bdf8;background:linear-gradient(160deg,#081526,#070b16);">
+            <div class="card-title" style="color:#38bdf8;">🌐 Shared Human–Machine Economy (v2)</div>
+            <div class="card-body">
+              Create a universal passport (wallet-optional for Humans &amp; Businesses) and trade on the unified marketplace:<br /><br />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                <select id="ecoV2Category" class="btn" style="text-align:left;">
+                  <option value="HUMAN">HUMAN (Wallet Optional)</option>
+                  <option value="BUSINESS">BUSINESS</option>
+                  <option value="AI_AGENT">AI_AGENT</option>
+                  <option value="AUTONOMOUS_MACHINE">AUTONOMOUS_MACHINE</option>
+                </select>
+                <input id="ecoV2Name" class="btn" placeholder="Display name" style="text-align:left;" />
+              </div>
+              <input id="ecoV2Wallet" class="btn" placeholder="Optional Solana pubkey" style="width:100%;text-align:left;margin-bottom:6px;" />
+              <button class="btn primary" style="width:100%;" onclick="window.registerParticipantV2()">🪪 Register Universal Passport</button>
+              <div id="ecoV2ParticipantOut" style="font-size:0.72rem;color:#94a3b8;margin-top:6px;"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div class="card-title" style="margin:0;color:#14f195;">🛒 Unified Marketplace Offers</div>
+              <button class="btn" style="width:auto;padding:4px 8px;font-size:0.7rem;" onclick="window.loadEconomyV2Offers()">↻ Refresh</button>
+            </div>
+            <div id="ecoV2OffersList" style="font-size:0.73rem;color:#cbd5e1;">Click Refresh to load live marketplace offers.</div>
+          </div>
+        </div>
+
+        <div id="panel-mall" class="hidden">
+          <div class="card" style="border:1.5px solid #14f195;background:linear-gradient(160deg,#041612,#070b16);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <div>
+                <div style="font-size:0.95rem;font-weight:900;color:#14f195;">💳 Conway Pay Pass Mall</div>
+                <div style="font-size:0.72rem;color:#94a3b8;">Zero bank · Zero PII · Pay with your Solana USDC wallet
+                </div>
+              </div>
+              <a href="/pay-pass" target="_blank" rel="noopener noreferrer" class="btn primary"
+                style="width:auto;padding:6px 10px;font-size:0.74rem;text-decoration:none;">✨ Pay Pass (owner wallet)</a>
+            </div>
+            <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.45;margin-bottom:8px;">
+              Three non-custodial rails in one city: <b>Humans</b> (Pay Pass 3D), <b>Merchants</b> (12 Plots &amp;
+              <code>checkout.js</code> 0.50% fee), and <b>AI Agents</b> (15 x402 APIs + npm plugin).
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+              <a href="/pay-pass/cpay_cd25a084ea24" target="_blank" rel="noopener noreferrer" class="btn"
+                style="font-size:0.68rem;text-align:center;text-decoration:none;border-color:#fbbf24;color:#fde68a;padding:6px 4px;">🪪
+                3D Card</a>
+              <a href="/plots" target="_blank" rel="noopener noreferrer" class="btn"
+                style="font-size:0.68rem;text-align:center;text-decoration:none;border-color:#14f195;color:#86efac;padding:6px 4px;">🏪
+                Store Checkout</a>
+              <a href="/" target="_blank" rel="noopener noreferrer" class="btn"
+                style="font-size:0.68rem;text-align:center;text-decoration:none;border-color:#38bdf8;color:#7dd3fc;padding:6px 4px;">🤖
+                15 x402 APIs</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <h3 style="margin:0;color:#14f195;">🏪 In-City Stores (beta)</h3>
+              <div style="display:flex;gap:4px;">
+                <button class="btn"
+                  style="width:auto;padding:3px 7px;font-size:0.66rem;border-color:#fbbf24;color:#fde68a;"
+                  onclick="switchTab('auctions'); window.switchAuctionSubTab?.('gps');">🏠 GPS beta</button>
+                <button class="btn" style="width:auto;padding:3px 7px;font-size:0.66rem;"
+                  onclick="switchTab('startups')">➕ Open Store</button>
+              </div>
+            </div>
+            <div id="payPassMallCityStores"
+              style="display:grid;grid-template-columns:1fr;gap:6px;font-size:0.75rem;color:#94a3b8;">Loading in-city
+              products…</div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <h3 style="margin:0;color:#fde68a;">🛍️ Global Brands by Country (USDC)</h3>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="loadPayPassMall(true)">🔄 Refresh</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+              <label for="mallCountrySelect" style="font-size:0.7rem;color:#94a3b8;white-space:nowrap;">Region:</label>
+              <select id="mallCountrySelect" onchange="changePayPassMallCountry(this.value)"
+                style="flex:1;padding:5px 8px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.74rem;">
+                <option value="ALL">🌍 Global (All Regions)</option>
+                <option value="BR">🇧🇷 Brazil (BR)</option>
+                <option value="PT">🇵🇹 Portugal (PT)</option>
+                <option value="US">🇺🇸 United States (US)</option>
+                <option value="ES">🇪🇸 Spain (ES)</option>
+                <option value="GB">🇬🇧 United Kingdom (GB)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;" id="mallCategoryPills">
+              <button class="btn primary" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('ALL', this)">All</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Travel', this)">📶 eSIM &amp; Travel</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Gaming', this)">🎮 Gaming &amp; GTA 6</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Physical', this)">🏠 Physical &amp; RWA</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Privacy', this)">🛡️ VPN</button>
+              <button class="btn" style="width:auto;padding:3px 8px;font-size:0.68rem;"
+                onclick="filterPayPassMall('Daily', this)">🛒 Daily</button>
+            </div>
+            <div id="payPassMallItems"
+              style="display:grid;grid-template-columns:1fr;gap:6px;font-size:0.76rem;color:#94a3b8;">Loading Pay Pass
+              Mall catalog…</div>
+            <div id="payPassMallFooter" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px 0;color:#c084fc;">🌐 Direct USDC / Solana Partners (No-KYC / Infra / Travel)</h3>
+            <div style="font-size:0.71rem;color:#94a3b8;margin-bottom:8px;">
+              Platforms that accept direct crypto/Solana checkout for flights, hotels, eSIMs, VPNs, VPS, domains &amp;
+              FiveM/GTA RP hosts:
+            </div>
+            <div id="payPassMallDirectProviders"
+              style="display:grid;grid-template-columns:1fr;gap:6px;font-size:0.75rem;color:#94a3b8;">Loading verified
+              partners…</div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px 0;color:#38bdf8;">⚡ Quick In-City Merchant Checkout (Solana Pay)</h3>
+            <div style="font-size:0.72rem;color:#94a3b8;margin-bottom:6px;">
+              Pay any Conway City store or developer wallet in SPL-USDC without exposing static card numbers.
+            </div>
+            <input id="mallQuickWallet" type="text" placeholder="Merchant Solana wallet address..."
+              style="width:100%;padding:6px;margin-bottom:5px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.76rem;" />
+            <input id="mallQuickAmount" type="number" step="0.01" min="0.01" max="10000"
+              placeholder="Amount in USDC (e.g. 5.00)"
+              style="width:100%;padding:6px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0b1222;color:#fff;font-size:0.76rem;" />
+            <button type="button" class="btn primary" style="font-size:0.76rem;" onclick="launchMallSolanaPay()">🚀 Open
+              Solana Pay in Wallet</button>
+            <div id="mallQuickStatus" style="font-size:0.72rem;color:#94a3b8;margin-top:6px;"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+<script>setInterval(async()=>{const r=await fetch("/api/facts");const d=await r.json();document.getElementById("ticker-msg").textContent=d.revenue_x402.passports_issued_count+" Passports | 0/12 Plots | Hash "+d.payment_rails.monero_p2pool.hashrate_hps+" H/s | Workers "+d.payment_rails.monero_p2pool.workers_connected;},5000);</script><!-- city-presence-visual-v2 -->
+<style>
+#presence-panel{position:fixed;top:96px;right:12px;left:auto;z-index:98;width:264px;max-height:46vh;overflow:auto;background:rgba(2,6,23,.92);color:#fff;padding:10px 12px;border:1px solid rgba(20,241,149,.55);border-radius:12px;font:600 12px system-ui;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#presence-panel h3{margin:0 0 2px;font-size:13px;letter-spacing:.04em}
+#presence-panel .pp-sub{color:#94a3b8;font-weight:500;font-size:11px;line-height:1.4;margin-bottom:8px}
+#presence-panel .pp-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-top:1px solid rgba(148,163,184,.16)}
+#presence-panel .pp-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+#presence-panel .pp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#presence-panel .pp-name small{display:block;color:#94a3b8;font-weight:500;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#presence-panel .pp-share{color:#14f195;font-size:11px}
+#presence-panel .pp-foot{color:#64748b;font-weight:500;font-size:10px;margin-top:8px;line-height:1.35}
+#presence-panel a{color:inherit;text-decoration:none}
+@media (max-width:680px){#presence-panel{top:auto;bottom:104px;right:8px;left:auto;width:210px;max-height:34vh;font-size:11px}}
+</style>
+<div id="presence-panel" aria-label="Citizens alive in Conway-01"><h3>Citizens Alive</h3><div class="pp-sub">Loading signed presence...</div></div>
+<script>
+(function(){
+var panel=document.getElementById("presence-panel");if(!panel)return;
+var colors={online:"#14f195",recent:"#38bdf8",away:"#fbbf24",dormant:"#94a3b8",never_seen:"#475569"};
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hidden(a){a=String(a||"");return a.indexOf("test-")===0||a.indexOf("internal-")===0||a.indexOf("verify-")===0;}
+async function load(){
+ try{
+  var rs=await Promise.all([fetch("/api/city/agents/presence"),fetch("/api/city/agents/production")]);
+  var pres=await rs[0].json(),prod=await rs[1].json();
+  var share={},rank={};(prod.citizens||[]).forEach(function(c){share[c.passport_id]=c.production_share_pct;rank[c.passport_id]=c.rank;});
+  var cit=(pres.citizens||[]).filter(function(c){return !hidden(c.agent_id);}).sort(function(a,b){return (rank[a.passport_id]||99)-(rank[b.passport_id]||99);});
+  var on=cit.filter(function(c){return c.presence_status==="online";}).length;
+  var re=cit.filter(function(c){return c.presence_status==="recent";}).length;
+  var nv=cit.filter(function(c){return c.presence_status==="never_seen";}).length;
+  var html="<h3>Citizens Alive</h3><div class=pp-sub>"+on+" online · "+re+" recent · "+nv+" never seen<br>"+cit.length+" citizens shown · test citizens hidden</div>";
+  cit.forEach(function(c){
+   var col=colors[c.presence_status]||"#94a3b8";
+   var role=c.role==="external_client"?"external":(c.role==="invited_pilot"?"pilot":c.role);
+   var sub=[c.profession||role,(c.digital_address||{}).district,c.presence_status.replace("_"," ")].filter(Boolean).join(" · ");
+   var sh=share[c.passport_id];
+   html+="<div class=pp-row><span class=pp-dot style=background:"+col+"></span><span class=pp-name><a href='"+esc((c.digital_address||{}).home_url||"#")+"' target=_blank rel=noopener>"+(rank[c.passport_id]?"#"+rank[c.passport_id]+" ":"")+esc(c.agent_id)+"</a><small>"+esc(sub)+"</small></span>"+(sh!=null?"<span class=pp-share>"+Number(sh).toFixed(1)+"%</span>":"")+"</div>";
+  });
+  html+="<div class=pp-foot>Passport citizens only, presence from signed heartbeats. Simulated ghosts are not citizens. % = production share.</div>";
+  panel.innerHTML=html;
+ }catch(e){panel.innerHTML="<h3>Citizens Alive</h3><div class=pp-sub>Presence feed unavailable, retrying...</div>";}
+}
+load();setInterval(load,30000);
+})();
+</script>
+<!-- /city-presence-visual-v2 -->
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

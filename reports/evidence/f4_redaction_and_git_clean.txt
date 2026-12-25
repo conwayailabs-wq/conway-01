@@ -1,0 +1,29 @@
+F4 Daily Report Secret Redaction & Git Clean Hygiene Evidence (2026-12-01)
+===========================================================================
+Files modified / added:
+- scripts/daily_system_report_and_improvements.py
+- tests/test_daily_system_report_redaction.py
+- .gitignore (untracked & ignored: reports/DAILY_REPORT_AND_IMPROVEMENTS.md, reports/evidence/ready_*.txt)
+
+Root causes:
+1. scripts/daily_system_report_and_improvements.py interpolated raw requests/urllib3
+   exception strings {e}/{exc} into reports/DAILY_REPORT_AND_IMPROVEMENTS.md, leaking
+   the Helius RPC ?api-key= query parameter when RPC timed out offline.
+2. reports/DAILY_REPORT_AND_IMPROVEMENTS.md and reports/evidence/ready_*.txt were
+   tracked in git while overwritten at runtime by scheduled jobs / ready_check.py,
+   causing GIT_CLEAN ALERTA and risking secret commits.
+
+Fixes:
+1. Added _sanitize_error() using security.network.redact_rpc_url + URL/query/path
+   regex stripping for all error paths in daily_system_report_and_improvements.py.
+2. Scrubbed the local working-tree reports/DAILY_REPORT_AND_IMPROVEMENTS.md.
+3. Removed runtime-generated reports from git index (git rm --cached) while keeping
+   local files on disk, and added patterns to .gitignore.
+
+Test runs:
+- venv\Scripts\python.exe -m pytest tests\test_daily_system_report_redaction.py tests\test_saude_panel.py tests\test_secret_remediation_guards.py -q --tb=short
+  -> 44 passed in 70.02s
+- venv\Scripts\python.exe scripts\secret_scan.py --tracked --staged --allow-known
+  -> 0 findings
+- venv\Scripts\python.exe scripts\claims_check.py --strict
+  -> 10 OK, 0 PENDING, 0 FAIL

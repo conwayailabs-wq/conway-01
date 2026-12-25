@@ -1,0 +1,14 @@
+# Normalize line endings — store LF in Git, checkout as LF on all platforms
+* text=auto eol=lf
+
+# Explicitly keep binary files as-is
+*.db binary
+*.db-wal binary
+*.db-shm binary
+*.bak binary
+*.json.bak binary
+*.exe binary
+*.tar.bz2 binary
+*.png binary
+*.jpg binary
+*.webp binary

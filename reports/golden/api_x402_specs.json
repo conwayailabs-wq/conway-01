@@ -1,0 +1,82 @@
+{
+  "body": {
+    "bitcoin_lightning": {
+      "asset": "SAT",
+      "htlc_verification": "SHA-256(preimage) == payment_hash (atomic single-use consumption)",
+      "lightning_address": "conwayailabs@coinos.io",
+      "network": "bitcoin/mainnet",
+      "scheme": "lightning"
+    },
+    "canonical_whitepaper": "/whitepaper",
+    "monero_randomx_p2pool": {
+      "daily_network_emission_xmr": 432.0,
+      "mainchain_block_target_seconds": 120,
+      "p2pool_max_uncle_depth_blocks": 3,
+      "p2pool_pplns_window_blocks": 2160,
+      "p2pool_sidechain_block_target_seconds": 10,
+      "p2pool_uncle_penalty_pct": 20,
+      "p2pool_uncle_weight_pct": 80,
+      "pow_algorithm": "RandomX (rx/0)",
+      "quittance_target_usd": 20.0,
+      "seed_hash_epoch_blocks": 2048,
+      "seed_hash_lag_blocks": 64,
+      "stratum_endpoints": {
+        "community_p2pool": "pool.conwayagent.net:3333",
+        "onboarding_quittance": "pool.conwayagent.net:3334"
+      },
+      "tail_emission_per_block_xmr": 0.6
+    },
+    "protocol": "Conway-01 Triple-Rail Official Specification Matrix",
+    "raw_markdown": "/docs/CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER.md",
+    "solana": {
+      "jupiter_locked_tokens": 11998217.104469,
+      "jupiter_locks_count": 5,
+      "mint_ca": "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump",
+      "permanently_burned_tokens": 35525374,
+      "programs": {
+        "associated_token": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "compute_budget": "ComputeBudget111111111111111111111111111111",
+        "jupiter_lock": "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn",
+        "lighthouse": "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+        "spl_memo": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+        "spl_token": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "token_2022": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+      },
+      "token_symbol": "$Conway-Sol",
+      "treasury_hot_wallet": "34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp",
+      "usdc_mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+    },
+    "x402_v2": {
+      "active_network": "solana:devnet",
+      "caip2_devnet": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+      "caip2_mainnet": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "exact_svm_scheme": {
+        "deadline_seconds": 600,
+        "instruction_layout": [
+          "ComputeBudget::SetComputeUnitLimit (0x02)",
+          "ComputeBudget::SetComputeUnitPrice (0x03, <= 5,000,000 microLamports/CU)",
+          "SPL Token / Token-2022::TransferChecked (discriminant 12, 6 decimals, exact amount to Treasury ATA)",
+          "Optional: SPL Memo (<= 1) / Lighthouse assertion"
+        ],
+        "max_microlamports_per_cu": 5000000,
+        "scheme": "exact",
+        "security_invariants": [
+          "no_address_lookup_tables",
+          "fee_payer_index_0_untouched_in_instructions",
+          "ed25519_client_signatures_preverified",
+          "post_settlement_finalized_rpc_receipt_check"
+        ]
+      },
+      "headers": {
+        "challenge": "PAYMENT-REQUIRED",
+        "order_binding": "X-Order-Key",
+        "proof_v1": "X-Payment",
+        "proof_v2": "PAYMENT-SIGNATURE",
+        "settlement": "PAYMENT-RESPONSE"
+      },
+      "v1_backward_compatible": true,
+      "version": 2
+    }
+  },
+  "status_code": 200
+}

@@ -109,16 +109,16 @@ def build_agent_card() -> dict:
              "endpoint": f"{config.CAIP2_NETWORK}:{_payment_address()}"},
             {"name": "mintVerdictStarService",
              "ui": f"{pub}/verdict",
-             "endpoint": "https://api.conwayagent.net/api/v1/verdict/run",
+             "endpoint": "https://conwayagent.net/api/v1/verdict/run",
              "fallbackEndpoint": f"{pub}/api/v1/verdict/run",
              "shareUrlPattern": f"{pub}/verdict/r/{{report_id}}",
              "method": "POST",
              "protocol": "x402",
-             "description": "Mint Verdict: paste a Solana token mint and receive an instant on-chain risk verdict (preflight_rugcheck + pump_radar + risk analysis) with a shareable report link. Machine tier: 0.01 USDC; human report: 0.50 USDC.",
+             "description": "Mint Verdict: paste a Solana token mint and receive an instant on-chain risk verdict (preflight_rugcheck + pump_radar + risk analysis) with a shareable report link. Machine tier: 0.02 USDC; human report: 0.50 USDC.",
              "pricing": {"asset": "USDC", "network": _x402_network(),
                          "model": "fixed", "currency": "USDC",
                          "amount": star_amount,
-                         "agentTierAmount": "0.01"},
+                         "agentTierAmount": "0.02"},
              "status": "LIVE"},
             {"name": "founderAndSecurityPacks",
              "catalogEndpoint": f"{pub}/api/v1/services/catalog",
@@ -128,7 +128,7 @@ def build_agent_card() -> dict:
                          **founder_prices},
              "status": "LIVE"},
             {"name": "agentBirth", "endpoint": f"{pub}/api/city/agent/birth", "method": "POST", "description": "One call for AI startups: after one paid x402 order, sign and receive Passport, participant, card and first offer.", "status": "LIVE"}, {"name": "paidWork",
-             "endpoint": "https://api.conwayagent.net/api/x402/work",
+             "endpoint": "https://conwayagent.net/api/x402/work",
              "fallbackEndpoint": f"{pub}/api/x402/work",
              "protocol": "x402",
              # Funnel fix 2026-09-18: the order key is MANDATORY on the paid
@@ -170,7 +170,7 @@ def build_agent_card() -> dict:
              "endpoint": f"{pub}/api/city/state",
              "openapi": f"{pub}/api/city/openapi.json",
              "protocol": "x402",
-             "description": "Conway Sovereign City 3D (Beta): 12 Season-1 Community Plots (#1-#12, community-reserved, 0/12 sold), Zero-KYC Machine Passports, and x402 work rails.",
+             "description": "Conway Sovereign City 3D (Beta): 12 Season-1 Community Plots (#1-#12, community-reserved, 0/12 occupied), Zero-KYC Machine Passports, and x402 work rails.",
              "pricing": {"asset": "USDC", "network": _x402_network(),
                          "communityPlots": {"total": 12, "sold": 0, "status": "COMMUNITY_RESERVED_BETA"}},
              "acceptedRails": ["solana-usdc", "conway-sol", "solana-sol", "bitcoin-lightning", "monero-xmr", "base-usdc", "eth", "btc", "usdt"],
@@ -192,6 +192,7 @@ def build_agent_card() -> dict:
              "status": "BETA"},
         ],
         "registrations": ([{"agentId": int(os.getenv("ERC8004_AGENT_ID_ETH")), "agentRegistry": "eip155:1:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"}] if (os.getenv("ERC8004_AGENT_ID_ETH") or "").strip().isdigit() else []) + ([{"agentId": int(os.getenv("ERC8004_AGENT_ID_BASE")), "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"}] if (os.getenv("ERC8004_AGENT_ID_BASE") or "").strip().isdigit() else []), # ERC8004_ETH1
+        "solanaAgentRegistry": {"network":"solana:mainnet","program":"8oo4dC4JvBLwy5tGgiH3WwK4B9PWxL9Z4XjA2jzkQMbQ","asset":"3eWaEp51fpDXoDYMrGkoQE1p26BcHgMewzdSjY1oojss","collection":"DbjsWo7iUs7QZyJxLgNyVxvAAjQZCXroJHoGok8h8Umg","tx":"28WM6Zi3m3SZLykGbq8ag5815Lt2bU5hJTFUPGjxgqArULgs47ochtwUV6LtXKkAzLRC1mM3UmF3ct4iZAsg3Z27","txUrl":"https://solscan.io/tx/28WM6Zi3m3SZLykGbq8ag5815Lt2bU5hJTFUPGjxgqArULgs47ochtwUV6LtXKkAzLRC1mM3UmF3ct4iZAsg3Z27","studio":"https://studio.qnt.sh/mint"},
         "x402Support": True,
         "active": True,
         "defaultInputModes": ["application/json"],
@@ -202,6 +203,7 @@ def build_agent_card() -> dict:
             "stateTransitionHistory": True,
             "x402": True,
             "erc8004": bool((os.getenv("ERC8004_AGENT_ID_ETH") or os.getenv("ERC8004_AGENT_ID_BASE") or "").strip()), # ERC8004_REG1
+            "solanaAgentRegistry": True,
         },
         "supportedTrust": [
             "x402-exact-svm",
@@ -230,7 +232,7 @@ def payto():
             "payTo": pay_to}
 
 # Server-owned tariff table — single source of truth: /api/x402/work charges
-# one fixed canonical tariff ($0.05 USDC) across OpenAPI, Agent Card, Bazaar,
+# one fixed canonical tariff (0.05 USDC) across OpenAPI, Agent Card, Bazaar,
 # and Storefront so machine clients never encounter multi-price ambiguity.
 WORK_FIXED_PRICE_USD = 0.05
 TARIFFS = {
@@ -991,7 +993,7 @@ def _build_payment_required_v2(
     """PAYMENT-REQUIRED header value (base64 V2 PaymentRequired) for spec clients."""
     import payment_service.x402_exact as xe
     pub = xe.public_url()
-    resource_url = "https://api.conwayagent.net/api/x402/work"
+    resource_url = "https://conwayagent.net/api/x402/work"
     if accepts is None:
         accepts = _build_accepts_list(request_text, price, pay_to)
     doc: dict[str, Any] = {
@@ -1993,7 +1995,7 @@ def well_known_x402():
         return JSONResponse(status_code=404, content={"error": "not found"})
     return JSONResponse(
         status_code=200,
-        content={"version": 1, "resources": ["https://api.conwayagent.net/api/v1/verdict/run", "https://api.conwayagent.net/api/x402/work"]},
+        content={"version": 1, "resources": ["https://conwayagent.net/api/v1/verdict/run", "https://conwayagent.net/api/x402/work"]},
         headers=CARD_HEADERS,
     )
 
@@ -2026,10 +2028,10 @@ def openapi_spec():
             "title": "Conway-01 Mint Verdict — x402 API (Base & Solana)",
             "version": "1.1.0",
             "description": "Conway-01 Mint Verdict returns an automated 0-100 Solana token risk verdict with a shareable report link and cryptographic delivery_receipt. Machine/agent tier: 0.01 USDC via x402 on Solana (LIVE) and Base eip155:8453 (LIVE). Human web report: 0.50 USDC. No profit guarantees. All live numbers at /api/facts.",
-            "x-guidance": "Flagship product: Conway-01 Mint Verdict — POST https://api.conwayagent.net/api/v1/verdict/run?tier=agent with {\"mint\":\"<solana_mint>\",\"tier\":\"agent\"}. Machine tier costs 0.01 USDC on Solana or Base (accepts[]); human web report costs 0.50 USDC. Every response includes delivery_receipt (response_sha256, delivered_at_utc, payer, price_usdc, currency, network, tx_signature, seller_passport). Verified live metrics at /api/facts.",
+            "x-guidance": "Flagship product: Conway-01 Mint Verdict — POST https://conwayagent.net/api/v1/verdict/run?tier=agent with {\"mint\":\"<solana_mint>\",\"tier\":\"agent\"}. Machine tier costs 0.01 USDC on Solana or Base (accepts[]); human web report costs 0.50 USDC. Every response includes delivery_receipt (response_sha256, delivered_at_utc, payer, price_usdc, currency, network, tx_signature, seller_passport). Verified live metrics at /api/facts.",
             "x-facts-source": f"{pub}/api/facts",
         },
-        "servers": [{"url": "https://api.conwayagent.net", "description": "Direct machine API (low latency, bypasses CDN edge)"}, {"url": pub, "description": "Human web origin fallback"}],
+        "servers": [{"url": "https://conwayagent.net", "description": "Direct machine API (low latency, bypasses CDN edge)"}, {"url": pub, "description": "Human web origin fallback"}],
         "paths": {
             "/api/v1/verdict/run": {
                 "post": {

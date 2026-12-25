@@ -1,0 +1,194 @@
+﻿Conway System Status v2 — 11/29/2026 01:18:30
+Branch: fix/prontidao | HEAD: c02b58b
+------------------------------------------------------------------------------------------------------------------------
+ID                                         STATUS           VALOR                                ACAO
+------------------------------------------------------------------------------------------------------------------------
+J1C_SIGNER_AUTH                            OK               Conexão recusada/erro em 8443: O ... Signer não aceita conexão sem token (esperado)
+PC1_TASK_ConwayAgentWatchdog               OK               State=Running                        
+PC1_TASK_ConwayAgent_Supervisor            OK               State=Running                        
+PC1_TASK_ConwayAutonomousAgent_AutoStart   OK               State=Ready                          
+PC1_TASK_ConwayStorefront                  OK               State=Ready                          
+PC1_TASK_ConwayStorefrontWatchdog          ALERTA           State=Disabled                       Tarefa desabilitada — verificar se é intencional
+PC1_GUARD_MULTI                            ALERTA           2 guardas: ConwayAgentWatchdog, C... Confirmar se Supervisor+Watchdog simultâneos é esperado
+PC2_PORT_8000                              OK               python (PID 17136) em 127.0.0.1:8000 
+PC2_PORT_8788                              OK               python (PID 36408) em 127.0.0.1:8788 
+PC2_PORT_8443                              OK               python (PID 38044) em 127.0.0.1:8443 
+PC2_PORT_3333                              ALERTA           Nada escuta na porta 3333            Serviço pode estar inativo
+PC2_PORT_18081                             OK               monerod (PID 7676) em 127.0.0.1:1... 
+PC2_MULTI_SIGNER                           OK               1 signer ativo (PID 38044)           
+PC3_PID_20008                              ALERTA           PID=20008 ppid=27204 idade=109.7h... Processo com 109.7h — verificar se necessário
+PC3_PID_30044                              ALERTA           PID=30044 ppid=20008 idade=109.7h... Processo com 109.7h — verificar se necessário
+PC3_PID_38200                              OK               PID=38200 ppid=3580 idade=30.1h c... 
+PC3_PID_40900                              OK               PID=40900 ppid=38200 idade=30.1h ... 
+PC3_PID_32240                              OK               PID=32240 ppid=40900 idade=0.1h c... 
+PC3_PID_39552                              OK               PID=39552 ppid=32240 idade=0.1h c... 
+PC3_PID_27576                              OK               PID=27576 ppid=40900 idade=0.1h c... 
+PC3_PID_18612                              OK               PID=18612 ppid=27576 idade=0.1h c... 
+PC4_LOCAL_api_stats                        ALERTA           HTTP 0/0/0 avg=9999ms max=9999ms     Resposta lenta ou falha — verificar servidor
+PC4_LOCAL_api_x402_survival                ALERTA           HTTP 0/0/0 avg=9999ms max=9999ms     Resposta lenta ou falha — verificar servidor
+PC4_STATS_STALE                            NAO_VERIFICADO   Não foi possível parsear /api/stats  
+PC5_DISCO                                  ALERTA           22.36GB livres de 475.78GB (4.7%)    Disco crítico (<15%) — liberar espaço urgente
+PC5_RAM                                    NAO_VERIFICADO                                        
+PC5_DB                                     NAO_VERIFICADO   Banco não encontrado em C:\Users\... 
+PC6_BRANCH                                 OK               Branch: fix/prontidao | HEAD: c02... 
+PC6_DIRTY                                  ALERTA           43 modificados, 8 não rastreados     Arquivos sujos — decidir antes do deploy
+PC6_CODE_AGE                               NAO_VERIFICADO   Erro ao comparar datas: Cannot fi... 
+PUB7_api_health                            OK               HTTP 200 em 817ms                    
+PUB7_api_x402_survival                     OK               HTTP 200 em 607ms                    
+PUB7_api_stats                             OK               HTTP 200 em 166ms                    
+PUB8_SURVIVAL_BAL                          OK               total_available_usd=35.77 emancip... 
+PUB8_BAL_EMANCIPATED                       OK               Sem conflito saldo/emancipated       
+PUB8_BAL_DIVERGE                           NAO_VERIFICADO   stats.survival.total_available_us... 
+VPS9_PORT22                                OK               TcpTestSucceeded=True                
+VPS10_SSH                                  NAO_VERIFICADO   SSH BatchMode falhou RC=255 (sem ... ssh-copy-id para configurar autenticação por chave
+VPS11_DUAL_AGENT                           NAO_VERIFICADO   SSH não funcionou — estado da VPS... Configurar chave SSH e re-executar
+------------------------------------------------------------------------------------------------------------------------
+RESUMO: 23 OK | 9 ALERTA | 7 NAO_VERIFICADO
+
+── TOP 8 DIRS C:\\ (MB) ──────────────────────────────
+  223.76 GB  C:\Users
+  21.59 GB  C:\Program Files
+  18.87 GB  C:\Program Files (x86)
+  0.49 GB  C:\Python314
+  0.28 GB  C:\AMD
+  0.07 GB  C:\hp
+  0 GB  C:\workspace
+  0 GB  C:\temp
+
+── TOP 5 DIRS PROJETO (MB) ───────────────────────────
+  5297.8 MB  C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\data
+  1604.3 MB  C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\backups
+  363.7 MB  C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\venv
+  236.3 MB  C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\ts_executor
+  62.4 MB  C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\solana_8004
+
+── DETALHES COMPLETOS ────────────────────────────────────────────────
+[OK] J1C_SIGNER_AUTH
+  VALOR: Conexão recusada/erro em 8443: O servidor remoto devolveu um erro: (501) Não implementado.
+  ACAO:  Signer não aceita conexão sem token (esperado)
+
+[OK] PC1_TASK_ConwayAgentWatchdog
+  VALOR: State=Running
+
+[OK] PC1_TASK_ConwayAgent_Supervisor
+  VALOR: State=Running
+
+[OK] PC1_TASK_ConwayAutonomousAgent_AutoStart
+  VALOR: State=Ready
+
+[OK] PC1_TASK_ConwayStorefront
+  VALOR: State=Ready
+
+[ALERTA] PC1_TASK_ConwayStorefrontWatchdog
+  VALOR: State=Disabled
+  ACAO:  Tarefa desabilitada — verificar se é intencional
+
+[ALERTA] PC1_GUARD_MULTI
+  VALOR: 2 guardas: ConwayAgentWatchdog, ConwayAgent_Supervisor
+  ACAO:  Confirmar se Supervisor+Watchdog simultâneos é esperado
+
+[OK] PC2_PORT_8000
+  VALOR: python (PID 17136) em 127.0.0.1:8000
+
+[OK] PC2_PORT_8788
+  VALOR: python (PID 36408) em 127.0.0.1:8788
+
+[OK] PC2_PORT_8443
+  VALOR: python (PID 38044) em 127.0.0.1:8443
+
+[ALERTA] PC2_PORT_3333
+  VALOR: Nada escuta na porta 3333
+  ACAO:  Serviço pode estar inativo
+
+[OK] PC2_PORT_18081
+  VALOR: monerod (PID 7676) em 127.0.0.1:18081
+
+[OK] PC2_MULTI_SIGNER
+  VALOR: 1 signer ativo (PID 38044)
+
+[ALERTA] PC3_PID_20008
+  VALOR: PID=20008 ppid=27204 idade=109.7h cmd=scripts\..\scripts\jarvis_founder_server.py
+  ACAO:  Processo com 109.7h — verificar se necessário
+
+[ALERTA] PC3_PID_30044
+  VALOR: PID=30044 ppid=20008 idade=109.7h cmd=scripts\..\scripts\jarvis_founder_server.py
+  ACAO:  Processo com 109.7h — verificar se necessário
+
+[OK] PC3_PID_38200
+  VALOR: PID=38200 ppid=3580 idade=30.1h cmd=scripts\watchdog.py
+
+[OK] PC3_PID_40900
+  VALOR: PID=40900 ppid=38200 idade=30.1h cmd=scripts\watchdog.py
+
+[OK] PC3_PID_32240
+  VALOR: PID=32240 ppid=40900 idade=0.1h cmd=venv\Scripts\python.exe run_server.py
+
+[OK] PC3_PID_39552
+  VALOR: PID=39552 ppid=32240 idade=0.1h cmd=venv\Scripts\python.exe run_server.py
+
+[OK] PC3_PID_27576
+  VALOR: PID=27576 ppid=40900 idade=0.1h cmd=venv\Scripts\python.exe run_server.py
+
+[OK] PC3_PID_18612
+  VALOR: PID=18612 ppid=27576 idade=0.1h cmd=venv\Scripts\python.exe run_server.py
+
+[ALERTA] PC4_LOCAL_api_stats
+  VALOR: HTTP 0/0/0 avg=9999ms max=9999ms
+  ACAO:  Resposta lenta ou falha — verificar servidor
+
+[ALERTA] PC4_LOCAL_api_x402_survival
+  VALOR: HTTP 0/0/0 avg=9999ms max=9999ms
+  ACAO:  Resposta lenta ou falha — verificar servidor
+
+[NAO_VERIFICADO] PC4_STATS_STALE
+  VALOR: Não foi possível parsear /api/stats
+
+[ALERTA] PC5_DISCO
+  VALOR: 22.36GB livres de 475.78GB (4.7%)
+  ACAO:  Disco crítico (<15%) — liberar espaço urgente
+
+[NAO_VERIFICADO] PC5_RAM
+  VALOR: 
+
+[NAO_VERIFICADO] PC5_DB
+  VALOR: Banco não encontrado em C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\data\conway_agent.db
+
+[OK] PC6_BRANCH
+  VALOR: Branch: fix/prontidao | HEAD: c02b58b | 2026-11-29 00:45:41 +0000
+
+[ALERTA] PC6_DIRTY
+  VALOR: 43 modificados, 8 não rastreados
+  ACAO:  Arquivos sujos — decidir antes do deploy
+
+[NAO_VERIFICADO] PC6_CODE_AGE
+  VALOR: Erro ao comparar datas: Cannot find an overload for "op_Subtraction" and the argument count: "2".
+
+[OK] PUB7_api_health
+  VALOR: HTTP 200 em 817ms
+
+[OK] PUB7_api_x402_survival
+  VALOR: HTTP 200 em 607ms
+
+[OK] PUB7_api_stats
+  VALOR: HTTP 200 em 166ms
+
+[OK] PUB8_SURVIVAL_BAL
+  VALOR: total_available_usd=35.77 emancipated=True liq=onchain
+
+[OK] PUB8_BAL_EMANCIPATED
+  VALOR: Sem conflito saldo/emancipated
+
+[NAO_VERIFICADO] PUB8_BAL_DIVERGE
+  VALOR: stats.survival.total_available_usd ausente
+
+[OK] VPS9_PORT22
+  VALOR: TcpTestSucceeded=True
+
+[NAO_VERIFICADO] VPS10_SSH
+  VALOR: SSH BatchMode falhou RC=255 (sem chave)
+  ACAO:  ssh-copy-id para configurar autenticação por chave
+
+[NAO_VERIFICADO] VPS11_DUAL_AGENT
+  VALOR: SSH não funcionou — estado da VPS desconhecido
+  ACAO:  Configurar chave SSH e re-executar
+

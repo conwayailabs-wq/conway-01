@@ -1,0 +1,14 @@
+# M7 — VPS P2Pool logrotate configuration
+# Install on VPS: sudo cp deploy/logrotate-conway-p2pool /etc/logrotate.d/conway-p2pool
+# Verify dry-run: sudo logrotate -d /etc/logrotate.d/conway-p2pool
+/var/lib/p2pool/p2pool.log {
+    daily
+    rotate 7
+    maxsize 25M
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+}
+

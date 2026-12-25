@@ -1,0 +1,54 @@
+[MASTER]
+ignore=.venv,venv,scratch,output_files,backup_12b5,.agents
+persistent=no
+
+[TYPECHECK]
+ignored-modules=solana,solders,fastapi,pydantic,uvicorn,requests,psutil,prometheus_client
+
+[MESSAGES CONTROL]
+# Baseline for an evolving codebase: keep real error/fatal checks (E/F) active
+# and suppress style/refactor/warning noise so IDE Problems stay actionable.
+disable=
+    C,
+    R,
+    W,
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    too-few-public-methods,
+    too-many-arguments,
+    too-many-locals,
+    too-many-branches,
+    too-many-statements,
+    no-member,
+    too-many-public-methods,
+    too-many-lines,
+    duplicate-code,
+    broad-exception-caught,
+    broad-exception-raised,
+    abstract-method,
+    attribute-defined-outside-init,
+    fixme,
+    cyclic-import,
+    import-outside-toplevel,
+    protected-access,
+    use-implicit-booleaness-not-comparison,
+    unsubscriptable-object,
+    unsupported-membership-test
+
+[FORMAT]
+max-line-length=120
+indent-string='    '
+
+[BASIC]
+good-names=i,j,k,ex,_,id,db,tx,fn,up
+
+[DESIGN]
+max-args=10
+max-locals=20
+
+[REPORTS]
+score=yes
+
+[EXCEPTIONS]
+overgeneral-exceptions=builtins.BaseException

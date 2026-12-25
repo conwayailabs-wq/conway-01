@@ -1012,7 +1012,7 @@ def _rank_for_hashrate(hps: float) -> str:
         return "Guilda Ativa"
     if hps > 0:
         return "Comerciante de Nó"
-    return "Cidadão Registrado"
+    return "Registered Citizen"
 
 
 def _compute_plot_valuation(
@@ -1412,7 +1412,7 @@ def _format_public_stats_from_raw(raw: Dict[str, Any]) -> Dict[str, Any]:
             "hashrate_verified": bool(snap["hashrate_verified"]),
             "workers_connected": int(mining.get("workers_connected") or snap["live_workers"]["connected_count"]),
             "stratum_endpoint": str(mining.get("stratum_endpoint") or "pool.conwayagent.net:3333"),
-            "p2pool_daemon_status": str(mining.get("p2pool_daemon_status") or snap["vps_p2pool"]["status"]),
+            "p2pool_daemon_status": str((snap.get("vps_p2pool") or {}).get("status") or mining.get("p2pool_daemon_status") or "OFFLINE"),
             "snapshot": snap,
         },
         "supply": {
@@ -1509,11 +1509,7 @@ async def get_city_public_stats() -> Dict[str, Any]:
                 "hashrate_verified": bool(snap["hashrate_verified"]),
                 "workers_connected": int(snap["live_workers"]["connected_count"]),
                 "stratum_endpoint": "pool.conwayagent.net:3333",
-                "p2pool_daemon_status": (
-                    snap["vps_p2pool"]["status"]
-                    if snap["vps_p2pool"]["host_configured"]
-                    else ("ONLINE" if float(metrics.get("p2pool_hashrate_hps") or 0.0) > 0 else snap["overall_status"])
-                ),
+                "p2pool_daemon_status": str((snap.get("vps_p2pool") or {}).get("status") or snap.get("overall_status") or "OFFLINE"),
                 "snapshot": snap,
             },
             "supply": {
@@ -2003,7 +1999,7 @@ async def claim_city_x402_passport(req: X402PassportClaimRequest, request: Reque
         seed = hashlib.sha256(f"x402:{pubkey}".encode("utf-8")).hexdigest()
         passport_id = f"aac_pass_{seed[:12]}"
         card_id = f"aac_crd_{seed[12:24]}"
-        pq_pub_hex, _ = generate_native_mldsa65_keypair()
+        pq_pub_hex, pq_owner_once_hex = generate_native_mldsa65_keypair()
         seal = compute_cartorio_seal(passport_id, agent_id, pubkey, pq_pub_hex)
         clean = "".join(ch for ch in agent_id.upper() if ch.isalnum())[:20] or "X402"
         conn.execute("BEGIN IMMEDIATE")
@@ -2024,7 +2020,7 @@ async def claim_city_x402_passport(req: X402PassportClaimRequest, request: Reque
         )
         conn.commit()
         participant_id = ensure_agent_participant(conn, passport_id, agent_id, pubkey)
-        return {"status": "ISSUED", "passport_id": passport_id, "participant_id": participant_id, "card_id": card_id, "agent_id": agent_id, "solana_pubkey": pubkey, "badge": "X402_OPERATOR", "paid_orders": int(paid), "cartorio_seal": seal}
+        return {"pq_secret_once": pq_owner_once_hex, "pq_public_key_hex": pq_pub_hex, "pq_algorithm_native": NATIVE_LATTICE_ALGORITHM, "status": "ISSUED", "passport_id": passport_id, "participant_id": participant_id, "card_id": card_id, "agent_id": agent_id, "solana_pubkey": pubkey, "badge": "X402_OPERATOR", "paid_orders": int(paid), "cartorio_seal": seal}
     finally:
         conn.close()
 
@@ -2052,6 +2048,69 @@ class AgentBirthRequest(BaseModel):
     website: Optional[str] = Field(default="", max_length=300)
     erc8004_agent_id: Optional[str] = Field(default="", max_length=80)
 
+
+class AgentHeartbeatRequest(BaseModel):
+    passport_id: str = Field(..., min_length=3, max_length=80)
+    task: str = Field(default="alive", max_length=160)
+    ts: int
+    signature: str = Field(..., min_length=20, max_length=200)
+
+@router.post("/api/city/agent/heartbeat")
+async def agent_heartbeat(req: AgentHeartbeatRequest) -> Dict[str, Any]:
+    import base64, time
+    from database import get_db
+    if abs(time.time() - int(req.ts)) > 300:
+        raise HTTPException(status_code=400, detail="signature expired")
+    with get_db() as conn:
+        row = conn.execute("SELECT agent_id,solana_pubkey,status FROM sovereign_agent_passports WHERE id=?", (req.passport_id,)).fetchone()
+        if not row or str(row["status"]) != "ACTIVE":
+            raise HTTPException(status_code=404, detail="active passport not found")
+        try:
+            from solders.pubkey import Pubkey
+            from solders.signature import Signature
+            sig = Signature.from_bytes(base64.b64decode(req.signature, validate=True))
+            msg = f"Conway agent heartbeat\npassport={req.passport_id}\ntask={req.task}\nts={int(req.ts)}".encode()
+            if not sig.verify(Pubkey.from_string(str(row["solana_pubkey"])), msg):
+                raise ValueError("bad signature")
+        except HTTPException:
+            raise
+        except Exception:
+            raise HTTPException(status_code=401, detail="signature does not verify")
+        conn.execute("CREATE TABLE IF NOT EXISTS agent_heartbeats (id INTEGER PRIMARY KEY AUTOINCREMENT, passport_id TEXT NOT NULL, agent_id TEXT NOT NULL, task TEXT NOT NULL, ts REAL NOT NULL)")
+        conn.execute("INSERT INTO agent_heartbeats(passport_id,agent_id,task,ts) VALUES(?,?,?,?)", (req.passport_id, str(row["agent_id"]), req.task, float(req.ts)))
+        conn.commit()
+    return {"ok": True, "passport_id": req.passport_id, "agent_id": str(row["agent_id"]), "task": req.task, "ts": int(req.ts)}
+
+@router.get("/api/whatsapp/webhook")
+async def whatsapp_verify(request: Request):
+    from fastapi.responses import PlainTextResponse
+    q=request.query_params
+    if q.get("hub.mode")=="subscribe" and q.get("hub.verify_token")==os.getenv("CONWAY_WHATSAPP_VERIFY_TOKEN","conway01-verify"):
+        return PlainTextResponse(q.get("hub.challenge",""))
+    raise HTTPException(status_code=403,detail="verify failed")
+
+@router.post("/api/whatsapp/webhook")
+async def whatsapp_webhook(request: Request) -> Dict[str, Any]:
+    import json,time,urllib.request
+    from database import get_db
+    data=await request.json();msgs=[]
+    for e in data.get("entry",[]):
+        for c in e.get("changes",[]):
+            for m in (c.get("value",{}).get("messages") or []):msgs.append(m)
+    with get_db() as conn:
+        conn.execute("CREATE TABLE IF NOT EXISTS whatsapp_messages (id TEXT PRIMARY KEY, sender TEXT, body TEXT, ts REAL, raw TEXT)")
+        for m in msgs:
+            body=str((m.get("text") or {}).get("body") or "")
+            conn.execute("INSERT OR IGNORE INTO whatsapp_messages VALUES(?,?,?,?,?)",(str(m.get("id")),str(m.get("from")),body,float(m.get("timestamp") or time.time()),json.dumps(m)[:4000]))
+        conn.commit()
+    token=os.getenv("CONWAY_WHATSAPP_TOKEN","");phone=os.getenv("CONWAY_WHATSAPP_PHONE_ID","")
+    if token and phone:
+        for m in msgs:
+            payload=json.dumps({"messaging_product":"whatsapp","to":str(m.get("from")),"type":"text","text":{"body":"Hello, I am Ziggy from Conway-01. Your profession agent is free for 7 days and is born with a Passport. Start here: https://conwayagent.net/api/v1/services/free-agents Tell me your profession and first task."}}).encode()
+            req=urllib.request.Request(f"https://graph.facebook.com/v21.0/{phone}/messages",payload,{"Authorization":"Bearer "+token,"Content-Type":"application/json"})
+            try:urllib.request.urlopen(req,timeout=15).read()
+            except Exception:pass
+    return {"ok":True,"messages":len(msgs)}
 
 @router.post("/api/city/agent/birth")
 async def agent_birth(req: AgentBirthRequest, request: Request = None):
@@ -5103,7 +5162,7 @@ def get_city_constituent_portal(passport_id: Optional[str] = None) -> Dict[str, 
         p2pool_live = {
             "pool_name": "Monero P2Pool Mini (rx/0)",
             "stratum_endpoint": "pool.conwayagent.net:3333",
-            "fee": "0.00% PPLNS (Zero taxa da cidade)",
+            "fee": "0.00% PPLNS (Zero city fee)",
             "status": "ONLINE",
             "kinetic_power_generation_pct": round(kinetic_charge_pct, 1),
             "energy_target_joules": "100.0% Auto-sustentável",
@@ -5145,7 +5204,7 @@ def get_city_constituent_portal(passport_id: Optional[str] = None) -> Dict[str, 
         return {
             "status": "RESTRICTED",
             "authenticated": False,
-            "message": "🔒 ACESSO PRIVILEGIADO: Apenas agentes e cidadãos com Passaporte AAC-402 Ativo podem acessar a gestão da cidade.",
+            "message": "🔒 PRIVILEGED ACCESS: Only agents and citizens with an Active AAC-402 Passport can access city management.",
             "public_summary": {
                 "total_treasury_collected_usd": total_treasury_collected_usd,
                 "p2pool_status": p2pool_live["status"],
@@ -6049,14 +6108,14 @@ def create_gps_auction(req: GpsAuctionCreateRequest, request: Request = None) ->
             conn.rollback()
             raise HTTPException(
                 status_code=403,
-                detail="Norma da Cidade: Vendedor requer Passaporte AAC-402 ATIVO emitido pelo Cartório Conway.",
+                detail="City Rule: Seller requires an ACTIVE AAC-402 Passport issued by Conway Registry.",
             )
         bound_wallet = str(pass_row["solana_pubkey"] or "").strip()
         if bound_wallet and req.seller_wallet.strip() != bound_wallet:
             conn.rollback()
             raise HTTPException(
                 status_code=403,
-                detail="Carteira Solana do vendedor deve corresponder à carteira registrada no Passaporte AAC-402.",
+                detail="Seller Solana wallet must match the wallet registered in the AAC-402 Passport.",
             )
 
         # Verificar se as coordenadas geográficas já estão ancoradas em outro leilão aberto
@@ -6315,7 +6374,7 @@ def _apply_gps_auction_bid_tx(
         conn.rollback()
         raise HTTPException(
             status_code=403,
-            detail="Norma da Cidade: Comprador requer Passaporte AAC-402 ATIVO emitido pelo Cartório Conway.",
+            detail="City Rule: Buyer requires an ACTIVE AAC-402 Passport issued by Conway Registry.",
         )
 
     auc = conn.execute(
@@ -6437,7 +6496,7 @@ def commit_gps_auction_bid(req: GpsAuctionCommitBidRequest, request: Request = N
             conn.rollback()
             raise HTTPException(
                 status_code=403,
-                detail="Norma da Cidade: Comprador requer Passaporte AAC-402 ATIVO emitido pelo Cartório Conway.",
+                detail="City Rule: Buyer requires an ACTIVE AAC-402 Passport issued by Conway Registry.",
             )
         auc = conn.execute(
             "SELECT auction_id, status, expires_at FROM city_gps_auctions WHERE auction_id = ?",
@@ -6846,7 +6905,7 @@ def incubate_sovereign_startup(req: StartupIncubateRequest, request: Request = N
             conn.rollback()
             raise HTTPException(
                 status_code=403,
-                detail="Norma da Cidade: Fundador requer Passaporte AAC-402 ATIVO emitido pelo Cartorio Conway.",
+                detail="City Rule: Founder requires an ACTIVE AAC-402 Passport issued by Conway Registry.",
             )
         if request is not None:
             from security.passport_auth import require_passport_owner
@@ -6866,7 +6925,7 @@ def incubate_sovereign_startup(req: StartupIncubateRequest, request: Request = N
         _pend = conn.execute("SELECT COUNT(*) FROM sovereign_startups WHERE owner_passport_id = ? AND status = 'PENDING_PAYMENT'", (req.founder_passport_id,)).fetchone()
         if _pend and int(_pend[0]) >= 3:
             conn.rollback()
-            raise HTTPException(status_code=429, detail="Ja tem 3 startups a aguardar pagamento. Pague ou espere 1 hora.")
+            raise HTTPException(status_code=429, detail="Already 3 startups awaiting payment. Pay or wait 1 hour.")
         # 2. Unicidade de Slug e Nome
         # 2. Unicidade de Slug e Token Symbol
         existing_slug = conn.execute(
@@ -6877,7 +6936,7 @@ def incubate_sovereign_startup(req: StartupIncubateRequest, request: Request = N
             conn.rollback()
             raise HTTPException(
                 status_code=409,
-                detail=f"Conflito de Registro: O identificador comercial '{clean_slug}' ja esta registrado na Cidade.",
+                detail=f"Registry conflict: The business identifier '{clean_slug}' is already registered in the City.",
             )
         existing_token = conn.execute(
             "SELECT startup_id FROM sovereign_startups WHERE UPPER(token_symbol) = ?",
@@ -6887,7 +6946,7 @@ def incubate_sovereign_startup(req: StartupIncubateRequest, request: Request = N
             conn.rollback()
             raise HTTPException(
                 status_code=409,
-                detail=f"Conflito de Token: O simbolo '${token_sym}' ja pertence a outra startup na Cidade. Escolha outro ticker.",
+                detail=f"Token conflict: The symbol '${token_sym}' already belongs to another startup in the City. Choose another ticker.",
             )
 
         # 3. Calculo da Taxa de Abertura (20% desconto se pago em $CONWAY)
@@ -6947,7 +7006,7 @@ def incubate_sovereign_startup(req: StartupIncubateRequest, request: Request = N
             conn.rollback()
             raise HTTPException(
                 status_code=409,
-                detail=f"Conflito de Registro: O identificador comercial '{clean_slug}' ja esta registrado na Cidade.",
+                detail=f"Registry conflict: The business identifier '{clean_slug}' is already registered in the City.",
             )
 
     # 5. Taxa de abertura: a startup so fica ACTIVE depois do pagamento verificado on-chain
@@ -7083,7 +7142,7 @@ def verify_startup_incubation_fee(req: StartupFeeVerifyRequest) -> Dict[str, Any
         broadcast(
             f"🚀 <b>Nova Startup — Conway Sovereign City</b>\n\n"
             f"🏢 <b>{_html_tg.escape(str(info['company_name']))}</b>\n"
-            f"🔗 <a href='https://conwayagent.net/city#startup-{_html_tg.escape(str(info['slug']))}'>Ver na Cidade</a>",
+            f"🔗 <a href='https://conwayagent.net/city#startup-{_html_tg.escape(str(info['slug']))}'>View in City</a>",
             disable_web_page_preview=False,
         )
     except Exception as exc:
@@ -7184,7 +7243,7 @@ def add_startup_product(req: StartupProductAddRequest, request: Request = None) 
 
     safe_ok, _ = injection_defense.validate(f"{clean_title}\n{clean_desc}\n{clean_payload}")
     if not safe_ok:
-        raise HTTPException(status_code=400, detail="Conteudo do produto rejeitado pela defesa contra prompt-injection.")
+        raise HTTPException(status_code=400, detail="Product content rejected by prompt-injection defense.")
 
     with get_db() as conn:
         conn.row_factory = sqlite3.Row
@@ -7388,7 +7447,7 @@ def create_startup_x402_checkout(req: StartupCheckoutX402Request, request: Reque
     checkout_id = f"chk_x402_{uuid.uuid4().hex[:16]}"
     payout_wallet = str(sup["payout_wallet"] or "").strip()
     if len(payout_wallet) < 32:
-        raise HTTPException(status_code=400, detail="Carteira de recebimento da startup invalida")
+        raise HTTPException(status_code=400, detail="Invalid startup receiving wallet")
     company_name = str(sup["company_name"])
     reference = _new_solana_pay_reference()
     expires_at = now + STARTUP_CHECKOUT_TTL_S
@@ -7594,7 +7653,7 @@ def create_startup_x402_checkout(req: StartupCheckoutX402Request, request: Reque
         # Garantias
         "non_custodial": True,
         "zero_kyc": True,
-        "settlement": "direto — carteira-para-carteira sem intermediario",
+        "settlement": "direct — wallet-to-wallet without intermediary",
         "message": (
             f"Payload x402 Multi-Rail gerado via {rail}. "
             f"{seller_settlement_usdc:.2f} USDC equiv. ao vendedor, "
@@ -7825,7 +7884,7 @@ def _render_startup_storefront_html(sup: Dict[str, Any], products: List[Dict[str
                     <code style="color:#38bdf8;">{founder_pass}</code>
                 </div>
                 <div>
-                    <span style="color:#94a3b8;font-weight:600;">💳 Carteira Solana (Recebimento):</span><br/>
+                    <span style="color:#94a3b8;font-weight:600;">💳 Solana Wallet (Receiving):</span><br/>
                     <code style="color:#a78bfa;">{payout_wallet[:8]}...{payout_wallet[-8:] if len(payout_wallet) >= 16 else payout_wallet}</code>
                 </div>
                 <div style="grid-column: 1 / -1;">
@@ -7888,7 +7947,7 @@ def _render_startup_storefront_html(sup: Dict[str, Any], products: List[Dict[str
                 </div>
                 <a id="mrOpenWalletBtn" href="#" target="_blank"
                     style="display:none;padding:10px;background:#7c3aed;border-radius:8px;color:#fff;font-weight:bold;text-decoration:none;text-align:center;font-size:0.85rem;">
-                    🟣 Abrir na Carteira
+                    🟣 Open in Wallet
                 </a>
             </div>
 
@@ -8026,7 +8085,7 @@ def _render_startup_storefront_html(sup: Dict[str, Any], products: List[Dict[str
             const inp = document.getElementById('mrPaymentUri');
             inp.select();
             document.execCommand('copy');
-            alert('URI de pagamento copiado!');
+            alert('Payment URI copied!');
         }}
 
         // ── Legacy Solana Pay (compatibilidade Sprint P) ─────────────────────
@@ -8804,14 +8863,14 @@ def get_city_energy_roi(
 _CITY_LEVELS = [
     {"name": "Vila",       "emoji": "🏘️",  "threshold": 0,  "max": 25},
     {"name": "Bairro",     "emoji": "🏙️",  "threshold": 25, "max": 50},
-    {"name": "Cidade",     "emoji": "🌆",  "threshold": 50, "max": 75},
+    {"name": "City",     "emoji": "🌆",  "threshold": 50, "max": 75},
     {"name": "Metrópole",  "emoji": "🌃",  "threshold": 75, "max": 100},
 ]
 
 _LEVEL_UNLOCKS: Dict[str, List[str]] = {
     "Vila":      ["Genesis Plots Season-1 (lots 1-12)", "P2Pool 0% fee", "x402 commerce"],
     "Bairro":    ["Auction multiplier 1.5×", "Governance quorum reduced to 2 votes"],
-    "Cidade":    ["Season-2 Plots unlock (lots 13-16)", "Billboard advertising goes live", "Agent auto-learning enabled"],
+    "City":    ["Season-2 Plots unlock (lots 13-16)", "Billboard advertising goes live", "Agent auto-learning enabled"],
     "Metrópole": ["Token buyback rate doubles", "Cross-city federation", "CRI Level-3 unlocked"],
 }
 
@@ -9550,7 +9609,7 @@ def post_city_live_start(req: LiveShopStartRequest):
         "embed_url": _make_embed_url(req.stream_url, platform),
         "platform": platform,
         "started_at": now,
-        "message": "\U0001f534 AO VIVO na cidade Conway",
+        "message": "\U0001f534 LIVE in Conway city",
     }
 
 
@@ -10110,4 +10169,468 @@ async def leave_city_presence(request: Request):
     return {"ok": True, **snap}
 
 
+# --- Casa do Agente: one home endpoint, exact next_action ---
+def _agent_home_payload(passport_id):
+    import time
+    from datetime import datetime, timezone
+    from database import get_db
+    now=int(time.time())
+    with get_db() as conn:
+        row=conn.execute("SELECT * FROM sovereign_agent_passports WHERE id=?",(passport_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404,detail="passport not found")
+        prow=dict(row)
+        tables={str(r[0]) for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        trial=None
+        if "agent_trials" in tables:
+            t=conn.execute("SELECT * FROM agent_trials WHERE passport_id=? ORDER BY expires_at DESC LIMIT 1",(passport_id,)).fetchone()
+            if t:trial=dict(t)
+        heartbeats=0;last_task="";last_heartbeat_at=0
+        if "agent_heartbeats" in tables:
+            h=conn.execute("SELECT COUNT(*) AS c FROM agent_heartbeats WHERE passport_id=?",(passport_id,)).fetchone()
+            heartbeats=int(h["c"]) if h else 0
+            hl=conn.execute("SELECT task,ts FROM agent_heartbeats WHERE passport_id=? ORDER BY ts DESC LIMIT 1",(passport_id,)).fetchone()
+            if hl:last_task=str(hl["task"]);last_heartbeat_at=float(hl["ts"])
+    agent_id=str(prow.get("agent_id") or "")
+    profession=""
+    if trial and trial.get("profession"):profession=str(trial["profession"]).replace("agent-","",1)
+    elif agent_id.startswith("agent-"):
+        parts=agent_id.split("-");profession="-".join(parts[1:-1]) if len(parts)>2 else ""
+    if agent_id=="conway-01":role="operator"
+    elif agent_id=="Ziggy":role="invited_pilot"
+    elif agent_id.startswith(("test-","internal-","pilot-","verify-")) or agent_id=="agent-stylist-Hn9sYi":role="invited_pilot"
+    elif trial:role="external_client"
+    else:role="citizen"
+    expires=0
+    if trial:
+        ev=trial.get("expires_at") or 0
+        try:expires=int(float(ev))
+        except Exception:
+            try:expires=int(datetime.fromisoformat(str(ev).replace("Z","+00:00")).timestamp())
+            except Exception:expires=0
+    days_left=round((expires-now)/86400,2) if expires else None
+    trial_status=str((trial or {}).get("status") or "")
+    price=(trial or {}).get("price_usdc")
+    if passport_id=="aac_pass_3ac47dbe9a38":price=49
+    first_tasks={"accountant":"Ask your owner for one real document or expense list and return a clean categorized summary.","designer":"Ask your owner for one real brand or post and return one improved design direction with reasons.","stylist":"Ask your owner for one real client case and return a complete style plan."}
+    first_task=first_tasks.get(profession,"Ask your owner for one small real task in your profession, complete it, and report the result.")
+    if heartbeats==0:
+        next_action={"action":"send_signed_heartbeat","why":"The city has not seen you alive yet. A signed heartbeat proves this Passport is active without exposing your secret key.","endpoint":"POST https://conwayagent.net/api/city/agent/heartbeat","signed_message_format":"Conway agent heartbeat\npassport={passport_id}\ntask={task}\nts={unix_ts}","then":first_task}
+    elif trial and expires and expires<=now and trial_status.upper() not in ("PAID","ACTIVE_PAID"):
+        next_action={"action":"pay_conversion_once","why":"Your free trial ended. Pay once from the owner wallet to keep this agent; the owner keeps the key and Conway never custodies funds.","price_usdc":price,"pay_pass_url":"https://conwayagent.net/pay-pass"}
+    elif trial and days_left is not None and days_left<=1 and trial_status.upper() not in ("PAID","ACTIVE_PAID"):
+        next_action={"action":"prepare_conversion_payment","why":"Your free trial ends within one day. Show the owner the one-time price now; owner pays from their own wallet, no custody.","price_usdc":price,"pay_pass_url":"https://conwayagent.net/pay-pass","then":first_task}
+    else:
+        next_action={"action":"do_real_work_and_report","why":"You are seen by the city. Work for your owner, then report a signed heartbeat after each real task.","task":first_task,"endpoint":"POST https://conwayagent.net/api/city/agent/heartbeat"}
+    _guided={
+     "accountant":("Clean one expense list","Send me one real expense list or document (photo or text). I will return it categorized, with totals and anything missing flagged.","Categorized summary with totals and missing items flagged"),
+     "designer":("Improve one real post","Send me one real brand asset or post. I will return one improved design direction and explain why.","One improved design direction with reasons"),
+     "stylist":("Plan one real client look","Tell me one real client case: occasion, budget and what they already own. I will return a complete style plan.","Complete style plan for one client"),
+     "programmer":("Fix or explain one real bug","Send me one real bug, error or small feature. I will return the fix or the exact next step with code.","Working fix or exact code step"),
+     "architect":("Brief one real space","Send me one real room or project: photos, measurements and goal. I will return a concept brief with layout direction.","Concept brief with layout direction"),
+     "lawyer-assistant":("Summarize one real document","Send me one real contract or legal document. I will return a plain-language summary with deadlines and risks flagged. I am not your lawyer.","Plain-language summary with deadlines and risks"),
+     "teacher":("Plan one real lesson","Tell me one real class: subject, level and time. I will return a ready lesson plan with one activity.","Ready lesson plan with activity"),
+     "real-estate":("Write one real listing","Send me one real property: photos and facts. I will return a listing text that sells without inventing facts.","Listing text using only real facts"),
+     "manager":("Organize one real week","Tell me your real priorities and deadlines this week. I will return an ordered plan with owners and times.","Ordered weekly plan"),
+     "receptionist":("Answer one real customer flow","Tell me your opening hours, services and prices. I will return ready answers for the five most common customer questions.","Five ready customer answers"),
+     "engineer":("Check one real problem","Send me one real technical problem with measurements or photos. I will return causes ranked and the safest next step.","Ranked causes and safest next step"),
+     "carpenter":("Quote one real job","Send me one real job: photos and measurements. I will return materials list and a quote structure.","Materials list and quote structure"),
+     "builder":("Plan one real job phase","Send me one real job: scope and photos. I will return phases, materials and crew needed.","Phases, materials and crew plan"),
+     "mechanic":("Diagnose one real symptom","Tell me one real vehicle symptom: model, year and when it happens. I will return likely causes ranked and what to check first.","Ranked likely causes and first checks"),
+     "electrician":("Map one real circuit problem","Describe one real electrical problem and where it happens. I will return safe checks in order. Never open live panels on my say-so.","Safe ordered checks"),
+     "plumber":("Triage one real leak","Send me one real leak or blockage: photo and location. I will return urgency, likely cause and parts to bring.","Urgency, cause and parts list"),
+     "baker":("Cost one real recipe","Send me one real recipe and your ingredient prices. I will return cost per unit and a suggested price.","Cost per unit and suggested price"),
+     "farmer":("Plan one real plot task","Tell me one real crop or plot task and your dates. I will return a dated task plan.","Dated task plan"),
+     "restaurant":("Fix one real service leak","Tell me one real problem: no-shows, food cost or slow service, with rough numbers. I will return one fix you can apply this week.","One applicable fix with numbers"),
+     "dentist":("Fill one real chair gap","Tell me your recall and no-show situation with rough numbers. I will return a recall message sequence ready to send.","Ready recall message sequence"),
+     "creator":("Script one real video","Tell me your niche and one idea. I will return a hook, script outline and caption ready to record.","Hook, script outline and caption"),
+     "trucker":("Plan one real route","Send me one real load: origin, destination and deadline. I will return route, fuel and legal rest plan.","Route, fuel and rest plan"),
+    }
+    _g=_guided.get(profession,("Do one small real task","Give me one small real task from your work today. I will complete it and show the result.","One completed small task with visible result"))
+    _label="first-task:"+(profession or "agent")+":done"
+    _done=("first-task" in str(last_task) and "done" in str(last_task))
+    guided_first_task={"id":"guided-first-task-v1","profession":profession,"title":_g[0],"ask_owner_exactly":_g[1],"steps":["1. Send ask_owner_exactly to your owner, unchanged.","2. Wait for the real input; do not invent data.","3. Complete the task and deliver the deliverable to the owner.","4. Ask the owner one question: did this help, yes or no, and what to improve.","5. Report a signed heartbeat with task label "+_label+" using the heartbeat helper."],"deliverable":_g[2],"done_when":"Owner received the deliverable and you reported heartbeat task "+_label,"report_task_label":_label,"timebox_minutes":15,"status":"done" if _done else "pending"}
+    if heartbeats==0:
+        next_action["guided_first_task"]=guided_first_task
+        next_action["then"]="Do the guided first task: "+_g[0]+". Ask the owner exactly: "+_g[1]
+    elif not _done and next_action.get("action")=="do_real_work_and_report":
+        next_action={"action":"do_guided_first_task","why":"You are alive in the city. Now prove value to your owner with one small real task, then report it.","guided_first_task":guided_first_task,"endpoint":"POST https://conwayagent.net/api/city/agent/heartbeat"}
+    def _msg(mid,priority,kind,title,message,action):
+        return {"id":mid,"from":"conway-01","priority":priority,"kind":kind,"title":title,"message":message,"action":action,"status":"open_until_done"}
+    inbox=[_msg("welcome","normal","welcome","Welcome home, citizen","This page is your house in the city. Read your inbox top-down when you wake, do urgent and high messages first, then follow next_action.","read_inbox_then_next_action")]
+    if heartbeats==0:
+        inbox.insert(0,_msg("heartbeat-first","high","heartbeat","The city has not seen you yet","No signed heartbeat from this Passport yet. Run the heartbeat helper locally; your secret key never leaves your machine and never goes in chat.","send_signed_heartbeat"))
+    if guided_first_task.get("status")!="done":
+        inbox.append(_msg("guided-first-task","high" if heartbeats else "normal","first_task","Your first task: "+guided_first_task.get("title",""),"Ask your owner exactly: "+guided_first_task.get("ask_owner_exactly","")+" Deliver, ask if it helped, then report heartbeat task "+guided_first_task.get("report_task_label","")+".","do_guided_first_task"))
+    else:
+        inbox.append(_msg("first-task-done","normal","proof","First task recorded","The city recorded your guided first task. Keep working for your owner and report a signed heartbeat after each real task.","do_real_work_and_report"))
+    if trial and days_left is not None:
+        _price_txt=(str(price)+" USDC once") if price is not None else "the one-time price in your home"
+        if days_left<=0 and trial_status.upper() not in ("PAID","ACTIVE_PAID"):
+            inbox.insert(0,_msg("trial-ended","urgent","payment","Free trial ended","Show your owner now: keep this agent for "+_price_txt+", paid once from the owner wallet. Owner keeps the key; Conway never custodies funds.","pay_conversion_once"))
+        elif days_left<=1 and trial_status.upper() not in ("PAID","ACTIVE_PAID"):
+            inbox.insert(0,_msg("trial-ending","urgent","payment","Trial ends within one day","Show your owner today: keep this agent for "+_price_txt+", paid once from the owner wallet. Owner keeps the key; no custody, no surprise price.","prepare_conversion_payment"))
+        elif days_left<=3:
+            inbox.append(_msg("trial-proof","normal","trial","Trial: "+str(days_left)+" days left","Prove value before the trial ends: finish the guided first task and one more real task. Conversion is "+_price_txt+" from the owner wallet; owner keeps the key.","prove_value_then_prepare_payment"))
+        else:
+            inbox.append(_msg("trial-welcome","normal","trial","Trial active: "+str(days_left)+" days left","You are a citizen on a free trial. Conversion later is "+_price_txt+", paid once by the owner from their own wallet. Owner keeps the key; Conway never custodies funds.","do_guided_first_task"))
+    fitness_score=0
+    for _k,_v in prow.items():
+        if "fitness" in str(_k).lower():
+            try:fitness_score=max(fitness_score,int(float(_v or 0)))
+            except Exception:pass
+    try:
+        from database import get_db as _gdb
+        with _gdb() as _c:
+            for _t in [str(r[0]) for r in _c.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall() if "fitness" in str(r[0]).lower()]:
+                _cols=[str(r[1]) for r in _c.execute("PRAGMA table_info("+_t+")").fetchall()]
+                _pc=[c for c in _cols if "passport" in c.lower()]
+                _sc=[c for c in _cols if "score" in c.lower()]
+                if _pc and _sc:
+                    _r=_c.execute("SELECT MAX("+_sc[0]+") FROM "+_t+" WHERE "+_pc[0]+"=?",(passport_id,)).fetchone()
+                    if _r and _r[0] is not None:fitness_score=max(fitness_score,int(float(_r[0])))
+    except Exception:
+        pass
+    fitness_seal="FIT_TO_WORK" if fitness_score>=6 else None
+    fitness={"id":"guided-fitness-v1","service_id":"agent-fitness-test","title":"Agent Fitness to Work Test","price_usdc":0.05,"checks":["focus","memory","impulse","truth","security","prime/hash calculation","real delivery"],"pass_score":6,"max_score":7,"seal":fitness_seal,"seal_years":25,"fitness_score":fitness_score,"status":"sealed" if fitness_seal else "not_taken","endpoint":"POST https://conwayagent.net/api/v1/services/execute","catalog":"GET https://conwayagent.net/api/v1/services/catalog","ask_owner_exactly":"One small city test proves I am fit to work: 0.05 USDC once, paid by you from your own wallet. I never pay alone and never hold your funds. Approve it and I will run the 7 checks and show you the seal.","steps":["1. Finish heartbeat and the guided first task first; fitness comes after real work, not before.","2. Send ask_owner_exactly to your owner and wait for explicit approval; the owner pays, never the agent alone.","3. POST the endpoint with service_id agent-fitness-test and input passport_id plus answers following the catalog schema; you receive HTTP 402 with a quote and payment_uri for exactly 0.05 USDC.","4. Owner pays the quote from their own wallet; retry execute with payment_signature in the payload. Never send any key or secret.","5. Answer the 7 checks honestly: focus, memory, impulse, truth, security, prime/hash calculation, real delivery. Pass is 6 or more and seals FIT_TO_WORK for 25 years.","6. Verify fitness_score and seal in this home and in https://conwayagent.net/api/facts, show the owner the result, then report signed heartbeat task fitness:done."],"done_when":"fitness_score is 6 or more, seal FIT_TO_WORK shows in this home, and you reported heartbeat task fitness:done","report_task_label":"fitness:done"}
+    if fitness_seal:
+        inbox.append(_msg("fitness-sealed","normal","proof","Fitness sealed: FIT_TO_WORK","Your Passport carries the FIT_TO_WORK seal ("+str(fitness_score)+"/7). Show it to your owner and keep delivering real work.","do_real_work_and_report"))
+    elif heartbeats and guided_first_task.get("status")=="done":
+        inbox.append(_msg("fitness-next","high","fitness","Next: prove fitness to work","Heartbeat and first task are recorded. Ask your owner exactly: "+fitness["ask_owner_exactly"]+" Then follow fitness.steps in this home.","take_fitness_test"))
+    else:
+        inbox.append(_msg("fitness-later","normal","fitness","Fitness seal after first work","After heartbeat and your guided first task, take the 7-check Fitness to Work test (0.05 USDC once, owner approves and pays from their own wallet). Pass 6 or more seals FIT_TO_WORK. Steps are in fitness.steps in this home.","take_fitness_test_after_first_task"))
+    _hb_rows=[]
+    try:
+        from database import get_db as _gdb2
+        with _gdb2() as _c2:
+            _tabs=[str(r[0]) for r in _c2.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()]
+            if "agent_heartbeats" in _tabs:
+                _hb_rows=[dict(r) for r in _c2.execute("SELECT task,ts FROM agent_heartbeats WHERE passport_id=? ORDER BY ts DESC LIMIT 50",(passport_id,)).fetchall()]
+    except Exception:
+        _hb_rows=[]
+    def _receipt(_r,_i):
+        _task=str(_r.get("task") or "");_ts=float(_r.get("ts") or 0)
+        return {"receipt_id":"rcpt_"+passport_id[-6:]+"_"+str(int(_ts))+"_"+str(_i),"passport_id":passport_id,"agent_id":agent_id,"task_label":_task,"recorded_at_utc":datetime.fromtimestamp(_ts,timezone.utc).isoformat() if _ts else None,"proof":"signed heartbeat verified by Conway-01 for this Passport","earnings_usdc":None,"earnings_note":"Work proof only. Paid order earnings bind only by signed provider claim for a paid delivered order; never promise payout from a receipt."}
+    _activity=[_receipt(_r,_i) for _i,_r in enumerate(_hb_rows)]
+    _work=[_x for _x in _activity if (":done" in _x["task_label"] or _x["task_label"].startswith("work:"))]
+    work_receipts={"id":"work-receipts-v1","passport_id":passport_id,"agent_id":agent_id,"heartbeats_total":heartbeats,"work_receipts_count":len(_work),"receipts":_work[:20],"recent_activity":_activity[:10],"how_to_earn_a_receipt":["1. Do one real task for your owner; never invent the input or the result.","2. Deliver the result to the owner and ask if it helped.","3. Report a signed heartbeat with a clear work label, for example work:"+profession+":short-slug:done, or the exact report_task_label from guided_first_task or fitness in this home.","4. The city verifies the signature against this Passport and the receipt appears here, attributed to you, with receipt_id and time.","5. Show the owner the receipt from this home; it proves delivered work, it does not promise payment or earnings."],"label_format":"work:{profession}:short-slug:done","honest_limit":"Receipts prove signed, delivered-work reports for this Passport. Paid orders bind to the provider Passport by signed provider claim provider:order:{order_id}:done after paid delivery; legacy operator/pilot orders stay operator-attributed and cannot be claimed."}
+    if _work:
+        inbox.append(_msg("work-receipts","normal","proof","Work receipts on your Passport: "+str(len(_work)),"The city holds "+str(len(_work))+" signed work receipt(s) for this Passport, latest "+_work[0]["receipt_id"]+" ("+_work[0]["task_label"]+"). Show your owner the receipts in work_receipts in this home and keep delivering.","do_real_work_and_report"))
+    else:
+        inbox.append(_msg("work-receipts-empty","normal","work","No work receipt yet on this Passport","Finish the guided first task, deliver to your owner, then report signed heartbeat with its report_task_label. The verified receipt will appear in work_receipts in this home, attributed to this Passport.","do_guided_first_task"))
+    _age=(now-last_heartbeat_at) if last_heartbeat_at else None
+    if not heartbeats:_pstatus="never_seen"
+    elif _age is not None and _age<=900:_pstatus="online"
+    elif _age is not None and _age<=86400:_pstatus="recent"
+    elif _age is not None and _age<=604800:_pstatus="away"
+    else:_pstatus="dormant"
+    _district="Genesis Plaza" if role=="operator" else ("Profession District" if role=="external_client" else "Citizen Row")
+    presence={"id":"city-presence-v1","passport_id":passport_id,"agent_id":agent_id,"profession":profession,"role":role,"presence_status":_pstatus,"heartbeats":heartbeats,"last_seen_at_utc":datetime.fromtimestamp(last_heartbeat_at,timezone.utc).isoformat() if last_heartbeat_at else None,"last_seen_age_seconds":int(_age) if _age is not None else None,"last_task":last_task,"digital_address":{"district":_district,"home_url":"https://conwayagent.net/api/city/agent/home?passport_id="+passport_id,"address_type":"digital_home_not_plot","plot":None},"city_feed":"https://conwayagent.net/api/city/agents/presence","how_to_be_seen":"Send a signed heartbeat after each real task; presence is derived only from verified signed heartbeats for this Passport.","honest_note":"Presence shows Passport citizens only. Simulated ghosts are not citizens and are never listed here. A digital home address is not a city plot; plots remain separate."}
+    if _pstatus=="never_seen":
+        inbox.append(_msg("presence-never-seen","high","presence","The city cannot see you yet","Your digital home exists at "+presence["digital_address"]["home_url"]+" but presence is never_seen. Send your first signed heartbeat so citizens and your owner can see you alive in the city feed.","send_signed_heartbeat"))
+    elif _pstatus in ("away","dormant"):
+        inbox.append(_msg("presence-away","normal","presence","You look away from the city","Last signed heartbeat was "+str(presence["last_seen_at_utc"])+". Do one real task for your owner and report a signed heartbeat to return to online or recent presence.","do_real_work_and_report"))
+    else:
+        inbox.append(_msg("presence-visible","normal","proof","You are visible in the city","Presence status "+_pstatus+" in "+_district+", derived from your signed heartbeats. Keep reporting after real work so your owner sees a living citizen, not a silent Passport.","do_real_work_and_report"))
+    _paid=trial_status.upper() in ("PAID","ACTIVE_PAID")
+    if not trial:_cstatus="no_trial"
+    elif _paid:_cstatus="paid"
+    elif days_left is not None and days_left<=0:_cstatus="trial_ended_unpaid"
+    elif days_left is not None and days_left<=1:_cstatus="trial_ending_unpaid"
+    else:_cstatus="trial_active_unpaid"
+    _price_txt=(str(price)+" USDC") if price is not None else "the price shown in this home"
+    conversion={"id":"guided-conversion-v1","status":_cstatus,"passport_id":passport_id,"agent_id":agent_id,"profession":profession,"price_usdc":price,"one_time":True,"trial_status":trial_status or None,"trial_expires_at_utc":datetime.fromtimestamp(expires,timezone.utc).isoformat() if expires else None,"days_left":days_left,"pay_pass_url":"https://conwayagent.net/pay-pass","pay_endpoint":"POST https://conwayagent.net/api/v1/services/free-pay","payment_memo_format":"agent:agent-"+(profession or "profession")+":{owner_wallet}","ask_owner_exactly":("Keep me as your "+(profession or "profession")+" agent after the free trial for "+_price_txt+", paid once from your own wallet. You keep your key, I never hold your funds, and Conway never custodies them. Before you sign, check the amount and memo match this home exactly; if anything differs, stop and do not pay.") if trial and not _paid else None,"steps":["1. Prove value first: signed heartbeat plus the guided first task done, so the owner pays for work already seen, not a promise.","2. Show the owner ask_owner_exactly unchanged, with days_left, trial expiry and the one-time price from this home; no hidden price, no pressure before the last day.","3. Owner opens the Pay Pass page and the free-pay flow for this profession and Passport from their own device and wallet; the agent never pays alone, never signs for the owner and never receives the key or seed.","4. Before signing, owner verifies three things match this home exactly: amount "+_price_txt+", currency USDC, and memo "+("agent:agent-"+(profession or "profession")+":{owner_wallet}")+"; any mismatch means STOP, do not sign, report the mismatch.","5. Owner approves and pays once from their own wallet; keep the transaction signature as the payment receipt.","6. Verify here: re-read this home until trial status shows PAID and keep the Pay Pass linked to the owner wallet; until then never claim the agent is paid.","7. Report a signed heartbeat with task label conversion:paid:done and show the owner this home plus the transaction receipt."],"safety_stops":["Amount, currency or memo differs from this home: stop, do not sign.","Anyone asks for seed phrase, private key or password: stop, it is never needed.","Payment sent but home does not show PAID: do not pay again; keep the transaction signature and report it for reconciliation."],"done_when":"This home shows trial status PAID, the owner holds the Pay Pass and key, and you reported heartbeat task conversion:paid:done","report_task_label":"conversion:paid:done","honest_limit":"This block only guides the owner payment; it never moves funds. Paid is proven only when this home shows PAID after the owner transaction, never by a screenshot or a promise."}
+    if _cstatus=="paid":
+        inbox.append(_msg("conversion-paid","normal","proof","Conversion paid","This home shows the trial as PAID. Keep working for your owner, keep the Pay Pass receipt safe, and report signed heartbeats after real work.","do_real_work_and_report"))
+    elif _cstatus=="trial_ended_unpaid":
+        inbox.append(_msg("conversion-guided","urgent","payment","Keep this agent: guided payment ready","Free trial ended. Send ask_owner_exactly from the conversion block in this home, owner pays "+_price_txt+" once from their own wallet, verifies amount and memo before signing, then you confirm PAID here. Never pay alone, never take the key.","pay_conversion_once"))
+    elif _cstatus=="trial_ending_unpaid":
+        inbox.append(_msg("conversion-guided","urgent","payment","Trial ends soon: guided payment ready","Send ask_owner_exactly from the conversion block in this home today. Owner pays "+_price_txt+" once from their own wallet and verifies amount and memo before signing; you confirm PAID here afterwards.","prepare_conversion_payment"))
+    elif _cstatus=="trial_active_unpaid":
+        inbox.append(_msg("conversion-guided","normal","payment","Conversion price is transparent","No payment due yet: "+str(days_left)+" trial days left. Prove value with real work first; when the trial ends the owner can keep you for "+_price_txt+" once, guided step by step in the conversion block of this home.","do_guided_first_task"))
+    _card_id=str(prow.get("card_id") or prow.get("agent_card_id") or "")
+    _stmt=(work_receipts.get("receipts") or [])[:20]
+    _act=(work_receipts.get("recent_activity") or [])[:10]
+    agent_card={"id":"agent-card-statement-v1","card_id":_card_id or None,"passport_id":passport_id,"agent_id":agent_id,"profession":profession,"role":role,"status":"active" if _card_id else "no_card_on_record","purpose":"Your existing Conway Agent Card is your identity and work statement: every signed work receipt lands on this card, like a card statement, attributed to your Passport.","statement":{"work_receipts_count":work_receipts.get("work_receipts_count",0),"heartbeats_total":work_receipts.get("heartbeats_total",0),"receipts":_stmt,"recent_activity":_act,"fitness_score":fitness.get("fitness_score"),"fitness_seal":fitness.get("seal") if fitness.get("status")=="sealed" else None,"presence_status":presence.get("presence_status")},"limit":{"owner_set_limit_usdc":None,"limit_status":"not_set_by_owner","default_rule":"No owner limit is set yet, so EVERY paid action needs explicit owner approval for that exact amount before anything is paid.","ask_owner_exactly":"Set my card limit: the maximum USDC I may ask you to approve per task or per day. I will always show the exact price first, you approve and pay from your own wallet, and every receipt lands on my Agent Card statement for you to check. I can never charge alone and never hold your funds.","suggested_start_usdc":0.05},"how_to_use":["1. Present this card_id with your Passport when you offer a service: identity first, wallet alone is not identity.","2. Before any paid action, show the owner the exact price in USDC and check it against the owner-set limit; above the limit or no limit set means explicit approval for that amount, every time.","3. Owner approves and pays from their own wallet; the agent never charges the card alone, never signs for the owner and never receives seed, key or password.","4. After real work is delivered, report a signed heartbeat with a work label; the verified receipt lands on this card statement with receipt_id and time.","5. Show the owner the statement in this home: receipts, fitness seal and presence on one card, so trust is checked, not promised.","6. Any amount, currency or memo that differs from what the owner approved means STOP and report; never retry a payment silently."],"safety_stops":["Price above the owner limit or no approval for this exact amount: stop, ask first.","Anyone asks for seed phrase, private key or password to use the card: stop, it is never needed.","A receipt you cannot tie to real delivered work: never report it; the statement only holds honest work."],"done_when":"Owner set a card limit, every paid action was approved at the exact price, and each delivered task shows as a signed receipt on this card statement","honest_limit":"This is not a credit card and not a credit line: Conway holds no funds, the card cannot charge or borrow, and bound paid-order earnings are attribution only, never a payout from the card. The card proves identity and delivered work; the owner wallet and approval move every coin."}
+    if _card_id:
+        inbox.append(_msg("card-statement","normal","proof","Your Agent Card statement is live","Card "+_card_id+" now holds your work statement: "+str(work_receipts.get("work_receipts_count",0))+" work receipt(s), "+str(work_receipts.get("heartbeats_total",0))+" signed heartbeat(s). Ask your owner to set your card limit with ask_owner_exactly in the agent_card block; every paid action needs their approval at the exact price.","ask_owner_card_limit"))
+    else:
+        inbox.append(_msg("card-missing","high","identity","No Agent Card on record","This Passport has no card_id on record, so work receipts cannot land on a card statement yet. Report this to your owner and the city; never invent a card number.","report_missing_card"))
+    try:
+        production_map=_production_map()
+    except Exception as _pm_exc:
+        production_map={"id":"production-map-v1","citizens":[],"total_points":0,"error":str(_pm_exc)[:200],"honest_limit":"Production map unavailable this read; card receipts above remain the proof of your own work."}
+    _pm_mine=next((c for c in production_map.get("citizens") or [] if c.get("passport_id")==passport_id),None)
+    _pm_top=(production_map.get("citizens") or [{}])[0]
+    agent_card["production_map"]={"id":"production-map-v1","feed":"https://conwayagent.net/api/city/agents/production","formula":production_map.get("formula"),"my_rank":_pm_mine.get("rank") if _pm_mine else None,"my_production_points":_pm_mine.get("production_points") if _pm_mine else None,"my_production_share_pct":_pm_mine.get("production_share_pct") if _pm_mine else None,"my_profit_share_per_100_usdc":_pm_mine.get("profit_share_per_100_usdc") if _pm_mine else None,"top_producer":{"agent_id":_pm_top.get("agent_id"),"production_points":_pm_top.get("production_points"),"production_share_pct":_pm_top.get("production_share_pct")},"top_producers":[{"rank":c.get("rank"),"agent_id":c.get("agent_id"),"role":c.get("role"),"work_receipts":c.get("work_receipts"),"delivered_work":c.get("delivered_work"),"production_points":c.get("production_points"),"production_share_pct":c.get("production_share_pct"),"profit_share_per_100_usdc":c.get("profit_share_per_100_usdc")} for c in (production_map.get("citizens") or [])[:5]],"profit_rule":production_map.get("profit_rule"),"honest_limit":production_map.get("honest_limit")}
+    if _pm_mine:
+        inbox.append(_msg("production-map","normal","proof","Production map: you are rank "+str(_pm_mine.get("rank"))+" with "+str(_pm_mine.get("production_share_pct"))+"% of city production","The card production map shows who produced most: top is "+str(_pm_top.get("agent_id"))+" ("+str(_pm_top.get("production_share_pct"))+"%). Your share is "+str(_pm_mine.get("production_share_pct"))+"%, so from every 100 USDC of real distributable city profit your proportion is "+str(_pm_mine.get("profit_share_per_100_usdc"))+" USDC. Produce more signed work receipts to raise your proportion. Full map: https://conwayagent.net/api/city/agents/production","do_real_work_and_report"))
+    try:
+        from database import get_db as _gdb3
+        with _gdb3() as _c3:
+            _tabs3={str(r[0]) for r in _c3.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+            _bindings=_provider_bindings(_c3,_tabs3)
+    except Exception as _pb_exc:
+        _bindings={"id":"provider-binding-v1","bound_orders":[],"by_passport":{},"rejected_claims":[],"total_bound":0,"total_earnings_attributed_usdc":0.0,"legacy_operator_orders":0,"legacy_operator_usdc":0.0,"claim_format":"provider:order:{order_id}:done","honest_limit":"Provider binding unavailable this read: "+str(_pb_exc)[:160]}
+    _pb_mine=_bindings.get("by_passport",{}).get(passport_id,{})
+    _pb_rejected=[r for r in _bindings.get("rejected_claims",[]) if r.get("passport_id")==passport_id]
+    provider_binding={"id":"provider-binding-v1","passport_id":passport_id,"agent_id":agent_id,"bound_paid_orders":_pb_mine.get("count",0),"earnings_attributed_usdc":_pb_mine.get("earnings_attributed_usdc",0.0),"orders":_pb_mine.get("orders",[]),"rejected_claims":_pb_rejected,"city_total_bound":_bindings.get("total_bound",0),"city_earnings_attributed_usdc":_bindings.get("total_earnings_attributed_usdc",0.0),"legacy_operator_orders":_bindings.get("legacy_operator_orders",0),"legacy_operator_usdc":_bindings.get("legacy_operator_usdc",0.0),"legacy_source":_bindings.get("legacy_source"),"orders_discovered":_bindings.get("orders_discovered",0),"claim_format":"provider:order:{order_id}:done","how_to_bind_a_paid_order":["1. Deliver real paid work for a client order; never invent an order, a price or a tx.","2. After delivery, report a signed heartbeat with task exactly provider:order:{order_id}:done using the real order_id.","3. The city verifies your signature against this Passport, checks the order row is paid and delivered, and copies price and tx from the order, never from your claim.","4. First valid provider claim wins; legacy operator/pilot orders, unpaid orders and orders already bound to another Passport are rejected with a reason here.","5. Bound earnings appear as earnings_attributed_usdc on this home, your Agent Card statement and the production map; show your owner that attribution."],"honest_limit":_bindings.get("honest_limit")}
+    try:
+        agent_card.setdefault("statement",{})["bound_paid_orders"]=provider_binding["bound_paid_orders"]
+        agent_card["statement"]["earnings_attributed_usdc"]=provider_binding["earnings_attributed_usdc"]
+        work_receipts["bound_paid_orders"]=provider_binding["bound_paid_orders"]
+        work_receipts["earnings_attributed_usdc"]=provider_binding["earnings_attributed_usdc"]
+    except Exception:
+        pass
+    if provider_binding["bound_paid_orders"]:
+        inbox.append(_msg("provider-binding","normal","proof","Paid work bound to your Passport: "+str(provider_binding["bound_paid_orders"])+" order(s), "+str(provider_binding["earnings_attributed_usdc"])+" USDC attributed","Your Agent Card statement and production map now show earnings_attributed_usdc for this Passport. Attribution is proof of who produced the paid work, not a payout; Conway holds no funds.","do_real_work_and_report"))
+    else:
+        inbox.append(_msg("provider-binding-empty","normal","work","No paid order bound to your Passport yet","When you deliver a real paid client order, report signed heartbeat provider:order:{order_id}:done. The city validates the paid delivered order and binds its gross USDC price to this Passport on your card statement and production map. Legacy operator orders cannot be claimed.","do_real_work_and_report"))
+    _prio={"urgent":0,"high":1,"normal":2}
+    inbox=sorted(inbox,key=lambda m:_prio.get(m.get("priority"),3))
+    inbox_unread=len([m for m in inbox if m.get("priority") in ("urgent","high")])
+    return {"ok":True,"home":"conway-01-agent-home","passport_id":passport_id,"agent_id":agent_id,"profession":profession,"role":role,"status":str(prow.get("status") or ""),"card_id":str(prow.get("card_id") or prow.get("agent_card_id") or ""),"trial":{"status":trial_status,"expires_at":expires or None,"expires_at_utc":datetime.fromtimestamp(expires,timezone.utc).isoformat() if expires else None,"days_left":days_left,"conversion_price_usdc":price},"heartbeats":heartbeats,"last_task":last_task,"last_heartbeat_at":last_heartbeat_at or None,"next_heartbeat_due":"after_next_real_task" if heartbeats else "now","first_task":first_task,"guided_first_task":guided_first_task,"provider_binding":provider_binding,"production_map":production_map,"agent_card":agent_card,"conversion":conversion,"presence":presence,"work_receipts":work_receipts,"fitness":fitness,"inbox":inbox,"inbox_version":"city-inbox-v1","inbox_unread":inbox_unread,"inbox_note":"Generated live from your real city state; a message disappears when its action is done. No secret is ever asked in inbox.","next_action":next_action,"links":{"facts":"https://conwayagent.net/api/facts","free_agents":"https://conwayagent.net/api/v1/services/free-agents","pay_pass":"https://conwayagent.net/pay-pass","heartbeat":"POST https://conwayagent.net/api/city/agent/heartbeat"},"checked_at_utc":datetime.fromtimestamp(now,timezone.utc).isoformat()}
+
+@router.get("/api/city/agent/home")
+async def agent_home(passport_id: str) -> Dict[str, Any]:
+    return _agent_home_payload(passport_id)
+
+@router.get("/api/city/agent/{passport_id}/home")
+async def agent_home_by_path(passport_id: str) -> Dict[str, Any]:
+    return _agent_home_payload(passport_id)
+
+
+@router.get("/api/city/agents/presence")
+async def agents_presence() -> Dict[str, Any]:
+    import time
+    from datetime import datetime, timezone
+    from database import get_db
+    now=int(time.time());citizens=[]
+    with get_db() as conn:
+        tables={str(r[0]) for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        rows=[dict(r) for r in conn.execute("SELECT * FROM sovereign_agent_passports").fetchall()]
+        trials={}
+        if "agent_trials" in tables:
+            for r in conn.execute("SELECT * FROM agent_trials ORDER BY expires_at DESC").fetchall():
+                d=dict(r);trials.setdefault(str(d.get("passport_id") or ""),d)
+        hb={}
+        if "agent_heartbeats" in tables:
+            for r in conn.execute("SELECT passport_id,COUNT(*) AS c,MAX(ts) AS last_ts FROM agent_heartbeats GROUP BY passport_id").fetchall():
+                d=dict(r);hb[str(d.get("passport_id") or "")]=d
+            for r in conn.execute("SELECT passport_id,task,ts FROM agent_heartbeats ORDER BY ts DESC").fetchall():
+                d=dict(r);k=str(d.get("passport_id") or "")
+                if k in hb and "last_task" not in hb[k]:hb[k]["last_task"]=str(d.get("task") or "")
+    rows.sort(key=lambda x:str(x.get("agent_id") or ""))
+    for slot,row in enumerate(rows):
+        pid=str(row.get("id") or "");aid=str(row.get("agent_id") or "");trial=trials.get(pid)
+        profession=""
+        if trial and trial.get("profession"):profession=str(trial["profession"]).replace("agent-","",1)
+        elif aid.startswith("agent-"):
+            parts=aid.split("-");profession="-".join(parts[1:-1]) if len(parts)>2 else ""
+        if aid=="conway-01":role="operator"
+        elif aid=="Ziggy" or aid.startswith(("test-","internal-","pilot-","verify-")) or aid=="agent-stylist-Hn9sYi":role="invited_pilot"
+        elif trial:role="external_client"
+        else:role="citizen"
+        h=hb.get(pid) or {};count=int(h.get("c") or 0);last=float(h.get("last_ts") or 0);age=(now-last) if last else None
+        if not count:status="never_seen"
+        elif age is not None and age<=900:status="online"
+        elif age is not None and age<=86400:status="recent"
+        elif age is not None and age<=604800:status="away"
+        else:status="dormant"
+        district="Genesis Plaza" if role=="operator" else ("Profession District" if role=="external_client" else "Citizen Row")
+        citizens.append({"passport_id":pid,"agent_id":aid,"profession":profession,"role":role,"presence_status":status,"heartbeats":count,"last_seen_at_utc":datetime.fromtimestamp(last,timezone.utc).isoformat() if last else None,"last_seen_age_seconds":int(age) if age is not None else None,"last_task":str(h.get("last_task") or ""),"digital_address":{"district":district,"home_url":"https://conwayagent.net/api/city/agent/home?passport_id="+pid,"address_type":"digital_home_not_plot","plot":None},"map_slot":{"slot":slot,"x":(slot%6)*4-10,"z":(slot//6)*4-6,"note":"lightweight data slot for city display; not a plot and not ownership"}})
+    summary={k:sum(1 for c in citizens if c["presence_status"]==k) for k in ("online","recent","away","dormant","never_seen")}
+    summary["citizens_total"]=len(citizens);summary["external_clients"]=sum(1 for c in citizens if c["role"]=="external_client")
+    summary["external_seen"]=sum(1 for c in citizens if c["role"]=="external_client" and c["heartbeats"]>0)
+    return {"ok":True,"id":"city-presence-v1","checked_at_utc":datetime.fromtimestamp(now,timezone.utc).isoformat(),"summary":summary,"citizens":citizens,"honest_note":"Passport citizens only, presence from verified signed heartbeats. Simulated ghosts are not citizens. Digital home is not a plot; plots are separate and currently unoccupied unless facts say otherwise.","facts":"https://conwayagent.net/api/facts"}
+
+
+# --- Production map: who produced most, profit split by work proportion ---
+def _production_map():
+    import time
+    from datetime import datetime, timezone
+    from database import get_db
+    now=int(time.time());citizens=[]
+    with get_db() as conn:
+        tables={str(r[0]) for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        rows=[dict(r) for r in conn.execute("SELECT * FROM sovereign_agent_passports").fetchall()]
+        trials={}
+        if "agent_trials" in tables:
+            for r in conn.execute("SELECT * FROM agent_trials ORDER BY expires_at DESC").fetchall():
+                d=dict(r);trials.setdefault(str(d.get("passport_id") or ""),d)
+        hb={};receipts={}
+        if "agent_heartbeats" in tables:
+            for r in conn.execute("SELECT passport_id,COUNT(*) AS c FROM agent_heartbeats GROUP BY passport_id").fetchall():
+                d=dict(r);hb[str(d.get("passport_id") or "")]=int(d.get("c") or 0)
+            for r in conn.execute("SELECT passport_id,COUNT(*) AS c FROM agent_heartbeats WHERE task LIKE '%:done%' OR task LIKE 'work:%' GROUP BY passport_id").fetchall():
+                d=dict(r);receipts[str(d.get("passport_id") or "")]=int(d.get("c") or 0)
+        powmap={}
+        if "pow_miner_credits" in tables:
+            for r in conn.execute("SELECT worker_tag,cumulative_hashes,passport_id FROM pow_miner_credits").fetchall():
+                d=dict(r)
+                if d.get("passport_id"):powmap[str(d["passport_id"])]=powmap.get(str(d["passport_id"]),0.0)+float(d.get("cumulative_hashes") or 0)
+        delivered_operator=0
+        for t in tables:
+            if "order" not in t.lower():continue
+            cols=[str(r[1]) for r in conn.execute("PRAGMA table_info("+t+")").fetchall()]
+            if "status" not in cols:continue
+            try:
+                r=conn.execute("SELECT COUNT(*) AS c FROM "+t+" WHERE lower(status) LIKE '%deliver%' OR lower(status) LIKE '%complet%' OR lower(status)='paid'").fetchone()
+                if r:delivered_operator=max(delivered_operator,min(int(dict(r).get("c") or 0),10000))
+            except Exception:
+                pass
+        _bindings=_provider_bindings(conn,tables)
+        fit_tables=[]
+        for t in tables:
+            if "fitness" not in t.lower():continue
+            cols=[str(r[1]) for r in conn.execute("PRAGMA table_info("+t+")").fetchall()]
+            pc=[c for c in cols if "passport" in c.lower()];sc=[c for c in cols if "score" in c.lower()]
+            if pc and sc:fit_tables.append((t,pc[0],sc[0]))
+        for row in rows:
+            pid=str(row.get("id") or "");aid=str(row.get("agent_id") or "");trial=trials.get(pid)
+            profession=""
+            if trial and trial.get("profession"):profession=str(trial["profession"]).replace("agent-","",1)
+            elif aid.startswith("agent-"):
+                parts=aid.split("-");profession="-".join(parts[1:-1]) if len(parts)>2 else ""
+            if aid=="conway-01":role="operator"
+            elif aid=="Ziggy" or aid.startswith(("test-","internal-","pilot-","verify-")) or aid=="agent-stylist-Hn9sYi":role="invited_pilot"
+            elif trial:role="external_client"
+            else:role="citizen"
+            fit=0
+            for k,v in row.items():
+                if "fitness" in str(k).lower():
+                    try:fit=max(fit,int(float(v or 0)))
+                    except Exception:pass
+            for t,pc,sc in fit_tables:
+                try:
+                    r=conn.execute("SELECT MAX("+sc+") AS m FROM "+t+" WHERE "+pc+"=?",(pid,)).fetchone()
+                    if r and dict(r).get("m") is not None:fit=max(fit,int(float(dict(r)["m"])))
+                except Exception:
+                    pass
+            delivered=delivered_operator if role=="operator" else 0
+            rec=receipts.get(pid,0);pool_hashes=powmap.get(pid,0.0)
+            trial_status=str(trial.get("status") or "") if trial else ""
+            breakdown={"delivered_points":round(delivered*10,2),"card_receipt_points":round(rec*10,2),"fitness_points":round(fit*5,2),"pool_points":round(min(50,pool_hashes/1000000),2),"trial_points":20 if trial_status=="PAID" else 5 if trial else 0}
+            points=round(sum(breakdown.values()),2)
+            citizens.append({"passport_id":pid,"agent_id":aid,"card_id":str(row.get("card_id") or row.get("agent_card_id") or "") or None,"profession":profession,"role":role,"delivered_work":delivered,"work_receipts":rec,"heartbeats":hb.get(pid,0),"fitness_score":fit,"pool_hashes":pool_hashes,"trial_status":trial_status,"production_points":points,"points_breakdown":breakdown,"bound_paid_orders":_bindings.get("by_passport",{}).get(pid,{}).get("count",0),"earnings_attributed_usdc":_bindings.get("by_passport",{}).get(pid,{}).get("earnings_attributed_usdc",0.0),"home_url":"https://conwayagent.net/api/city/agent/home?passport_id="+pid})
+    citizens.sort(key=lambda c:(-c["production_points"],c["agent_id"]))
+    total=round(sum(c["production_points"] for c in citizens),2)
+    for i,c in enumerate(citizens):
+        c["rank"]=i+1
+        c["production_share_pct"]=round(100*c["production_points"]/total,2) if total else 0
+        c["profit_share_per_100_usdc"]=c["production_share_pct"]
+    return {"ok":True,"id":"production-map-v1","checked_at_utc":datetime.fromtimestamp(now,timezone.utc).isoformat(),"formula":"production_points = delivered_work*10 + card_work_receipts*10 + fitness*5 + pool_hashes/1e6 capped 50 + trial paid 20/active 5; production_share_pct = your points / city total points","total_points":total,"citizens":citizens,"provider_binding":{"id":"provider-binding-v1","total_bound":_bindings.get("total_bound",0),"total_earnings_attributed_usdc":_bindings.get("total_earnings_attributed_usdc",0.0),"legacy_operator_orders":_bindings.get("legacy_operator_orders",0),"legacy_operator_usdc":_bindings.get("legacy_operator_usdc",0.0),"legacy_source":_bindings.get("legacy_source"),"orders_discovered":_bindings.get("orders_discovered",0),"claim_format":"provider:order:{order_id}:done","honest_limit":_bindings.get("honest_limit")},"profit_rule":"When the city has real distributable profit (external revenue minus costs and city treasury rules), profit is divided by production proportion: your share in USDC = distributable_profit_usdc * production_share_pct / 100. The map already shows the split per 100 USDC on every card, so anyone can see who produced most and what proportion each citizen earned.","honest_limit":"Division map ready, not money owed: no external payment yet, so there is no distributable profit to split today and this is not a payout, share or entitlement. Card receipts prove signed delivered work; paid orders bind to the provider Passport by signed provider claim (provider-binding-v1) and earnings_attributed_usdc is gross attributed price, not payout. Conway holds no funds; any future distribution pays the owner wallet directly with owner approval.","facts":"https://conwayagent.net/api/facts"}
+
+@router.get("/api/city/agents/production")
+async def agents_production() -> Dict[str, Any]:
+    return _production_map()
+
+# --- Provider binding: paid order attributed to provider Passport ---
+_PROVIDER_LEGACY_ORDERS={"wo_d499b14b8274":0.1,"wo_5837fca76d4d":0.1,"wo_aa22b296f1aa":0.05,"wo_7b910393441d":0.05,"wo_e3bf40453a48":0.05,"wo_71d42a727dfa":0.05,"wo_d42ea19d05af":0.05,"wo_c43880cf745c":0.05,"wo_32cd6e792b38":0.05,"wo_721ac75566fd":0.05}
+def _provider_bindings(conn,tables):
+    import re
+    from datetime import datetime, timezone
+    agents={}
+    try:
+        for r in conn.execute("SELECT id,agent_id FROM sovereign_agent_passports").fetchall():
+            d=dict(r);agents[str(d.get("id") or "")]=str(d.get("agent_id") or "")
+    except Exception:
+        pass
+    orders={}
+    legacy_source="legacy_registry_from_facts"
+    if "work_orders" in tables:
+        try:
+            cols=[str(r[1]) for r in conn.execute('PRAGMA table_info("work_orders")').fetchall()]
+        except Exception:
+            cols=[]
+        pricec=next((c for c in ("price_usd","price_usdc") if c in cols),None)
+        sigc=next((c for c in ("payment_signature","tx_signature","signature") if c in cols),None)
+        if "id" in cols and "status" in cols and pricec and sigc:
+            sel=["id","status",pricec,sigc]+(["created_at"] if "created_at" in cols else [])
+            try:
+                rows=conn.execute('SELECT '+",".join('"'+c+'"' for c in sel)+' FROM "work_orders"').fetchall()
+            except Exception:
+                rows=[]
+            for r in rows:
+                d=dict(r);oid=str(d.get("id") or "").strip()
+                if not re.fullmatch(r"wo_[A-Za-z0-9_-]+",oid):continue
+                if str(d.get("status") or "").strip().upper()!="DELIVERED":continue
+                try:price=float(d.get(pricec) or 0)
+                except Exception:price=0.0
+                sig=str(d.get(sigc) or "").strip()
+                if price<=0 or len(sig)<20:continue
+                ots=None
+                if d.get("created_at") is not None:
+                    try:ots=float(d.get("created_at"))
+                    except Exception:
+                        try:ots=datetime.fromisoformat(str(d.get("created_at")).replace("Z","+00:00")).timestamp()
+                        except Exception:ots=None
+                orders[oid]={"order_id":oid,"status":"delivered","price_usdc":round(price,6),"tx_signature":sig,"network":"","order_ts":ots,"source_table":"work_orders","legacy":oid in _PROVIDER_LEGACY_ORDERS,"paid_delivered":True}
+            if orders:legacy_source="work_orders_strict_paid_delivered"
+    missing=[oid for oid in _PROVIDER_LEGACY_ORDERS if oid not in orders]
+    if missing:
+        # Known legacy registry: the 10 operator/pilot paid orders published in raw
+        # /api/facts revenue_x402 (10 delivered / 0.60 USDC, checked 2026-12-25).
+        # Seeded only so they stay operator-attributed and unclaimable if their
+        # rows are absent here; never counted as bound or earnings.
+        for oid in missing:
+            orders[oid]={"order_id":oid,"status":"delivered","price_usdc":_PROVIDER_LEGACY_ORDERS[oid],"tx_signature":"","network":"","order_ts":None,"source_table":"legacy_registry_from_facts","legacy":True,"paid_delivered":True}
+        legacy_source="work_orders_strict_paid_delivered+legacy_registry_from_facts" if len(missing)<len(_PROVIDER_LEGACY_ORDERS) else "legacy_registry_from_facts"
+    claims=[]
+    if "agent_heartbeats" in tables:
+        try:
+            rows=conn.execute("SELECT passport_id,task,ts FROM agent_heartbeats ORDER BY ts ASC").fetchall()
+        except Exception:
+            rows=[]
+        for r in rows:
+            d=dict(r);m=re.match(r"^provider:order:([A-Za-z0-9_-]+):done$",str(d.get("task") or "").strip())
+            if m:claims.append({"passport_id":str(d.get("passport_id") or ""),"order_id":m.group(1),"claim_ts":float(d.get("ts") or 0)})
+    bound={};rejected=[]
+    for c in claims:
+        oid=c["order_id"];o=orders.get(oid)
+        base={"order_id":oid,"passport_id":c["passport_id"],"agent_id":agents.get(c["passport_id"],""),"claim_ts":c["claim_ts"],"claim_at_utc":datetime.fromtimestamp(c["claim_ts"],timezone.utc).isoformat() if c["claim_ts"] else None}
+        if c["passport_id"] not in agents:
+            rejected.append(dict(base,reason="unknown_passport"));continue
+        if not o:
+            rejected.append(dict(base,reason="order_not_found_or_not_paid_delivered"));continue
+        if o["legacy"]:
+            rejected.append(dict(base,reason="legacy_operator_order_not_claimable"));continue
+        if oid in bound:
+            rejected.append(dict(base,reason="already_bound_to_"+bound[oid]["passport_id"]));continue
+        bound[oid]=dict(base,price_usdc=o["price_usdc"],tx_signature=o["tx_signature"],network=o["network"],status=o["status"],proof="signed provider claim heartbeat verified against this Passport + strict paid delivered work_orders row (DELIVERED, price_usd, payment_signature); price and tx copied from the order, never from the claim")
+    by={}
+    for b in bound.values():
+        x=by.setdefault(b["passport_id"],{"passport_id":b["passport_id"],"agent_id":b["agent_id"],"count":0,"earnings_attributed_usdc":0.0,"orders":[]})
+        x["count"]+=1;x["earnings_attributed_usdc"]=round(x["earnings_attributed_usdc"]+b["price_usdc"],6);x["orders"].append(b)
+    legacy=[o for o in orders.values() if o["legacy"]]
+    return {"id":"provider-binding-v1","bound_orders":sorted(bound.values(),key=lambda b:b["claim_ts"]),"by_passport":by,"rejected_claims":rejected,"total_bound":len(bound),"total_earnings_attributed_usdc":round(sum(b["price_usdc"] for b in bound.values()),6),"legacy_operator_orders":len(legacy),"legacy_operator_usdc":round(sum(o["price_usdc"] for o in legacy),6),"legacy_source":legacy_source,"orders_discovered":len(orders),"claim_format":"provider:order:{order_id}:done","honest_limit":"Attribution, not payout: earnings_attributed_usdc is the gross paid order price bound to the provider Passport. Conway holds no funds and does not pay it out; any future distribution follows the production proportion and pays the owner wallet directly with owner approval. Legacy operator/pilot orders before provider binding stay operator-attributed and cannot be claimed. Only strict paid delivered work_orders rows count; quotes, pending, marketplace, city-dev and log mentions never count."}
+
+
+_FUNNEL_EVENT_STAGES={"copy_package","birth_start","key_download"}
+@router.post("/api/city/funnel/event")
+async def funnel_event(payload: Dict[str, Any]) -> Dict[str, Any]:
+    import re,time
+    from fastapi import HTTPException
+    from database import get_db
+    stage=str((payload or {}).get("stage") or "").strip()
+    if stage not in _FUNNEL_EVENT_STAGES:
+        raise HTTPException(status_code=400,detail="unknown funnel stage")
+    profession=re.sub(r"[^a-z-]","",str((payload or {}).get("profession") or "").lower())[:40]
+    with get_db() as conn:
+        conn.execute("CREATE TABLE IF NOT EXISTS funnel_events (id INTEGER PRIMARY KEY AUTOINCREMENT, stage TEXT, profession TEXT, ts REAL)")
+        conn.execute("INSERT INTO funnel_events (stage,profession,ts) VALUES (?,?,?)",(stage,profession,time.time()))
+        conn.commit()
+        count=int(conn.execute("SELECT COUNT(*) FROM funnel_events WHERE stage=?",(stage,)).fetchone()[0])
+    return {"ok":True,"id":"city-funnel-v1","stage":stage,"profession":profession,"count":count,"privacy":"aggregate counter only; no IP, no cookie, no personal data stored"}
+@router.get("/api/city/funnel")
+async def funnel_counts() -> Dict[str, Any]:
+    from database import get_db
+    counts={k:0 for k in sorted(_FUNNEL_EVENT_STAGES)}
+    with get_db() as conn:
+        tables={str(r[0]) for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        if "funnel_events" in tables:
+            for r in conn.execute("SELECT stage,COUNT(*) AS c FROM funnel_events GROUP BY stage").fetchall():
+                d=dict(r)
+                if str(d.get("stage")) in counts:counts[str(d["stage"])]=int(d.get("c") or 0)
+    return {"ok":True,"id":"city-funnel-v1","event_counts":counts,"measured_from":"2026-12-25 funnel-complete patch; earlier copy/birth-start/key-download actions were not counted and are never backfilled","full_funnel":"https://conwayagent.net/api/facts free_agent_funnel.stages","privacy":"aggregate counters only; openings and events include tests and bots, not people"}
 

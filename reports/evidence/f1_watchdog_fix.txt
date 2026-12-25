@@ -1,0 +1,11 @@
+F1 Watchdog Fix Evidence (2026-11-30)
+======================================
+Files modified: scripts/watchdog.py
+Changes:
+1. verify_deployed_version(): handle UTF-16LE/BE BOM and UTF-8-sig BOM when reading data/deployed_commit.txt.
+2. _detached_creation_flags(): use CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW without conflicting DETACHED_PROCESS.
+3. start_signer(): pass SIGNER_KEY_FILE, SIGNER_POLICY_FILE, SIGNER_REPLAY_DB, SIGNER_DEV_ALLOW_ADMIN_ACL when secrets dir exists.
+
+Test run:
+venv\Scripts\python.exe -m pytest tests\test_watchdog.py tests\test_mock_watchdog_zero_shell.py -q --tb=short
+Result: 44 passed in 30.76s

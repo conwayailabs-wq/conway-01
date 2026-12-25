@@ -47,7 +47,7 @@ function makeNeonBanner(title, subtitle, borderHex = "#38bdf8", textHex = "#f8fa
 export const DISTRICT_TRIGGERS = [
   { id: "notary", label: "Enter Digital Notary", pos: new THREE.Vector3(-18.0, 0, -12.4), signPos: new THREE.Vector3(-18.0, 5.2, -12.4) },
   { id: "bridge", label: "Enter Lightning Bridge", pos: new THREE.Vector3(22, 0, -14.6), signPos: new THREE.Vector3(38.0, 6.2, -8.0) },
-  { id: "mining", label: "Enter Mining Substation", pos: new THREE.Vector3(-22, 0, 14.6), signPos: new THREE.Vector3(-35.0, 5.2, -35.0) },
+  { id: "mining", label: "Enter Contribution Substation", pos: new THREE.Vector3(-22, 0, 14.6), signPos: new THREE.Vector3(-35.0, 5.2, -35.0) },
   { id: "plots", label: "Enter Plots Merchants", pos: new THREE.Vector3(-18.0, 0, 12.4), signPos: new THREE.Vector3(-18.0, 5.2, 12.4) },
   { id: "home", label: "Enter Conway-01 Home", pos: new THREE.Vector3(-14.6, 0, 22), signPos: new THREE.Vector3(-35.0, 4.8, 35.0) },
   { id: "ledger", label: "Enter Live Ledger Wall", pos: new THREE.Vector3(14.6, 0, -22), signPos: new THREE.Vector3(35.0, 5.0, 35.0) },
@@ -58,6 +58,7 @@ export const DISTRICT_TRIGGERS = [
   { id: "monero_shop", label: "Enter Monero Mining", pos: new THREE.Vector3(18.0, 0, 12.4), signPos: new THREE.Vector3(18.0, 5.2, 12.4) },
   { id: "x402", label: "Enter x402 Commerce", pos: new THREE.Vector3(18.0, 0, -12.4), signPos: new THREE.Vector3(18.0, 5.2, -12.4) },
   { id: "solana_shop", label: "Enter Solana", pos: new THREE.Vector3(-14.4, 0, -18.0), signPos: new THREE.Vector3(-14.4, 5.2, -18.0) },
+  { id: "agents", label: "Enter Agent Shop", pos: new THREE.Vector3(14.6, 0, -20.0), signPos: new THREE.Vector3(14.6, 5.2, -20.0) },
 ];
 export function buildPhaseDDistricts(scene, gltfLoader, metalPBR = null) {
   const group = new THREE.Group(); group.name = "PhaseDDistricts";
@@ -296,7 +297,7 @@ export function renderDistrictPanelHTML(districtId, state) {
     const hps = Math.round(Number(xmr.hashrate_hps ?? 0));
     const workers = xmr.workers_connected ?? leaderboard.total_active_workers ?? 0;
     return {
-      title: "Mining Substation — P2Pool Mini",
+      title: "Contribution Substation — P2Pool Mini",
       subtitle: "0% Pool Fee · Mine-to-Own Path (50,000 Hashes)",
       html: `
         <div class="kpi-row">

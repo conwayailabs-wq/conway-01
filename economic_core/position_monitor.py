@@ -186,7 +186,7 @@ def check_position(mint: str, agent_id: str = "conway-01") -> Dict[str, Any]:
         stop     = -abs(float(getattr(config, "TRADING_STOP_LOSS_PCT",
                          getattr(config, "STOP_LOSS_PCT", 15.0)) or 15.0))
         # Mínimo em USD para take-profit (garante que cobre gas)
-        take_min_usd = 0.05  # mínimo $0.05 de lucro real para fechar
+        take_min_usd = 0.05  # mínimo 0.05 USDC de lucro real para fechar
 
         info = {
             "mint":            mint,
@@ -212,7 +212,7 @@ def check_position(mint: str, agent_id: str = "conway-01") -> Dict[str, Any]:
         )
 
         # ── Dust floor ────────────────────────────────────────────────────────
-        _dust_floor = 0.05  # $0.05 mínimo para vender (cobre gas)
+        _dust_floor = 0.05  # 0.05 USDC mínimo para vender (cobre gas)
         if value_usdc < _dust_floor:
             return {**info, "action": "HOLD",
                     "reason": f"dust:${value_usdc:.6f}<${_dust_floor}"}

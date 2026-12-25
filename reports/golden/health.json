@@ -1,0 +1,12 @@
+{
+  "body": {
+    "healthy": true,
+    "network": "solana-devnet",
+    "ok": true,
+    "service": "conway-sovereign-agent",
+    "status": "ok",
+    "token": "$Conway-Sol",
+    "token_ca": "5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump"
+  },
+  "status_code": 200
+}

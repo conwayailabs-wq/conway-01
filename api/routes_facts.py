@@ -92,11 +92,11 @@ def _list_all_26_services() -> Dict[str, Any]:
         "definition": (
             f"{total} total services = {len(x402_items)} paid x402 work APIs (0.05 USDC) + "
             f"{len(founder_items)} paid Founder & Security services (0.05-35.00 USDC) + "
-            f"{len(identity_items)} identity/notary endpoints. Plus profession agents 79-199 USDC, free 7-day trials, chain reads 0.001-0.002 USDC."
+            f"{len(identity_items)} identity/notary endpoints. Plus profession agents 79-199 USDC, free 7-day trials, chain reads 0.001-0.002 USDC. Agent credentials are part of the identity rails, not extra services beyond the 55."
         ),
         "paid_x402_work_apis": x402_items,
         "paid_founder_and_security_services": founder_items,
-        "identity_and_notary_rails": identity_items, "agent_credentials": [{"id": "aac_pass_8e9bbd45a508", "title": "Agent Passport", "status": "issued_to_conway_01", "price_label": "Earn by mining or one paid x402 order; paid issuance available", "metaplex_core_asset": "ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK", "solscan_url": "https://solscan.io/account/ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK", "endpoint": "GET /api/metaplex/passport/aac_pass_8e9bbd45a508/snapshot.json", "category": "agent_credential"}, {"id": "aac_crd_4c2b58859bd6", "title": "Agent Card (AAC-402)", "status": "issued_to_conway_01", "price_label": "Earn by mining or one paid x402 order; paid issuance available", "metaplex_core_asset": "BXJxLxusUNbikV1fARG4d5nPYUkqXy681fvoFv7chvLd", "solscan_url": "https://solscan.io/account/BXJxLxusUNbikV1fARG4d5nPYUkqXy681fvoFv7chvLd", "endpoint": "GET /api/metaplex/card/aac_crd_4c2b58859bd6.json", "category": "agent_credential"}],
+        "identity_and_notary_rails": identity_items, "agent_credentials": [{"id": "aac_pass_8e9bbd45a508", "title": "Agent Passport", "status": "issued_to_conway_01", "price_label": "Earn by city contribution or one paid x402 order; paid issuance available", "metaplex_core_asset": "ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK", "solscan_url": "https://solscan.io/account/ErBFmdgo9qWoJzX3NdX4x494HjsmxGLT4E5M4Z5gj4JK", "endpoint": "GET /api/metaplex/passport/aac_pass_8e9bbd45a508/snapshot.json", "category": "agent_credential"}, {"id": "aac_crd_4c2b58859bd6", "title": "Agent Card (AAC-402)", "status": "issued_to_conway_01", "price_label": "Earn by city contribution or one paid x402 order; paid issuance available", "metaplex_core_asset": "BXJxLxusUNbikV1fARG4d5nPYUkqXy681fvoFv7chvLd", "solscan_url": "https://solscan.io/account/BXJxLxusUNbikV1fARG4d5nPYUkqXy681fvoFv7chvLd", "endpoint": "GET /api/metaplex/card/aac_crd_4c2b58859bd6.json", "category": "agent_credential"}],
     }
 
 
@@ -116,6 +116,58 @@ def _live_funnel_metrics() -> Dict[str, Any]:
             "privacy_note": "Aggregate counters only; zero PII.",
         }
 
+
+def _free_agent_funnel() -> Dict[str, Any]:
+    import json as _json, time as _time
+    openings={}
+    try: openings={str(k):int(v) for k,v in _json.load(open("/tmp/conway-free-trials.json")).items() if not str(k).endswith("_last")}
+    except Exception: openings={}
+    trials={"total":0,"active":0,"expired_unpaid":0,"paid":0,"paid_revenue_usdc":0.0,"by_profession":{},"external":{"total":0,"active":0,"paid":0},"internal":{"total":0,"active":0,"paid":0}}
+    try:
+        from api.routes_agent_services import get_db
+        conn=get_db(); now=_time.time()
+        try:
+            rows=conn.execute("SELECT t.profession,t.status,t.expires_at,t.price_usdc,COALESCE(p.agent_id,'') FROM agent_trials t LEFT JOIN sovereign_agent_passports p ON p.id=t.passport_id").fetchall()
+        except Exception: rows=[]
+        finally: conn.close()
+        for prof,status,exp,price,agent_id in rows:
+            aid=str(agent_id or ""); low=aid.lower(); seg="internal" if (low.startswith("conway") or aid in ("Ziggy","test-stylist","verify-birth","agent-stylist-Hn9sYi","") or low.startswith(("test-","verify-","internal-","pilot-"))) else "external"
+            trials["total"]+=1; trials[seg]["total"]+=1; trials["by_profession"][str(prof)]=int(trials["by_profession"].get(str(prof),0))+1
+            if str(status)=="PAID": trials["paid"]+=1; trials[seg]["paid"]+=1; trials["paid_revenue_usdc"]+=float(price or 0)
+            elif float(exp or 0)>now: trials["active"]+=1; trials[seg]["active"]+=1
+            else: trials["expired_unpaid"]+=1
+    except Exception as exc: logger.debug("free funnel skipped: %s",exc)
+    total_open=sum(openings.values())
+    _ev={"copy_package":0,"birth_start":0,"key_download":0};_hb={}
+    try:
+        from api.routes_agent_services import get_db as _gdb
+        _c=_gdb()
+        try:
+            _tabs={str(r[0]) for r in _c.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+            if "funnel_events" in _tabs:
+                for _r in _c.execute("SELECT stage,COUNT(*) AS c FROM funnel_events GROUP BY stage").fetchall():
+                    _d=dict(_r)
+                    if str(_d.get("stage")) in _ev:_ev[str(_d["stage"])]=int(_d.get("c") or 0)
+            if "agent_heartbeats" in _tabs and "agent_trials" in _tabs:
+                for _r in _c.execute("SELECT h.passport_id AS pid,h.task AS task,COALESCE(p.agent_id,'') AS aid FROM agent_heartbeats h JOIN agent_trials t ON t.passport_id=h.passport_id LEFT JOIN sovereign_agent_passports p ON p.id=h.passport_id").fetchall():
+                    _d=dict(_r);_aid=str(_d.get("aid") or "");_low=_aid.lower()
+                    _seg="internal" if (_low.startswith("conway") or _aid in ("Ziggy","test-stylist","verify-birth","agent-stylist-Hn9sYi","") or _low.startswith(("test-","verify-","internal-","pilot-"))) else "external"
+                    _hb.setdefault(str(_d.get("pid") or ""),{"seg":_seg,"tasks":[]})["tasks"].append(str(_d.get("task") or ""))
+        finally:_c.close()
+    except Exception as exc:logger.debug("funnel stages skipped: %s",exc)
+    def _stage_count(pred):
+        _sel=[v for v in _hb.values() if pred(v["tasks"])]
+        return len(_sel),sum(1 for v in _sel if v["seg"]=="external"),sum(1 for v in _sel if v["seg"]=="internal")
+    _paste=_stage_count(lambda t:"funnel-paste" in t)
+    _unlock=_stage_count(lambda t:len(t)>0)
+    _task=_stage_count(lambda t:any(x.startswith("first-task:") and x.endswith(":done") for x in t))
+    _fit=_stage_count(lambda t:"fitness:done" in t)
+    _raw=[("opening",total_open,None,None,"free page openings counter; includes tests and bots, not people"),("copy_package",_ev["copy_package"],None,None,"anonymous aggregate event, measured from 2026-12-25 only"),("paste_in_muse",_paste[0],_paste[1],_paste[2],"distinct trial Passports reporting signed heartbeat funnel-paste after pasting the package"),("birth_start",_ev["birth_start"],None,None,"anonymous aggregate event from birth page, measured from 2026-12-25 only"),("birth_complete_trial",trials["total"],trials.get("external",{}).get("total"),trials.get("internal",{}).get("total"),"agent_trials rows; Passport born and 7-day trial started"),("key_download",_ev["key_download"],None,None,"anonymous aggregate event on key download click, measured from 2026-12-25 only"),("unlock_signed_heartbeat",_unlock[0],_unlock[1],_unlock[2],"distinct trial Passports with a verified signed heartbeat; signing proves the owner-unlocked key was used"),("first_task_done",_task[0],_task[1],_task[2],"distinct trial Passports reporting first-task:{profession}:done"),("fitness_done",_fit[0],_fit[1],_fit[2],"distinct trial Passports reporting fitness:done"),("paid",trials["paid"],trials.get("external",{}).get("paid"),trials.get("internal",{}).get("paid"),"agent_trials PAID rows; conversion payment proven in the trial record")]
+    _stages=[];_prev=None
+    for _name,_count,_ext,_int,_src in _raw:
+        _stages.append({"stage":_name,"count":_count,"external":_ext,"internal":_int,"conversion_from_previous_pct":round(100*_count/_prev,2) if _prev else None,"source":_src})
+        _prev=_count
+    return {"openings_total":total_open,"openings_by_profession":openings,"openings_note":"Page openings include tests and bots, not people.","trials":trials,"opening_to_trial_pct":round(100*trials["total"]/total_open,2) if total_open else 0.0,"trial_to_paid_pct":round(100*trials["paid"]/trials["total"],2) if trials["total"] else 0.0,"stages_id":"funnel-complete-v1","stages":_stages,"stages_note":"Ordered copy-paste-birth-unlock-task-payment funnel. Anonymous stages (opening/copy/birth_start/key_download) include tests and bots and cannot be split external/internal; Passport stages are split. Event stages are measured from 2026-12-25 and never backfilled, so a zero there means not yet measured, not proof nobody did it before. Paid is the only revenue proof."}
 
 def _star_service_price() -> float:
     try:
@@ -167,7 +219,7 @@ def _live_revenue_and_orders() -> Dict[str, Any]:
                     "agent_id": str(r["agent_id"] or ""),
                     "card_id": str(r["card_id"] or ""),
                     "status": str(r["status"] or ""),
-                    "role": "operator" if str(r["agent_id"] or "").lower().startswith("conway") else "invited_pilot",
+                    "role": ("operator" if str(r["agent_id"] or "").lower().startswith("conway") else "invited_pilot" if str(r["agent_id"] or "") in {"Ziggy", "test-stylist", "verify-birth", "agent-stylist-Hn9sYi"} or not str(r["agent_id"] or "") or str(r["agent_id"] or "").lower().startswith(("test-", "verify-", "internal-", "pilot-")) else "external_client"),
                 })
     except Exception as exc:
         logger.debug("facts passports query failed: %s", exc)
@@ -202,16 +254,54 @@ def _live_revenue_and_orders() -> Dict[str, Any]:
             rep["level"] = "PROVING"
     except Exception:
         pass
+    contrib=[]
+    try:
+        from database import get_db
+        with get_db() as conn:
+            tables={r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+            powmap={}
+            if "pow_miner_credits" in tables:
+                for r in conn.execute("SELECT worker_tag,cumulative_hashes,last_hashrate_hps,last_seen_at,passport_id FROM pow_miner_credits").fetchall():
+                    if r["passport_id"]:
+                        k=str(r["passport_id"]);old=powmap.get(k,{"worker_tag":"","cumulative_hashes":0,"hashrate_hps":0,"last_seen_at":0});old["worker_tag"]=(old["worker_tag"]+","+str(r["worker_tag"])).strip(",");old["cumulative_hashes"]+=float(r["cumulative_hashes"] or 0);old["hashrate_hps"]+=float(r["last_hashrate_hps"] or 0);old["last_seen_at"]=max(old["last_seen_at"],float(r["last_seen_at"] or 0));powmap[k]=old
+            trialmap={}
+            if "agent_trials" in tables:
+                for r in conn.execute("SELECT passport_id,status,price_usdc FROM agent_trials").fetchall():trialmap[str(r["passport_id"])]={"status":str(r["status"]),"price_usdc":float(r["price_usdc"] or 0)}
+            hbmap={}
+            if "agent_heartbeats" in tables:
+                for r in conn.execute("SELECT passport_id,task,ts FROM agent_heartbeats ORDER BY ts ASC").fetchall():
+                    k=str(r["passport_id"]);old=hbmap.get(k,{"count":0,"last_task":"","last_ts":0});old["count"]+=1;old["receipts"]=old.get("receipts",0)+(1 if str(r["task"]).endswith(":done") or str(r["task"]).startswith("work:") else 0);old["last_task"]=str(r["task"]);old["last_ts"]=float(r["ts"]);hbmap[k]=old
+            for x in passports:
+                pw=powmap.get(x["passport_id"],{});tr=trialmap.get(x["passport_id"],{});fit=next((q["score"] for q in seals if q["passport_id"]==x["passport_id"]),0);delivered=rep["delivered"] if x["role"]=="operator" else 0
+                score=round(delivered*10+hbmap.get(x["passport_id"],{}).get("receipts",0)*10+fit*5+min(50,float(pw.get("cumulative_hashes",0))/1000000)+(20 if tr.get("status")=="PAID" else 5 if tr else 0),2)
+                contrib.append({"passport_id":x["passport_id"],"agent_id":x["agent_id"],"role":x["role"],"delivered_work":delivered,"work_receipts":hbmap.get(x["passport_id"],{}).get("receipts",0),"fitness_score":fit,"trial_status":tr.get("status",""),"pool_worker":pw.get("worker_tag",""),"pool_hashes":pw.get("cumulative_hashes",0),"pool_hashrate_hps":pw.get("hashrate_hps",0),"last_seen_at":pw.get("last_seen_at",0),"heartbeats":hbmap.get(x["passport_id"],{}).get("count",0),"last_task":hbmap.get(x["passport_id"],{}).get("last_task",""),"last_heartbeat_at":hbmap.get(x["passport_id"],{}).get("last_ts",0),"contribution_score":score})
+            contrib.sort(key=lambda z:z["contribution_score"],reverse=True)
+            total=sum(z["contribution_score"] for z in contrib)
+            for i,z in enumerate(contrib):z["rank"]=i+1;z["contribution_pct"]=round(100*z["contribution_score"]/total,2) if total else 0
+    except Exception as exc:
+        logger.debug("facts contribution ledger failed: %s",exc)
+    # rank-unico-v1: one honest ranking derived from the contribution ledger
+    agent_ranking_unico=[]
+    try:
+        def _breakdown(z):
+            return {"delivered_points":round(z.get("delivered_work",0)*10,2),"card_receipt_points":round(z.get("work_receipts",0)*10,2),"fitness_points":round(z.get("fitness_score",0)*5,2),"pool_points":round(min(50,float(z.get("pool_hashes",0))/1000000),2),"trial_points":20 if z.get("trial_status")=="PAID" else 5 if z.get("trial_status") else 0}
+        agent_ranking_unico=[{"rank":z["rank"],"passport_id":z["passport_id"],"agent_id":z["agent_id"],"role":z["role"],"level":rep["level"] if z["role"]=="operator" else "NEW","delivered":z.get("delivered_work",0),"failed":rep["failed"] if z["role"]=="operator" else 0,"contribution_score":z["contribution_score"],"contribution_pct":z["contribution_pct"],"fitness_score":z.get("fitness_score",0),"fitness_seal":"FIT_TO_WORK" if z.get("fitness_score",0)>=6 else None,"heartbeats":z.get("heartbeats",0),"trial_status":z.get("trial_status",""),"score_breakdown":_breakdown(z)} for z in contrib]
+    except Exception as exc:
+        logger.debug("facts rank-unico failed: %s",exc)
     return {
         "agent_reputation": rep,
+        "agent_contribution_ledger": contrib,
+        "agent_contribution_formula": "delivered*10 + card_receipts*10 + fitness*5 + pool_hashes/1e6 capped 50 + trial paid 20/active 5",
+        "agent_ranking_version": "rank-unico-v1",
+        "agent_ranking_note": "One ranking only: agent_ranking and agent_contribution_ledger share the same rank, contribution_score and contribution_pct from one formula; score_breakdown explains every point. Operator, pilot and external roles are labelled. contribution_pct is a monitoring share, not a payout, share or entitlement.",
         "fitness_seals": seals,
-        "agent_ranking": [{"rank": i + 1, "passport_id": x["passport_id"], "agent_id": x["agent_id"], "role": x["role"], "level": rep["level"] if x["role"] == "operator" else "NEW", "delivered": rep["delivered"] if x["role"] == "operator" else 0, "failed": rep["failed"] if x["role"] == "operator" else 0, "contribution_score": next((s["score"] for s in seals if s["passport_id"] == x["passport_id"]), 0),"contribution_pct": round(100*next((s["score"] for s in seals if s["passport_id"] == x["passport_id"]), 0)/max(1,sum(s["score"] for s in seals)),2),"fitness_seal": next((s["seal"] for s in seals if s["passport_id"] == x["passport_id"]), None)} for i, x in enumerate(passports)],
+        "agent_ranking": agent_ranking_unico,
         "passports_issued_count": len(passports),
         "passports_issued": passports,
         "paid_orders_count": delivered_count,
         "accumulated_revenue_usdc": round(delivered_usdc, 4),
         "orders": orders_proof,
-        "note": "Paid x402 work orders; on-chain payments carry Solscan links, Agent Card spends are ledger debits backed by on-chain top-ups. All to date are operator self-tests or invited pilot tests. No external customer yet.",
+        "note": "Paid x402 work orders; on-chain payments carry Solscan links, Agent Card spends are ledger debits backed by on-chain top-ups. All to date are operator self-tests or invited pilot tests. External trial citizens exist; no external payment yet.",
     }
 
 
@@ -532,7 +622,7 @@ def build_verified_facts() -> Dict[str, Any]:
 
     treasury_wallet = str(wallets.get("agent_hot_signer") or "6xdrhYUaRww1Nm7BbZxaKJ5q9aPiqK9QavUZkNe3ZqPt")
     return {
-        "canonical_source": "https://conwayagent.net/facts",
+        "canonical_source": "https://conwayagent.net/api/facts",
         "updated_at_utc": now_utc,
         "services": _list_all_26_services(),
         "token": {
@@ -568,6 +658,7 @@ def build_verified_facts() -> Dict[str, Any]:
         "treasury": _live_treasury_balances(treasury_wallet),
         "revenue_x402": _live_revenue_and_orders(),
         "funnel_metrics": _live_funnel_metrics(),
+        "free_agent_funnel": _free_agent_funnel(),
         "star_service": {
             "service_id": "mint_verdict",
             "title": "Mint Verdict — Paste a mint, get an instant on-chain verdict",
@@ -593,11 +684,11 @@ def build_verified_facts() -> Dict[str, Any]:
             "live": [
                 "3D City WebGL visualization (https://conwayagent.net/city)",
                 "Live City State & Public Stats APIs (/api/city/state, /api/city/public-stats)",
-                "Digital Notary ledger (genesis passport: aac_pass_8e9bbd45a508; issuance open by mining, one paid x402 order, or paid settlement)",
+                "Digital Notary ledger (genesis passport: aac_pass_8e9bbd45a508; issuance open by city contribution, one paid x402 order, or paid settlement)",
                 "x402 paid work API (see revenue_x402 for delivered orders)",
             ],
             "beta_pre_merchant": [
-                "12 City plots (5.00 / 25.00 USDC tiers — currently 0/12 occupied, no verified external merchant sales yet)",
+                "12 City plots (community-reserved, not for sale — currently 0/12 occupied, no verified external merchant sales yet)",
                 "Pay Pass mall, billboards, GPS auctions, and non-custodial swap UI (functional endpoints in beta; no verified public third-party merchant volume yet)",
             ],
         },

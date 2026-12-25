@@ -1,0 +1,12 @@
+name = "conway-x402-edge-quote"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+account_id = "eda87a679b7c440e907dde6bde78df5a"
+
+routes = [
+  { pattern = "conwayagent.net/api/x402/work", zone_name = "conwayagent.net" }
+]
+
+[vars]
+SOLANA_FEE_PAYER = "CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww"
+

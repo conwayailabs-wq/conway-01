@@ -1,0 +1,71 @@
+# Secrets nunca entram na imagem — injetadas via env/secrets do orquestrador
+.env
+*.env
+*.key
+*.json.key
+devnet-keypair*.json
+*_seed.txt
+
+# Dados locais e artefatos de build/test
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+conway_agent.db
+*.db
+data/
+backup_*/
+tests/
+docs/
+.git/
+.github/
+_clone_*/
+
+# ── Phase DOCKER-HARDENING (2026-09-28) ─────────────────────────────────────
+# The root-only patterns above (".env", "*.key", "*.env") match ONLY at the
+# context root (Docker/BuildKit: "*" never crosses "/"). They never excluded
+# .secrets/ — static proof showed .secrets/.env (operator/signer/Twitter
+# tokens), agent_wallet.key and keypair JSONs inside the build context.
+# Everything below applies at ANY depth and is kept LAST so no future "!"
+# negation above can re-include a secret (last matching pattern wins).
+
+# Secret material — never in the build context
+.secrets
+**/.secrets
+**/.env
+**/.env.*
+**/*.env
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*keypair*.json
+**/id.json
+**/*_seed.txt
+**/credentials*
+**/signer_auth_token
+**/*.token
+**/.last_self_code
+
+# Tracked files proven to embed live secret VALUES
+config_dump.txt
+CRITICAL_BUGS_REPORT.md
+
+# Local state, logs, dumps and scratch areas that can embed secrets
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+**/*.bak
+**/*.bak_*
+_*.txt
+logs/
+scratch/
+.tmp/
+%BT%/
+_btmp*/
+venv/
+node_modules/
+.trunk/

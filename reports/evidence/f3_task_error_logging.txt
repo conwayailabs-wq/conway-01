@@ -1,0 +1,23 @@
+F3 Agent Tasks Error Logging Fix Evidence (2026-11-30)
+======================================================
+Files modified:
+- agent_core/task_engine.py
+- agent_core/heartbeat.py
+- agent_core/autonomous_runner.py
+- agent_core/production_runner.py
+- agent_core/staging_runner.py
+- tests/test_task_engine.py
+
+Root cause:
+  Callers passed getattr(report, "termination_reason", "execution_failed") to fail_task(),
+  which evaluates to "" or None when report.termination_reason exists as an empty attribute,
+  and fail_task() persisted "" into agent_tasks_v2.error.
+
+Fix:
+  1. fail_task() now falls back to "unknown_failure" when error_msg is blank/None.
+  2. Callers fall back to report.final_status.value or "execution_failed"/"unknown_failure".
+  3. Added test_tch06_fail_empty_error_records_fallback.
+
+Test run:
+venv\Scripts\python.exe -m pytest tests\test_task_engine.py -q --tb=short
+Result: 6 passed in 10.56s
