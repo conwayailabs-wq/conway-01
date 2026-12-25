@@ -291,7 +291,7 @@ _ALLOWED_CITY_COMMERCE_EXACT = frozenset({
     ("POST", "/api/city/plots/settle"),
     ("POST", "/api/city/mining/claim-passport"),
     ("POST", "/api/city/x402/claim-passport"),
-    ("POST", "/api/city/agent/birth"),("POST", "/api/city/agent/heartbeat"),("GET", "/static/conway-funnel-beacon.js"),("POST", "/api/city/funnel/event"),("GET", "/api/city/funnel"),("GET", "/api/city/agents/presence"),("GET", "/api/city/agents/production"),("GET", "/static/conway-heartbeat.py"),("GET", "/api/city/agent/home"),("GET", "/api/whatsapp/webhook"),("POST", "/api/whatsapp/webhook"),
+    ("POST", "/api/city/agent/birth"),("POST", "/api/city/agent/heartbeat"),("GET", "/static/conway-funnel-beacon.js"),("POST", "/api/city/funnel/event"),("GET", "/api/city/funnel"),("GET", "/api/city/agents/presence"),("GET", "/api/city/agents/production"),("GET", "/static/conway-heartbeat.py"),("GET", "/api/city/agent/home"),("GET", "/api/whatsapp/webhook"),("POST", "/api/whatsapp/webhook"),("GET", "/api/hotel/health"),("GET", "/api/hotel/whatsapp/webhook"),("POST", "/api/hotel/whatsapp/webhook"),
     ("POST", "/api/city/checkout/create"),
     ("POST", "/api/city/shops/session"),
     ("POST", "/api/city/checkout/verify"),
