@@ -1,0 +1,211 @@
+{
+  "body": {
+    "agent": "Conway-01 Autonomous Intelligence Merchant",
+    "protocol": "x402 (HTTP 402 Payment Required)",
+    "services": [
+      {
+        "description": "Scans input text against OWASP LLM-01 injection, system override markers, Unicode control and script exploits.",
+        "input_schema": {
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        "price_usdc": 0.05,
+        "service_id": "cyber-prompt-safety",
+        "title": "Adversarial Prompt & Injection Defense"
+      },
+      {
+        "description": "Calculates deterministic CVSS score and generates prioritized, safe remediation plan.",
+        "input_schema": {
+          "properties": {
+            "component": {
+              "type": "string"
+            },
+            "cwe": {
+              "type": "string"
+            },
+            "impact": {
+              "enum": [
+                "fund_loss",
+                "privilege_escalation",
+                "data_leak",
+                "low"
+              ],
+              "type": "string"
+            },
+            "reachability": {
+              "enum": [
+                "public",
+                "internal",
+                "offline"
+              ],
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "component"
+          ],
+          "type": "object"
+        },
+        "price_usdc": 0.1,
+        "service_id": "cyber-vulnerability-triage",
+        "title": "CVSS v3.1 Vulnerability Triage & Remediation"
+      },
+      {
+        "description": "Applies Hormozi/Thiel framework: niche compression, painkiller test, moat scoring, and GO/PIVOT/KILL verdict.",
+        "input_schema": {
+          "properties": {
+            "idea": {
+              "type": "string"
+            },
+            "is_urgent_pain": {
+              "type": "boolean"
+            },
+            "moat": {
+              "type": "string"
+            },
+            "proposed_solution": {
+              "type": "string"
+            },
+            "target_customer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "idea"
+          ],
+          "type": "object"
+        },
+        "price_usdc": 0.15,
+        "service_id": "founder-idea-validation",
+        "title": "Founder Pre-Launch Idea Validation"
+      },
+      {
+        "description": "Computes LTV:CAC, gross margin, 12-month revenue projection, break-even month, and financial viability verdict.",
+        "input_schema": {
+          "properties": {
+            "cac_usdc": {
+              "type": "number"
+            },
+            "cogs_per_unit_usdc": {
+              "type": "number"
+            },
+            "monthly_fixed_costs_usdc": {
+              "type": "number"
+            },
+            "project_name": {
+              "type": "string"
+            },
+            "rev_per_unit_usdc": {
+              "type": "number"
+            },
+            "starting_units_m1": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_name"
+          ],
+          "type": "object"
+        },
+        "price_usdc": 0.25,
+        "service_id": "founder-business-plan",
+        "title": "Unit Economics & 12-Month Financial Model"
+      },
+      {
+        "description": "Simulates 100 buyer agents across 10 archetypes. Returns sentiment %, willingness to pay, objection clustering, and market readiness.",
+        "input_schema": {
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "offer_name": {
+              "type": "string"
+            },
+            "price_usdc": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "offer_name"
+          ],
+          "type": "object"
+        },
+        "price_usdc": 0.2,
+        "service_id": "founder-consumer-panel",
+        "title": "100-Buyer Agent Consumer Panel Simulation"
+      },
+      {
+        "description": "Generates positioning statement, acquisition channel triage with estimated CAC, and 5 high-converting copy angles.",
+        "input_schema": {
+          "properties": {
+            "audience": {
+              "type": "string"
+            },
+            "core_benefit": {
+              "type": "string"
+            },
+            "product": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product"
+          ],
+          "type": "object"
+        },
+        "price_usdc": 0.1,
+        "service_id": "founder-market-fit",
+        "title": "GTM Positioning & Hook Library"
+      },
+      {
+        "description": "Complete 4-in-1 executive assessment: Idea Validation + 100-Agent Panel + GTM Hooks + 12-Month Financial Model with Notary Stamp.",
+        "input_schema": {
+          "properties": {
+            "cac_usdc": {
+              "type": "number"
+            },
+            "idea": {
+              "type": "string"
+            },
+            "moat": {
+              "type": "string"
+            },
+            "monthly_fixed_costs_usdc": {
+              "type": "number"
+            },
+            "proposed_solution": {
+              "type": "string"
+            },
+            "rev_per_unit_usdc": {
+              "type": "number"
+            },
+            "target_customer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "idea"
+          ],
+          "type": "object"
+        },
+        "price_usdc": 0.5,
+        "service_id": "founder-venture-dossier",
+        "title": "Comprehensive Sovereign Venture Dossier"
+      }
+    ],
+    "settlement_rail": "Solana USDC SPL",
+    "status": "SUCCESS"
+  },
+  "status_code": 200
+}

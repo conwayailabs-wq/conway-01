@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conway x402 Checkout — Non-Custodial Payment Link</title>
+<link rel="stylesheet" href="/astryx/tokens.css" />
+<style>
+  :root {
+    --bg: var(--astryx-surface-canvas, #070b16);
+    --card: var(--astryx-surface-card, #131b32);
+    --card2: var(--astryx-surface-elevated, #151f38);
+    --border: var(--astryx-border-standard, rgba(148, 163, 184, 0.28));
+    --text: var(--astryx-text-primary, #f8fafc);
+    --muted: var(--astryx-text-muted, #94a3b8);
+    --accent: var(--astryx-accent-cyan, #38bdf8);
+    --green: var(--astryx-status-success-text, #4ade80);
+    --gold: var(--astryx-status-warning-text, #fbbf24);
+    --red: var(--astryx-status-danger-text, #f87171);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--astryx-font-sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif);
+    background: radial-gradient(circle at top, #131d38 0%, var(--bg) 68%);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--astryx-space-xl, 20px) var(--astryx-space-md, 14px);
+  }
+  .shell {
+    width: 100%;
+    max-width: 540px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--astryx-radius-xl, 16px);
+    padding: 22px;
+    box-shadow: var(--astryx-shadow-modal, 0 24px 60px rgba(0, 0, 0, 0.45));
+    backdrop-filter: blur(16px);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .top h1 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--astryx-text-primary); }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--astryx-radius-full, 999px);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge.pending { background: var(--astryx-status-warning-bg, rgba(251, 191, 36, 0.16)); color: var(--gold); border: 1px solid var(--astryx-status-warning-border, rgba(251, 191, 36, 0.35)); }
+  .badge.settled { background: var(--astryx-status-success-bg, rgba(74, 222, 128, 0.18)); color: var(--green); border: 1px solid var(--astryx-status-success-border, rgba(74, 222, 128, 0.4)); }
+  .badge.err { background: var(--astryx-status-danger-bg, rgba(248, 113, 113, 0.18)); color: var(--red); border: 1px solid var(--astryx-status-danger-border, rgba(248, 113, 113, 0.4)); }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--astryx-border-subtle, rgba(148, 163, 184, 0.14));
+    font-size: 0.92rem;
+  }
+  .row:last-child { border-bottom: none; }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+  .box {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--astryx-radius-lg, 12px);
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+  .copy-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    background: var(--astryx-surface-canvas, #090e1c);
+    border: 1px solid var(--border);
+    border-radius: var(--astryx-radius-md, 8px);
+    padding: 8px 10px;
+  }
+  .copy-line code {
+    font-family: var(--astryx-font-mono, monospace);
+    font-size: 0.78rem;
+    word-break: break-all;
+    color: var(--astryx-accent-cyan, #bae6fd);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: var(--astryx-radius-md, 10px);
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: var(--astryx-radius-sm, 7px); flex-shrink: 0; }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff; width: 100%; }
+  .btn-green { background: linear-gradient(135deg, #16a34a, #059669); border-color: transparent; color: #fff; width: 100%; }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--astryx-radius-md, 10px);
+    border: 1px solid var(--border);
+    background: var(--astryx-surface-canvas, #090e1c);
+    color: var(--text);
+    font-size: 0.88rem;
+    margin: 8px 0 10px;
+  }
+  .msg { font-size: 0.85rem; margin-top: 8px; min-height: 1.2em; }
+  .msg.ok { color: var(--green); }
+  .msg.err { color: var(--red); }
+  .footer { margin-top: 16px; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+  a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div>
+      <h1 id="store-title">Conway x402 Checkout</h1>
+      <div id="checkout-sub" class="muted">Loading checkout details...</div>
+    </div>
+    <span id="status-badge" class="badge pending">LOADING</span>
+  </div>
+
+  <div id="summary-box" class="box" style="display:none;">
+    <div class="row"><span class="muted">Product</span><strong id="v-product"></strong></div>
+    <div class="row"><span class="muted">Base Price</span><strong id="v-total"></strong></div>
+    <div id="offset-row" class="row" style="display:none;">
+      <span class="muted">Exact Amount to Pay (YouPI-PG Offset)</span>
+      <strong id="v-exact" style="color:var(--gold);font-size:1.05rem;"></strong>
+    </div>
+    <div class="row"><span class="muted">Direct to Merchant</span><strong id="v-vendor" style="color:var(--green);"></strong></div>
+    <div class="row"><span class="muted">Conway x402 Fee</span><span id="v-fee"></span></div>
+    <div class="row"><span class="muted">Payment Rail</span><code id="v-rail"></code></div>
+  </div>
+
+  <div id="pay-instructions" class="box" style="display:none;">
+    <div id="direct-link-wrap" style="display:none;margin-bottom:12px;">
+      <div class="muted" style="margin-bottom:6px;">Direct Merchant P2P Payment Link:</div>
+      <a id="direct-link-btn" class="btn btn-green" href="#" target="_blank" rel="noopener">Open Direct Payment Link</a>
+    </div>
+    <div id="qr-payload-wrap" style="display:none;margin-bottom:12px;">
+      <div class="muted">Merchant P2P Payload (Exact Amount Embedded):</div>
+      <div class="copy-line">
+        <code id="v-qr-payload"></code>
+        <button class="btn btn-sm" type="button" onclick="copyEl('v-qr-payload')">Copy</button>
+      </div>
+    </div>
+    <div class="muted">1. Send the merchant amount directly to the store wallet / handle (Zero Custody):</div>
+    <div class="copy-line">
+      <code id="v-wallet"></code>
+      <button class="btn btn-sm" type="button" onclick="copyEl('v-wallet')">Copy</button>
+    </div>
+    <div class="muted" style="margin-top:10px;">2. Include Memo / Reference ID:</div>
+    <div class="copy-line">
+      <code id="v-memo"></code>
+      <button class="btn btn-sm" type="button" onclick="copyEl('v-memo')">Copy</button>
+    </div>
+    <div id="fee-wallet-wrap" style="display:none;margin-top:10px;">
+      <div class="muted">Conway x402 Fee Recipient (<span id="v-fee-amt"></span>):</div>
+      <div class="copy-line">
+        <code id="v-treasury"></code>
+        <button class="btn btn-sm" type="button" onclick="copyEl('v-treasury')">Copy</button>
+      </div>
+    </div>
+
+    <form id="verify-form" style="margin-top:14px;">
+      <label class="muted" for="sig-input">3. Paste your Solana transaction signature or verified merchant receipt reference to verify &amp; unlock:</label>
+      <input id="sig-input" type="text" placeholder="Solana tx signature or verified receipt reference" required minlength="6" maxlength="160" />
+      <button id="verify-btn" class="btn btn-primary" type="submit">Verify Payment &amp; Release Product</button>
+      <div id="verify-msg" class="msg"></div>
+    </form>
+  </div>
+
+  <div id="settled-box" class="box" style="display:none;border-color:rgba(74,222,128,0.45);background:rgba(22,163,74,0.08);">
+    <strong style="color:var(--green);">Payment Verified On-Chain — Product Released</strong>
+    <div id="receipt-proof-badge" style="margin-top:8px;padding:8px;border-radius:8px;border:1px solid rgba(56,189,248,0.4);background:rgba(15,23,42,0.85);font-size:0.78rem;display:none;">
+      <div style="color:#4ade80;font-weight:700;">🛡️ <span id="rp-badge-label">VERIFIED_ZERO_CUSTODY_P2P_RECEIPT</span> (<span id="rp-channel"></span>)</div>
+      <div style="color:#94a3b8;font-size:0.72rem;margin-top:3px;word-break:break-all;">SHA-256 Proof: <code id="rp-hash"></code></div>
+    </div>
+    <p class="muted" style="margin:8px 0 12px;">Settlement confirmed directly to the merchant wallet. Zero custody, zero chargebacks.</p>
+    <a id="return-btn" class="btn btn-green" href="#" target="_blank" rel="noopener" style="display:none;">Open Product / Return to Store</a>
+  </div>
+
+  <div class="footer">
+    <span>Non-custodial x402 bridge</span>
+    <span><a href="/plots">Plots</a> • <a href="/city">3D City</a></span>
+  </div>
+</div>
+
+<script>
+const CHECKOUT_ID = decodeURIComponent((window.location.pathname.split('/').pop() || '').trim());
+
+function copyEl(id) {
+  const txt = document.getElementById(id).textContent || '';
+  if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).catch(() => {});
+}
+
+function showSettled(returnUrl, proof) {
+  if (window.__CHECKOUT_POLL_TIMER) {
+    clearInterval(window.__CHECKOUT_POLL_TIMER);
+    window.__CHECKOUT_POLL_TIMER = null;
+  }
+  const badge = document.getElementById('status-badge');
+  badge.textContent = 'SETTLED';
+  badge.className = 'badge settled';
+  document.getElementById('pay-instructions').style.display = 'none';
+  document.getElementById('settled-box').style.display = '';
+  const rpWrap = document.getElementById('receipt-proof-badge');
+  if (rpWrap && proof && proof.receipt_proof_hash) {
+    document.getElementById('rp-badge-label').textContent = proof.verification_badge || 'VERIFIED_ZERO_CUSTODY_P2P_RECEIPT';
+    document.getElementById('rp-channel').textContent = proof.verification_channel || 'P2P';
+    document.getElementById('rp-hash').textContent = proof.receipt_proof_hash;
+    rpWrap.style.display = '';
+  }
+  const btn = document.getElementById('return-btn');
+  if (returnUrl && (returnUrl.startsWith('https://') || returnUrl.startsWith('http://') || returnUrl.startsWith('/'))) {
+    btn.href = returnUrl;
+    btn.style.display = 'inline-flex';
+  }
+}
+
+async function pollLiveSettlement() {
+  if (!CHECKOUT_ID) return;
+  try {
+    const res = await fetch('/api/city/checkout/' + encodeURIComponent(CHECKOUT_ID), { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.status === 'SETTLED') {
+      showSettled(data.return_url || '', data.receipt_proof || null);
+    }
+  } catch (_e) {}
+}
+
+async function loadCheckout() {
+  const badge = document.getElementById('status-badge');
+  const sub = document.getElementById('checkout-sub');
+  if (!CHECKOUT_ID) {
+    badge.textContent = 'INVALID';
+    badge.className = 'badge err';
+    sub.textContent = 'Missing checkout ID.';
+    return;
+  }
+  try {
+    const res = await fetch('/api/city/checkout/' + encodeURIComponent(CHECKOUT_ID), { cache: 'no-store' });
+    if (!res.ok) throw new Error('Checkout not found (HTTP ' + res.status + ')');
+    const data = await res.json();
+    document.getElementById('store-title').textContent = data.store_name || 'Conway Merchant';
+    sub.textContent = 'Plot ' + data.plot_id + ' • Ref ' + data.checkout_id;
+    document.getElementById('v-product').textContent = data.product_name;
+    document.getElementById('v-total').textContent = '$' + Number(data.amount_usd).toFixed(2) + ' USD';
+    window.__EXACT_AMOUNT_CENTS = Number(data.exact_amount_cents || Math.round(Number(data.amount_usd) * 100));
+    if (Number(data.offset_cents || 0) > 0) {
+      document.getElementById('v-exact').textContent =
+        '$' + (window.__EXACT_AMOUNT_CENTS / 100).toFixed(2) +
+        ' USD (+' + Number(data.offset_cents) + '¢ unique ID offset)';
+      document.getElementById('offset-row').style.display = '';
+    }
+    document.getElementById('v-vendor').textContent = '$' + Number(data.vendor_amount_usd).toFixed(4) + ' USD';
+    document.getElementById('v-fee').textContent = '$' + Number(data.conway_fee_usd).toFixed(4) + ' (' + Number(data.fee_pct).toFixed(2) + '%)';
+    document.getElementById('v-rail').textContent = data.payment_rail;
+    document.getElementById('v-wallet').textContent = data.vendor_payout_wallet;
+    document.getElementById('v-memo').textContent = data.memo;
+    document.getElementById('summary-box').style.display = '';
+
+    if (data.merchant_payment_link && (data.merchant_payment_link.startsWith('https://') || data.merchant_payment_link.startsWith('http://') || data.merchant_payment_link.startsWith('upi://'))) {
+      const dBtn = document.getElementById('direct-link-btn');
+      dBtn.href = data.merchant_payment_link;
+      dBtn.textContent = 'Open Direct Merchant Payment Link ($' + (window.__EXACT_AMOUNT_CENTS / 100).toFixed(2) + ')';
+      document.getElementById('direct-link-wrap').style.display = '';
+    }
+    if (data.p2p_qr_payload) {
+      document.getElementById('v-qr-payload').textContent = data.p2p_qr_payload;
+      document.getElementById('qr-payload-wrap').style.display = '';
+    }
+
+    if (data.treasury_recipient && data.treasury_recipient !== data.vendor_payout_wallet && Number(data.conway_fee_usd) > 0) {
+      document.getElementById('v-treasury').textContent = data.treasury_recipient;
+      document.getElementById('v-fee-amt').textContent = '$' + Number(data.conway_fee_usd).toFixed(4);
+      document.getElementById('fee-wallet-wrap').style.display = '';
+    }
+
+    if (data.status === 'SETTLED') {
+      showSettled(data.return_url || '', data.receipt_proof || null);
+    } else {
+      badge.textContent = 'AWAITING PAYMENT (AUTO-DETECTING)';
+      badge.className = 'badge pending';
+      document.getElementById('pay-instructions').style.display = '';
+      if (!window.__CHECKOUT_POLL_TIMER) {
+        window.__CHECKOUT_POLL_TIMER = setInterval(pollLiveSettlement, 3000);
+      }
+    }
+  } catch (err) {
+    badge.textContent = 'NOT FOUND';
+    badge.className = 'badge err';
+    sub.textContent = err.message;
+  }
+}
+
+document.getElementById('verify-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('verify-msg');
+  const btn = document.getElementById('verify-btn');
+  const sig = (document.getElementById('sig-input').value || '').trim();
+  if (sig.length < 6) return;
+  btn.disabled = true;
+  msg.className = 'msg';
+  msg.textContent = 'Verifying on-chain receipt...';
+  try {
+    const res = await fetch('/api/city/checkout/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        checkout_id: CHECKOUT_ID,
+        payment_signature: sig,
+        paid_amount_cents: window.__EXACT_AMOUNT_CENTS || null
+      }),
+    });
+    const data = await res.json();
+    if (res.ok && (data.status === 'SETTLED' || data.status === 'ALREADY_SETTLED')) {
+      msg.className = 'msg ok';
+      msg.textContent = 'Payment verified!';
+      showSettled(data.return_url || '', data.receipt_proof || null);
+    } else {
+      msg.className = 'msg err';
+      msg.textContent = data.error || data.detail || ('Verification failed (HTTP ' + res.status + ')');
+    }
+  } catch (err) {
+    msg.className = 'msg err';
+    msg.textContent = 'Network error: ' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+loadCheckout();
+</script>
+</body>
+</html>
+

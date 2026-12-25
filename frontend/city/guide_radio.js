@@ -92,7 +92,7 @@ export const TOUR_STOPS = [
       const tot = m.genesis_plots_total ?? 12;
       const defPct = m.fee_schedule?.default_pct ?? 0.5;
       const conPct = m.fee_schedule?.conway_sol_pct ?? 0.25;
-      return `Stop 5/8 — 12 Store Plots (BETA, ${occ}/${tot} occupied). Plot #1 is 'First external citizen wanted': citizen storefront + transferable Metaplex NFT, ${defPct}% USDC / ${conPct}% Conway-Sol fee, activation deadline or plot returns. Earn via purchase, work, useful proof, or mining — no return promises.`;
+      return `Stop 5/8 — 12 Store Plots (BETA, ${occ}/${tot} occupied). Plot #1 is '2 external citizens in trial': citizen storefront + transferable Metaplex NFT, ${defPct}% USDC / ${conPct}% Conway-Sol fee, activation deadline or plot returns. Earn via purchase, work, useful proof, or mining — no return promises.`;
     },
   },
   {
@@ -117,7 +117,7 @@ export const TOUR_STOPS = [
     id: "mining",
     num: 7,
     total: 8,
-    name: "P2Pool Mining Substation",
+    name: "P2Pool Contribution Substation",
     short: "Mining",
     agentPos: new THREE.Vector3(-24.0, 0, -25.5),
     visitorPos: new THREE.Vector3(-21.8, 0, -24.0),

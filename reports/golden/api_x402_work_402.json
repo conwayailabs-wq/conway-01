@@ -1,0 +1,51 @@
+{
+  "body": {
+    "accepts": [
+      {
+        "amount": "50000",
+        "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+        "extra": {
+          "feePayer": "2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4"
+        },
+        "maxTimeoutSeconds": 600,
+        "network": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "payTo": "34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp",
+        "scheme": "exact"
+      },
+      {
+        "amount": "50000",
+        "asset": "USDC",
+        "extra": {
+          "name": "USDC",
+          "version": "2"
+        },
+        "maxAmountRequired": "0.050000",
+        "maxTimeoutSeconds": 600,
+        "network": "solana:devnet",
+        "payTo": "34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp",
+        "payToAddress": "34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp",
+        "requiredDeadlineSeconds": 600,
+        "scheme": "solana-transfer"
+      }
+    ],
+    "error": "Payment required",
+    "instructions": "Generate a client-held X-Order-Key (32-128 URL-safe characters) and re-POST: the response then carries the memo that binds your payment to this order.",
+    "orderKeyRequired": "X-Order-Key header (32-128 URL-safe characters)",
+    "payment_receipt": {
+      "asset": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+      "authorization_nonce": null,
+      "endpoint": "/api/x402/work",
+      "facilitator_verdict": "NOT_SUBMITTED",
+      "max_amount": "0.050000",
+      "network": "solana:devnet",
+      "payer": "",
+      "refusal_reason": "order_key_required",
+      "retry_status": "NEW_PAYMENT_REQUIRED",
+      "settlement_id": null,
+      "settlement_status": "UNSETTLED",
+      "verification_status": "UNVERIFIED"
+    },
+    "x402Version": 1
+  },
+  "status_code": 402
+}

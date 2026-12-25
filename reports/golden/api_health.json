@@ -1,0 +1,29 @@
+{
+  "body": {
+    "agent_status": "ALIVE",
+    "auth_required": true,
+    "autonomy_health": {
+      "age_s": null,
+      "expected_active": false,
+      "last_cycle_at": null,
+      "state": "NOT_STARTED"
+    },
+    "broadcast_enabled": false,
+    "human_approval_required": false,
+    "mainnet_blocked": true,
+    "mode": "devnet-real",
+    "network": "solana-devnet",
+    "ok": true,
+    "phase": "devnet-prep",
+    "scheduler_health": {
+      "age_s": null,
+      "expected_active": true,
+      "last_ping_at": null,
+      "stale_threshold_s": 120.0,
+      "state": "NOT_STARTED"
+    },
+    "service": "conway-solana-agent",
+    "version": "1.0.0-mainnet"
+  },
+  "status_code": 200
+}

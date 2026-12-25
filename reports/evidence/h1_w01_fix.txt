@@ -1,0 +1,31 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent
+configfile: pytest.ini
+plugins: hypothesis-6.167.1, timeout-2.4.0, anyio-4.12.1
+timeout: 90.0s
+timeout method: thread
+timeout func_only: False
+collecting ... collected 1 item
+
+tests/test_specialist_deep_audit.py::test_w01_unified_cross_surface_replay_and_native_card_bounds PASSED [100%]
+tests/test_specialist_deep_audit.py::test_w01_unified_cross_surface_replay_and_native_card_bounds ERROR [100%]
+
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_w01_unified_cross_surface_replay_and_native_card_bounds _
+
+    @pytest.fixture(autouse=True, scope="session")
+    def _work_tree_untouched():
+        before = _work_tree_fingerprint()
+        yield
+        changed = [k for k, v in _work_tree_fingerprint().items() if v != before[k]]
+>       assert not changed, f"test run modified work-tree files: {changed}"
+E       AssertionError: test run modified work-tree files: ['data\\conway_agent.db']
+E       assert not ['data\\conway_agent.db']
+
+tests\conftest.py:407: AssertionError
+=========================== short test summary info ===========================
+ERROR tests/test_specialist_deep_audit.py::test_w01_unified_cross_surface_replay_and_native_card_bounds
+========================= 1 passed, 1 error in 11.05s =========================

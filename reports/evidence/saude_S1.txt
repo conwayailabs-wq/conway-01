@@ -1,0 +1,20 @@
+﻿ID | STATUS | detalhe
+GIT_CLEAN | ALERTA | 4 arquivo(s) rastreado(s) sujo(s): reports/evidence/ready_A_prove_working.txt, reports/evidence/ready_C_claims_gitleaks.txt, reports/evidence/ready_E_isolated_boot.txt, reports/evidence/ready_I_disk_latency.txt
+BACKEND_FRESH | NAO_VERIFICADO | nenhum processo escutando em 8000
+PORT_8000 | ALERTA | porta 8000 sem listener
+PORT_8788 | ALERTA | porta 8788 sem listener
+PORT_8443 | ALERTA | porta 8443 sem listener
+PORT_3333_SAFE | OK | porta 3333 fechada
+TASK_SUPERVISOR | NAO_VERIFICADO | Get-ScheduledTask falhou: Exception calling "ProcessRecord" with "1" argument(s): "O acesso a um recurso CIM n?o estava dispon?vel para o cliente."
+TASK_WATCHDOG | NAO_VERIFICADO | Get-ScheduledTask falhou: Exception calling "ProcessRecord" with "1" argument(s): "O acesso a um recurso CIM n?o estava dispon?vel para o cliente."
+DISK_FREE | ALERTA | disco livre 1.8% (8.44 GB) < 10%
+RAM_FREE | ALERTA | RAM livre 0.51 GB < 1.5 GB
+LATENCY_LOCAL | ALERTA | local falhou: /api/health=HTTP 0; /api/health=HTTP 0; /api/health=HTTP 0; /api/stats=HTTP 0
+LATENCY_PUBLIC | NAO_VERIFICADO | rede publica indisponivel
+SURVIVAL_SANE | NAO_VERIFICADO | endpoint /api/x402/survival inacessivel
+STOREFRONT_CLEAN | NAO_VERIFICADO | pagina publica inacessivel (N?o foi poss?vel resolver o nome remoto: 'conwayagent.net')
+TELEGRAM_HEARTBEAT | NAO_VERIFICADO | /api/health inacessivel
+GITLEAKS_CLEAN | OK | gitleaks sem achados novos vs baseline
+BACKUP_FRESH | OK | ultimo backup 'conway_agent_20261130_005651_pre_deploy_20261130_005635.db' ha 6.7h
+VPS_NO_AGENT | NAO_VERIFICADO | SSH BatchMode inacessivel (RC=255)
+NAO_PRONTO: 3 OK | 7 ALERTA | 8 NAO_VERIFICADO

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Solana Top-1000 Memecoin &amp; Pump.fun Trader Intelligence + SPL Airdrop Engine</title>
+<meta property="og:title" content="2,000,000 $Conway-Sol Airdrop — Conway Sovereign City" />
+<meta property="og:image" content="https://conwayagent.net/static/airdrop_poster.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://conwayagent.net/static/airdrop_poster.png" />
+<link rel="stylesheet" href="/astryx/tokens.css" />
+<style>
+  :root {
+    --bg: #050914;
+    --panel: #0c1428;
+    --card: #111c36;
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #14f195;
+    --cyan: #38bdf8;
+    --purple: #9945ff;
+    --amber: #f59e0b;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #17153b 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .wrap { max-width: 1380px; margin: 0 auto; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  .title-block h1 { margin: 0; font-size: 1.35rem; font-weight: 800; color: #fff; }
+  .title-block p { margin: 4px 0 0; font-size: 0.84rem; color: var(--muted); }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+  }
+  .kpi small { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; font-weight: 700; }
+  .kpi strong { display: block; font-size: 1.28rem; margin-top: 4px; color: var(--green); }
+  .layout {
+    display: grid; grid-template-columns: 1fr 370px; gap: 16px;
+  }
+  @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    justify-content: space-between; margin-bottom: 14px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-weight: 700; font-size: 0.78rem;
+    cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+  }
+  .btn:hover, .btn.active { border-color: var(--green); color: var(--green); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    color: #030712; border-color: transparent;
+  }
+  .btn-primary:hover { color: #030712; opacity: 0.92; }
+  .btn-purple {
+    background: linear-gradient(135deg, #9945ff, #38bdf8);
+    color: #fff; border-color: transparent; width: 100%; padding: 11px; font-size: 0.86rem;
+  }
+  select, input[type="text"], input[type="number"] {
+    background: #070d1d; border: 1px solid var(--border); color: var(--text);
+    padding: 8px 10px; border-radius: 8px; font-size: 0.8rem;
+  }
+  .table-wrap { overflow-x: auto; max-height: 640px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+  th {
+    position: sticky; top: 0; background: #091124; color: var(--cyan);
+    text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border);
+    font-weight: 800; white-space: nowrap; z-index: 2;
+  }
+  td { padding: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); vertical-align: middle; }
+  tr:hover td { background: rgba(56, 189, 248, 0.05); }
+  code.addr { color: var(--green); font-family: monospace; font-size: 0.74rem; }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 999px;
+    font-size: 0.66rem; font-weight: 800;
+  }
+  .badge.top100 { background: rgba(20, 241, 149, 0.16); color: var(--green); border: 1px solid rgba(20, 241, 149, 0.4); }
+  .badge.top500 { background: rgba(56, 189, 248, 0.16); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.4); }
+  .badge.top1000 { background: rgba(153, 69, 255, 0.18); color: #c084fc; border: 1px solid rgba(153, 69, 255, 0.4); }
+  .badge.excl { background: rgba(248, 113, 113, 0.18); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.4); }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+  .field input, .field select { width: 100%; }
+  .result-box {
+    margin-top: 12px; background: #070d1d; border: 1px solid var(--green);
+    border-radius: 10px; padding: 12px; font-size: 0.76rem; display: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title-block">
+      <h1>🪂 Solana Top-1000 Memecoin &amp; Pump.fun Trader Intelligence + SPL Airdrop</h1>
+      <p>Anti-Bot / Anti-Sybil / Anti-Wash Engine • CSV &amp; Excel Export • SPL Batch Preparation (On-chain indexed wallets only; simulated fixtures disabled)</p>
+    </div>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="/city?airdrop=claim">🪂 City Claim Portal</a>
+      <a class="btn" href="/static/airdrop_poster.png" target="_blank">🖼️ Official Poster</a>
+      <a class="btn" href="/city">🏙️ 3D City</a>
+      <a class="btn" href="/founder">🚀 Founder 4-in-1</a>
+      <a class="btn" href="/">🏛️ Storefront</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><small>Wallets Analyzed</small><strong id="k-scanned">0</strong></div>
+    <div class="kpi"><small>Organic Traders (TOP 1000)</small><strong id="k-organic">0</strong></div>
+    <div class="kpi"><small>Bots / Sybil / Wash Excluded</small><strong id="k-excluded" style="color:var(--red);">0</strong></div>
+    <div class="kpi"><small>Organic Volume Traded</small><strong id="k-vol" style="color:var(--cyan);">Loading…</strong></div>
+    <div class="kpi"><small>Total Trades (Swaps)</small><strong id="k-trades">Loading…</strong></div>
+    <div class="kpi"><small>Average Return (ROI)</small><strong id="k-roi" style="color:var(--amber);">Loading…</strong></div>
+  </div>
+
+  <div class="layout">
+    <div class="card">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="btn active" id="btn-TOP_100" onclick="setTier('TOP_100')">🏆 TOP 100</button>
+          <button class="btn" id="btn-TOP_500" onclick="setTier('TOP_500')">🥈 TOP 500</button>
+          <button class="btn" id="btn-TOP_1000" onclick="setTier('TOP_1000')">🥉 TOP 1000</button>
+          <button class="btn" id="btn-EXCLUDED" onclick="setTier('EXCLUDED')" style="border-color:rgba(248,113,113,0.4);color:var(--red);">🛡️ Excluded Bots/Sybil</button>
+        </div>
+        <div class="btn-group">
+          <select id="sort-select" onchange="loadTraders()">
+            <option value="alpha_score">Sort: Alpha Score (Overall)</option>
+            <option value="volume">Sort: Highest Volume ($ USD)</option>
+            <option value="trades">Sort: Most Trades</option>
+            <option value="profit">Sort: Highest Profit (PnL/ROI)</option>
+            <option value="new_tokens">Sort: Early Token / Pump.fun Hunters</option>
+          </select>
+          <a id="exp-csv" class="btn btn-primary" href="/api/solana/airdrop/export?format=csv&tier=TOP_1000" target="_blank">📥 Export CSV</a>
+          <a id="exp-xls" class="btn btn-primary" href="/api/solana/airdrop/export?format=excel&tier=TOP_1000" target="_blank">📊 Export Excel (.xls)</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="chk-all" checked onchange="toggleAll(this.checked)" /></th>
+              <th>Rank</th>
+              <th>Public Wallet (Solana Base58)</th>
+              <th>Trades</th>
+              <th>Total Volume</th>
+              <th>Profit (PnL) / ROI</th>
+              <th>New Tokens / Pump.fun</th>
+              <th>Anti-Sybil / Bot Risk</th>
+              <th>History &amp; Recent Tokens</th>
+            </tr>
+          </thead>
+          <tbody id="traders-tbody">
+            <tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted);">Analyzing Solana &amp; Pump.fun wallets…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px;color:var(--green);font-size:1.05rem;">⚡ Automatic SPL Airdrop Distributor</h3>
+      <p style="margin:0 0 14px;font-size:0.76rem;color:var(--muted);">
+        Select verified organic wallets and distribute your SPL tokens in atomic batches (18 wallets/tx, 100% shielded against bots and Sybils).
+      </p>
+
+      <div class="field">
+        <label>Token SPL Mint Address</label>
+        <input type="text" id="air-mint" value="5wyVHQcToNiSZsDVzDViZWQ8gRQng6TGTJ2U3NKSpump" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="field">
+          <label>Token Symbol</label>
+          <input type="text" id="air-symbol" value="$CONWAY" />
+        </div>
+        <div class="field">
+          <label>SPL Decimals</label>
+          <input type="number" id="air-decimals" value="6" min="0" max="9" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Target Wallet Tier</label>
+        <select id="air-tier">
+          <option value="TOP_100">TOP 100 Organic Traders</option>
+          <option value="TOP_500">TOP 500 Organic Traders</option>
+          <option value="TOP_1000">TOP 1000 Organic Traders</option>
+          <option value="CUSTOM">Selected Wallets in Table Only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tokens per Wallet</label>
+        <input type="number" id="air-amount" value="1000" min="1" step="100" />
+      </div>
+      <div class="field">
+        <label>Distribution Model</label>
+        <select id="air-mode">
+          <option value="EQUAL_SPLIT">Equal Split (Same amount per wallet)</option>
+          <option value="VOLUME_WEIGHTED">Volume-Weighted</option>
+          <option value="ALPHA_SCORE_WEIGHTED">Alpha Score / Profit-Weighted</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Execution Mode</label>
+        <select id="air-exec">
+          <option value="DRY_RUN_SIMULATION">Safe Simulation (Dry-Run + Batch Calc)</option>
+          <option value="PREPARE_UNSIGNED_SPL_BATCHES">Generate Unsigned SPL Batches (TransferChecked)</option>
+          <option value="STAGE_AUTONOMOUS_QUEUE">Schedule in SPL Campaign Queue</option>
+        </select>
+      </div>
+
+      <button class="btn btn-purple" onclick="runAirdropDistribution()">🪂 Execute / Prepare SPL Distribution</button>
+      <button class="btn" style="width:100%;margin-top:8px;border-color:var(--cyan);color:var(--cyan);" onclick="buildMemoInviteBatches()">📨 Generate SPL Memo-Invite Batches (~0.0004 SOL)</button>
+
+      <div id="air-result" class="result-box"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentTier = 'TOP_100';
+let loadedTraders = [];
+
+function setTier(t) {
+  currentTier = t;
+  ['TOP_100', 'TOP_500', 'TOP_1000', 'EXCLUDED'].forEach(k => {
+    const b = document.getElementById('btn-' + k);
+    if (b) b.classList.toggle('active', k === t);
+  });
+  const sortVal = document.getElementById('sort-select').value;
+  document.getElementById('exp-csv').href = `/api/solana/airdrop/export?format=csv&tier=${t}&sort_by=${sortVal}`;
+  document.getElementById('exp-xls').href = `/api/solana/airdrop/export?format=excel&tier=${t}&sort_by=${sortVal}`;
+  if (t !== 'EXCLUDED') document.getElementById('air-tier').value = t;
+  loadTraders();
+}
+
+function toggleAll(checked) {
+  document.querySelectorAll('.w-chk').forEach(el => { el.checked = checked; });
+}
+
+async function loadTraders() {
+  const sortVal = document.getElementById('sort-select').value;
+  document.getElementById('exp-csv').href = `/api/solana/airdrop/export?format=csv&tier=${currentTier}&sort_by=${sortVal}`;
+  document.getElementById('exp-xls').href = `/api/solana/airdrop/export?format=excel&tier=${currentTier}&sort_by=${sortVal}`;
+  const limitMap = { 'TOP_100': 100, 'TOP_500': 500, 'TOP_1000': 1000, 'EXCLUDED': 250 };
+  const lim = limitMap[currentTier] || 100;
+  const tbody = document.getElementById('traders-tbody');
+  try {
+    const res = await fetch(`/api/solana/airdrop/traders?tier=${currentTier}&sort_by=${sortVal}&limit=${lim}`);
+    const data = await res.json();
+    loadedTraders = data.traders || [];
+    const s = data.summary || {};
+    document.getElementById('k-scanned').textContent = Number(s.total_wallets_scanned || 0).toLocaleString();
+    document.getElementById('k-organic').textContent = Number(s.verified_organic_top_1000 || 0).toLocaleString();
+    document.getElementById('k-excluded').textContent = Number(s.excluded_bots_sybils_wash || 0).toLocaleString();
+    document.getElementById('k-vol').textContent = '$' + Number(s.total_organic_volume_usd || 0).toLocaleString(undefined, {maximumFractionDigits: 0});
+    document.getElementById('k-trades').textContent = Number(s.total_organic_trades || 0).toLocaleString();
+    document.getElementById('k-roi').textContent = '+' + Number(s.avg_organic_roi_pct || 0).toFixed(1) + '%';
+
+    if (!loadedTraders.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted);">No on-chain indexed wallets available yet (simulated fixtures disabled in production).</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = loadedTraders.map(t => {
+      const badgeCls = t.is_excluded ? 'excl' : (t.tier === 'TOP_100' ? 'top100' : (t.tier === 'TOP_500' ? 'top500' : 'top1000'));
+      return `
+        <tr>
+          <td><input type="checkbox" class="w-chk" value="${t.wallet_address}" ${t.is_excluded ? 'disabled' : 'checked'} /></td>
+          <td><span class="badge ${badgeCls}">#${t.rank} ${t.tier}</span></td>
+          <td>
+            <code class="addr">${t.wallet_address}</code><br/>
+            <a href="${t.solscan_url}" target="_blank" style="color:var(--cyan);font-size:0.68rem;text-decoration:none;">🔗 View on Solscan ↗</a>
+          </td>
+          <td><b>${Number(t.total_trades).toLocaleString()}</b> swaps</td>
+          <td style="color:var(--cyan);font-weight:700;">$${Number(t.total_volume_usd).toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+          <td>
+            <b style="color:var(--green);">+$${Number(t.realized_pnl_usd).toLocaleString()}</b><br/>
+            <small style="color:var(--amber);">ROI +${t.roi_pct}% • Win ${t.win_rate_pct}%</small>
+          </td>
+          <td>
+            <b>${t.new_tokens_traded}</b> new<br/>
+            <small style="color:#c084fc;">🚀 ${t.pumpfun_launches_sniped} Pump.fun</small>
+          </td>
+          <td>
+            ${t.is_excluded
+              ? `<span style="color:var(--red);font-weight:700;font-size:0.7rem;">❌ ${t.exclusion_reason}</span>`
+              : `<span style="color:var(--green);font-weight:700;font-size:0.7rem;">✅ ORGANIC (Alpha ${t.composite_alpha_score})</span><br/><small style="color:var(--muted);">Bot ${(t.bot_probability*100).toFixed(0)}% • Wash ${(t.wash_trade_ratio*100).toFixed(1)}%</small>`
+            }
+          </td>
+          <td style="max-width:260px;font-size:0.7rem;color:var(--muted);">
+            <b style="color:#e2e8f0;">${escAirHtml((t.recent_tokens || []).join(', '))}</b><br/>
+            Avg hold: ${Number(t.avg_hold_minutes || 0)}m
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="9" style="color:var(--red);padding:18px;">Failed to load leaderboard: ${escAirHtml(err.message)}</td></tr>`;
+  }
+}
+
+function escAirHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+async function runAirdropDistribution() {
+  const box = document.getElementById('air-result');
+  box.style.display = 'block';
+  box.innerHTML = 'Computing SPL batches and validating Anti-Sybil filter…';
+
+  const tier = document.getElementById('air-tier').value;
+  const checkedWallets = Array.from(document.querySelectorAll('.w-chk:checked')).map(el => el.value);
+
+  try {
+    const res = await fetch('/api/solana/airdrop/distribute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        token_mint: document.getElementById('air-mint').value.trim(),
+        token_symbol: document.getElementById('air-symbol').value.trim(),
+        token_decimals: Number(document.getElementById('air-decimals').value || 6),
+        tier: tier,
+        amount_per_wallet: Number(document.getElementById('air-amount').value || 1000),
+        allocation_mode: document.getElementById('air-mode').value,
+        custom_wallets: tier === 'CUSTOM' ? checkedWallets : [],
+        execution_mode: document.getElementById('air-exec').value,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      box.innerHTML = `<b style="color:var(--red);">Error: ${escAirHtml(d.detail || d.error || 'Distribution failed')}</b>`;
+      return;
+    }
+    box.innerHTML = `
+      <div style="color:var(--green);font-weight:800;margin-bottom:6px;">✅ Campaign ${escAirHtml(d.campaign_id)} — ${escAirHtml(d.status)}</div>
+      <div>• <b>Eligible Organic Wallets:</b> ${Number(d.eligible_organic_wallets || 0)} (Blocked bots/Sybils: ${Number(d.blocked_bot_or_sybil_wallets || 0)})</div>
+      <div>• <b>Total Distributed:</b> ${Number(d.total_tokens_distributed).toLocaleString()} ${escAirHtml(d.token_symbol)}</div>
+      <div>• <b>Solana Atomic Transactions (18 ATAs/tx):</b> ${Number(d.atomic_solana_batches_count || 0)} batches (${d.token_program_id === 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb' ? 'Token-2022' : 'SPL Classic'})</div>
+      <div>• <b>Solana Network Fee:</b> ${Number(d.estimated_solana_gas_fee_sol || 0)} SOL • <b>New ATA Rent:</b> ~${Number(d.estimated_new_ata_rent_sol || 0)} SOL (Max Total Push: ${Number(d.estimated_total_push_sol || 0)} SOL)</div>
+      <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);color:var(--cyan);font-family:monospace;font-size:0.7rem;">
+        Batch #1 Tx: ${(d.batches_preview && d.batches_preview[0]) ? escAirHtml(d.batches_preview[0].simulated_tx_signature.slice(0, 32)) + '…' : 'N/A'}
+      </div>
+    `;
+  } catch (err) {
+    box.innerHTML = `<b style="color:var(--red);">Network error: ${escAirHtml(err.message)}</b>`;
+  }
+}
+
+async function buildMemoInviteBatches() {
+  const box = document.getElementById('air-result');
+  box.style.display = 'block';
+  box.innerHTML = 'Generating SPL Memo-Invite batches (15 wallets/tx)…';
+  const tierVal = document.getElementById('air-tier').value;
+  const safeTier = (tierVal === 'CUSTOM') ? 'TOP_1000' : tierVal;
+  try {
+    const res = await fetch('/api/solana/airdrop/memo-invite-batches', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tier: safeTier }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      box.innerHTML = `<b style="color:var(--red);">Error: ${escAirHtml(d.detail || 'Failed to generate Memo batches')}</b>`;
+      return;
+    }
+    box.innerHTML = `
+      <div style="color:var(--cyan);font-weight:800;margin-bottom:6px;">📨 SPL Memo-Invite Ready (${escAirHtml(d.selected_tier)})</div>
+      <div>• <b>Organic Traders:</b> ${Number(d.eligible_organic_wallets || 0)} (${Number(d.batches_count || 0)} SPL Memo transactions)</div>
+      <div>• <b>Estimated Total Cost:</b> <b style="color:var(--green);">${Number(d.estimated_total_sol_cost || 0)} SOL</b></div>
+      <div>• <b>Memo Text:</b> <code>${escAirHtml(d.memo_text)}</code></div>
+    `;
+  } catch (err) {
+    box.innerHTML = `<b style="color:var(--red);">Network error: ${escAirHtml(err.message)}</b>`;
+  }
+}
+
+loadTraders();
+</script>
+</body>
+</html>
+

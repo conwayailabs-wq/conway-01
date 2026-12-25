@@ -1,0 +1,176 @@
+﻿python : C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+health_check_health_get for function health_check at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+At line:1 char:336
++ ... _final.db"; python scripts/prove_working.py --compare-golden 2>&1 | O ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Python314\Li...s-agent\main.py:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID read_root__get for 
+function read_root at C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+operator_terminal_terminal_get for function operator_terminal at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+robots_txt_robots_txt_get for function robots_txt at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID llms_txt_llms_txt_get 
+for function llms_txt at C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+astryx_tokens_css_frontend_astryx_tokens_css_get for function astryx_tokens_css at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+astryx_tokens_css_astryx_tokens_css_get for function astryx_tokens_css at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+founder_intelligence_terminal_view_founder_intelligence_get for function founder_intelligence_terminal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+founder_intelligence_terminal_view_founder_get for function founder_intelligence_terminal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+security_txt__well_known_security_txt_get for function security_txt at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+favicon_ico_favicon_ico_get for function favicon_ico at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+storefront_redirect_storefront_get for function storefront_redirect at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_portal_view_usina_get for function p2pool_portal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_portal_view_pool_get for function p2pool_portal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_portal_view_p2pool_get for function p2pool_portal_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+technical_paper_raw_docs_CONWAY_TRIPLE_RAIL_TECHNICAL_PAPER_md_get for function technical_paper_raw at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+technical_paper_view_paper_get for function technical_paper_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+technical_paper_view_whitepaper_get for function technical_paper_view at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+p2pool_live_stats_api_stats_get for function p2pool_live_stats at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+pool_directory_stats_api_pool_stats_get for function pool_directory_stats at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\main.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+healthcheck_api_health_get for function healthcheck at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_status.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+agent_card__well_known_x402_json_get for function agent_card at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+agent_card__well_known_agent_card_json_get for function agent_card at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+agent_card__well_known_agent_json_get for function agent_card at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+get_work_specification_api_x402_work_get for function get_work_specification at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+get_protocol_specs_api_x402_specs_get for function get_protocol_specs at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+well_known_x402__well_known_x402_get for function well_known_x402 at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+openapi_spec_api_x402_openapi_json_get for function openapi_spec at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+openapi_spec_openapi_json_get for function openapi_spec at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_x402.py
+  warnings.warn(message, stacklevel=1)
+C:\Python314\Lib\site-packages\fastapi\openapi\utils.py:254: UserWarning: Duplicate Operation ID 
+get_solana_telemetry_api_solana_telemetry_get for function get_solana_telemetry at 
+C:\Users\jefra\.gemini\antigravity-ide\scratch\conway-autonomous-agent\api\routes_storefront_api.py
+  warnings.warn(message, stacklevel=1)
+x402 facilitator /supported failed: <urlopen error [Errno 11001] getaddrinfo failed>
+P1_PYTEST_STABLE | PASS | 9 files | 72 passed in 58.79s
+P2_WORK_ORDERS_RO | PASS | wo_d499b14b8274(status=DELIVERED, usd=0.1, sig=3g8TtuUYvkPgRbtb...); wo_5837fca76d4d(status=DELIVERED, usd=0.1, sig=2xAeVQVcSirwmKGb...)
+
+======================================================================
+  CONFIGURATION VALIDATION REPORT
+======================================================================
+Total issues: 1
+  🔴 Blockers: 0
+  ⚠️  Errors: 0
+  ⚠️  Warnings: 1
+  ℹ️  Info: 0
+======================================================================
+
+⚠️  WARNING ISSUES:
+
+[WARNING] SIMULATION_MODE: SIMULATION_MODE=false on devnet (real money risk)
+  → Set SIMULATION_MODE=true for safe devnet testing
+
+======================================================================
+✅ VALIDATION PASSED: 1 warning(s)
+Configuration is valid but can be improved.
+======================================================================
+
+P3_X402_402_CHALLENGE | PASS | status=402
+P4_OPENAPI | PASS | paths=275 missing=[]
+P5_AGENT_CARD | PASS | status=200 services=6
+P6_ENDPOINTS_JSON | PASS | captured=13 errors=[]
+GOLDEN_DIFF | INFO | 22 structural/value difference(s)
+  DIFF: api_stats.body.node.height: 3816329 -> 3816674
+  DIFF: api_stats.body.node.target: 3816329 -> 3816674
+  DIFF: api_stats.body.treasury.burn_source: +added 'baseline_fallback'
+  DIFF: api_stats.body.treasury.jupiter_lock.lock_source: +added 'baseline_fallback'
+  DIFF: api_x402_specs.body.monero_randomx_p2pool.stratum_endpoints.onboarding_quittance: -removed 'pool.conwayagent.net:3334'
+  DIFF: api_x402_specs.body.monero_randomx_p2pool.stratum_endpoints.onboarding_quittance_status: +added 'DISABLED_PENDING_P2POOL_POW'
+  DIFF: api_x402_specs.body.solana.lock_source: +added 'baseline_fallback'
+  DIFF: api_x402_work_402.body.accepts: len 2 -> 1
+  DIFF: api_x402_work_402.body.accepts[0].asset: '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU' -> 'USDC'
+  DIFF: api_x402_work_402.body.accepts[0].extra.feePayer: -removed '2wKupLR9q6wXYppw8Gr2NvWxKBUqm4PPJKkQfoxHDBg4'
+  DIFF: api_x402_work_402.body.accepts[0].extra.name: +added 'USDC'
+  DIFF: api_x402_work_402.body.accepts[0].extra.version: +added '2'
+  DIFF: api_x402_work_402.body.accepts[0].maxAmountRequired: +added '0.050000'
+  DIFF: api_x402_work_402.body.accepts[0].network: 'solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1' -> 'solana:devnet'
+  DIFF: api_x402_work_402.body.accepts[0].payToAddress: +added '34PqMpSfpFAaKYtZgAxTtpC3SdWKzoXUiGoH5wHqisyp'
+  DIFF: api_x402_work_402.body.accepts[0].requiredDeadlineSeconds: +added 600
+  DIFF: api_x402_work_402.body.accepts[0].scheme: 'exact' -> 'solana-transfer'
+  DIFF: api_x402_work_spec.body.services: +added [{'service_id': 'token_2022_spec', 'tariff_kind': 'report', 'category': 'security', 'code_tag': 'SPL', 'badge_label': 'SECURITY &amp; ZK', 'icon_key': 'layers', 'featured': True, 'title': 'Token-2022 &amp; ZK Confidential Spec', 'select_title': 'Token-2022 &amp; ZK Spec', 'description': 'Token Extensions architecture, zero-knowledge proofs (ElGamal/Bulletproofs), Transfer Hooks, and institutional compliance.', 'features': ['Confidential balances and encrypted transfers', 'Transfer Hook CPI configuration and native fees', 'Permanent Delegate audit and in-mint metadata'], 'sample_prompt': 'Specify SPL Token-2022 architecture with ZK Confidential Transfers (ElGamal/Bulletproofs) and custom Transfer Hooks', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.1}, {'service_id': 'sealevel_opt', 'tariff_kind': 'report', 'category': 'infra', 'code_tag': 'TPU', 'badge_label': 'SEALEVEL &amp; TPU', 'icon_key': 'zap', 'featured': True, 'title': 'Sealevel TPU &amp; Compute Budget', 'select_title': 'Sealevel TPU &amp; Compute Budget', 'description': 'Account lock optimization, Banking Stage bottleneck elimination, and Compute Unit fine-tuning for maximum throughput.', 'features': ['Elimination of conflicting write-lock accounts', 'Dynamic priority fee tuning (SIMD-0033)', 'AppendVec optimization and Geyser index tuning'], 'sample_prompt': 'Optimize account read/write locks and compute unit limits for high-throughput Sealevel TPU pipeline and Geyser streaming', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.1}, {'service_id': 'kit_migration', 'tariff_kind': 'report', 'category': 'infra', 'code_tag': 'DEV', 'badge_label': 'SDK &amp; TESTING', 'icon_key': 'code', 'featured': True, 'title': '@solana/kit &amp; Surfpool Test Suite', 'select_title': '@solana/kit &amp; Surfpool Suite', 'description': 'Migration to official Solana Foundation standard: @solana/kit 8, v1 transactions (SIMD-0385), and mainnet forking via Surfpool.', 'features': ['4096-byte v1 transactions and plugin client modularity', 'Local Surfpool testing harness with custom cheatcodes', 'Codama client generation and web3.js v3 parity'], 'sample_prompt': 'Migrate legacy client architecture to @solana/kit with v1 transactions (SIMD-0385) and Surfpool mainnet forking tests', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.1}, {'service_id': 'pump_radar', 'tariff_kind': 'analysis', 'category': 'defi', 'code_tag': 'AMM', 'badge_label': 'PUMP &amp; AMM', 'icon_key': 'radar', 'featured': True, 'title': 'Pump.fun Bonding Curve &amp; Graduation Radar', 'select_title': 'Pump.fun Token &amp; Curve Analysis', 'description': 'Continuous telemetry of Pump.fun launches, mathematical distance calculation to Raydium graduation (85 SOL), and anti-rug screening.', 'features': ['Invariant k = vSOL &middot; vTokens calculation and progress to 85 SOL', 'Real-time liquidity analysis and anti-honeypot scoring', '100% read-only operation bound to wallet {wallet_short}'], 'sample_prompt': 'Pump.fun bonding curve security audit, PDA verification, Raydium liquidity migration, and rugpull risk analysis', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.05}, {'service_id': 'quantum_audit', 'tariff_kind': 'report', 'category': 'security', 'code_tag': 'PQC', 'badge_label': 'POST-QUANTUM HEURISTIC', 'icon_key': 'atom', 'featured': False, 'title': 'Post-Quantum Readiness Assessment', 'select_title': 'Post-Quantum Cryptography Assessment', 'description': 'Automated heuristic evaluation against quantum cryptanalysis and post-quantum FIPS 204 signature migration readiness (currently using Ed25519-SHAKE256 envelope).', 'features': ['Ed25519 and Secp256k1 curve vulnerability analysis', "Resistance modeling against Shor's and Grover's algorithms", 'Post-quantum lattice hybrid recommendations'], 'sample_prompt': 'Audit Anchor program against elliptic curve vulnerabilities and propose post-quantum Dilithium-3/Falcon-512 signatures', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.1}, {'service_id': 'smart_contract_audit', 'tariff_kind': 'report', 'category': 'security', 'code_tag': 'SEC', 'badge_label': 'HEURISTIC SCAN', 'icon_key': 'shield', 'featured': True, 'title': 'Anchor CPI &amp; Security Heuristic Scan', 'select_title': 'Anchor &amp; Sealevel Heuristic Audit', 'description': 'Automated static scan of Anchor programs, PDAs, account constraints, and potential Cross-Program Invocation attack vectors.', 'features': ['Strict PDA bump seed verification', 'Integer overflow &amp; reentrancy detection', 'Signer privileges and account owner validation'], 'sample_prompt': 'Audit Anchor contract code for CPI boundary vulnerabilities, incorrect PDA bumps, and integer arithmetic overflows', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.1}, {'service_id': 'mev_arbitrage_scan', 'tariff_kind': 'report', 'category': 'security', 'code_tag': 'MEV', 'badge_label': 'JITO MEV', 'icon_key': 'zap', 'featured': False, 'title': 'Jito MEV &amp; Sandwich Defense', 'select_title': 'Jito MEV &amp; Sandwich Defense', 'description': 'Pool frontrunning diagnostics and private transaction route construction using Jito block engine bundles.', 'features': ['Toxic flow analysis and dynamic slippage modeling', 'Jito Tip &amp; bundle sequence configuration', 'Predatory backrunning &amp; sandwich mitigation'], 'sample_prompt': 'Analyze Raydium CLMM pool against sandwich attacks and build private route execution via Jito bundles', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.1}, {'service_id': 'math_modeling', 'tariff_kind': 'analysis', 'category': 'defi', 'code_tag': 'MTH', 'badge_label': 'STOCHASTIC MATH', 'icon_key': 'chart', 'featured': False, 'title': 'Stochastic Math &amp; Tokenomics', 'select_title': 'Stochastic Math &amp; Tokenomics', 'description': 'Stochastic modeling with Markov chains, Kolmogorov complexity calculation, and asymmetric bonding curve simulations.', 'features': ['Monte Carlo simulation with Poisson jump processes', 'Asymmetric bonding curve pricing optimization', 'Liquidity entropy and impermanent loss bounds'], 'sample_prompt': 'Model stochastic AMM bonding curve and compute Markov transition probability matrix in volatile liquidity conditions', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.05}, {'service_id': 'defi_intelligence', 'tariff_kind': 'analysis', 'category': 'defi', 'code_tag': 'DEX', 'badge_label': 'CLMM LIQUIDITY', 'icon_key': 'chart', 'featured': False, 'title': 'DeFi CLMM Liquidity Analytics', 'select_title': 'DeFi Liquidity &amp; Raydium/Orca', 'description': 'Concentrated liquidity density analysis across Raydium and Orca Whirlpools with fee yield projection and IL modeling.', 'features': ['Optimal tick spacing &amp; fee tier positioning', 'Historical impermanent loss backtesting', 'Real APY fee capture optimization'], 'sample_prompt': 'Analyze Raydium CLMM SOL/USDC concentrated liquidity density and project impermanent loss distribution', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.05}, {'service_id': 'analysis', 'tariff_kind': 'analysis', 'category': 'defi', 'code_tag': 'MKT', 'badge_label': 'ON-CHAIN FLOW', 'icon_key': 'chart', 'featured': False, 'title': 'Token Deep Dive &amp; Volume Analysis', 'select_title': 'Market &amp; Token Deep Dive', 'description': 'Institutional wallet tracking, DEX volume decomposition, and SPL token concentration risk detection.', 'features': ['Smart money and insider cluster identification', 'Honeypot detection and freeze authority checks', 'Buy vs sell pressure and order book depth'], 'sample_prompt': 'Analyze SOL token volume trends, smart money flow, and on-chain whale holder distribution over last 24h', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.05}, {'service_id': 'report', 'tariff_kind': 'report', 'category': 'infra', 'code_tag': 'DOC', 'badge_label': 'DAO GOVERNANCE', 'icon_key': 'file', 'featured': False, 'title': 'Executive Intelligence Dossier', 'select_title': 'Executive Intelligence Dossier', 'description': 'Structured executive report with technical, financial, and risk metrics tailored for DAOs and governance proposals.', 'features': ['Markdown-formatted dossier ready for DAO governance', 'Executive risk &amp; mitigation matrix', 'Data-backed tokenomic and economic projections'], 'sample_prompt': 'Generate executive institutional dossier on economic viability, tokenomics, and systemic risk on Solana', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.1}, {'service_id': 'summary', 'tariff_kind': 'summary', 'category': 'infra', 'code_tag': 'SUM', 'badge_label': 'INSTANT BRIEF', 'icon_key': 'zap', 'featured': False, 'title': 'Instant Executive Summary', 'select_title': 'Instant Executive Summary', 'description': 'Ultra-low latency technical brief synthesizing immediate network state, priority fee percentiles, and risk signals.', 'features': ['Lowest cost and near-instant execution', 'Key technical decision points distilled', 'Ideal for autonomous agent-to-agent consumption'], 'sample_prompt': 'Instant executive summary of current Solana network conditions, priority fee percentiles, and TPS health', 'cta_label': 'Request Execution &rarr;', 'card_style': '', 'btn_style': '', 'price_color': '', 'price_usdc': 0.02}, {'service_id': 'rent_reclaim_advisory', 'tariff_kind': 'summary', 'category': 'microutility', 'code_tag': 'REC', 'badge_label': 'RENT RECLAIM', 'icon_key': 'coins', 'featured': False, 'title': 'Solana Rent Reclaim &amp; Cleanup', 'select_title': 'Solana Rent Reclaim &amp; Cleanup', 'description': 'Scan dormant and empty SPL token accounts to reclaim ~0.002 SOL per account directly back to your wallet.', 'features': ['Immediate recovery of locked rent-exempt SOL', 'Validator memory state decluttering', 'Direct net positive financial return for user'], 'sample_prompt': 'Scan dormant and orphan SPL token accounts and craft close-account instructions to reclaim SOL rent', 'cta_label': 'Reclaim Rent &rarr;', 'card_style': 'border-color: rgba(20, 241, 149, 0.4); background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(20,241,149,0.06) 100%);', 'btn_style': 'background: rgba(20, 241, 149, 0.2); border-color: #14f195; color: #14f195;', 'price_color': '#14f195', 'price_usdc': 0.02}, {'service_id': 'preflight_rugcheck', 'tariff_kind': 'summary', 'category': 'microutility', 'code_tag': 'CHK', 'badge_label': 'RUGCHECK', 'icon_key': 'shield', 'featured': False, 'title': 'Pre-Flight RugCheck &amp; Security', 'select_title': 'Pre-Flight Token Security &amp; RugCheck', 'description': 'Sub-second on-chain security screening for bots and traders prior to executing swaps on Pump.fun or Raydium.', 'features': ['Revoked Mint &amp; Freeze authority verification', 'LP burn and bonding curve audit', 'Top 10 holder concentration warning (&gt;15%)'], 'sample_prompt': 'Pre-trade security audit: verify freeze/mint authority revocation and holder Gini concentration', 'cta_label': 'Fast Rugcheck &rarr;', 'card_style': 'border-color: rgba(56, 189, 248, 0.4); background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(56,189,248,0.06) 100%);', 'btn_style': 'background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #38bdf8;', 'price_color': '#38bdf8', 'price_usdc': 0.02}, {'service_id': 'compute_budget_opt', 'tariff_kind': 'summary', 'category': 'microutility', 'code_tag': 'FEE', 'badge_label': 'FEE OPTIMIZER', 'icon_key': 'zap', 'featured': False, 'title': 'Compute Budget &amp; Fee Optimizer', 'select_title': 'Dynamic Compute Budget &amp; Priority Fee', 'description': 'Surgical Compute Unit and MicroLamport optimization to guarantee next-block inclusion without fee waste.', 'features': ['Exact CU simulation with 10% safety cushion', 'Writable account conflict prioritization', 'Up to 80% savings vs naive static priority fees'], 'sample_prompt': 'Calculate optimal Compute Units and Priority Fee (MicroLamports) for guaranteed next-block inclusion', 'cta_label': 'Optimize Fees &rarr;', 'card_style': 'border-color: rgba(192, 132, 252, 0.4); background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(192,132,252,0.06) 100%);', 'btn_style': 'background: rgba(192, 132, 252, 0.2); border-color: #c084fc; color: #c084fc;', 'price_color': '#c084fc', 'price_usdc': 0.02}]
+  DIFF: api_x402_work_spec.body.services_count: +added 15
+  DIFF: openapi.body.paths./api/x402/survival.get.description: 'Returns survival runway telemetry grounded in get_survival_state().' -> 'Returns survival runway telemetry grounded in get_survival_state().\n\nJ2(1): get_survival_state() runs in a background thread with a hard 1.5-second\ntimeout so that a blocked or slow Solana RPC never stalls the HTTP response.\nIf the call times out or raises, the route returns a 503 with tier=UNKNOWN\nimmediately — no stale hard-coded number is surfaced.'
+  DIFF: storefront_root_meta.body.has_2035: True -> False
+  DIFF: well_known_agent_card.body.services[1].pricing.catalogCount: +added 15
+P7_FIVE_DOLLAR_CAP | PASS | PER_TX_LIMIT_USD=5.0 | $5.00=OK | $5.01=Per-transaction limit of $5.00 exceeded!
